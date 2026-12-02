@@ -1,4 +1,6 @@
 [*.{cs,csx,cake,vb,vbx}]
 
-file_header_template = Rqlite client for .NET.\nCopyright (c) bfren - licensed under https://mit.bfren.dev/2023
-insert_final_newline = true
+file_header_template = Rqlite: Client for .NET\nCopyright (c) bfren - licensed under https://mit.bfren.dev/2023
+
+# IDE0073: Require file header
+dotnet_diagnostic.IDE0073.severity = error

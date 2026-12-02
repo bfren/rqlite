@@ -1,0 +1,25 @@
+# Keep the NuGet packages and the actions pinned in this repository's workflows up to date - one pull request a week
+# for each, with every update grouped. A release is only proposed once it is 7 days old, so a hijacked release is
+# likely to be found and pulled before it reaches a pull request.
+
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      nuget:
+        patterns: ['*']
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']

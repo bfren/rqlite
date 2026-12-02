@@ -1,4 +1,4 @@
-// Rqlite client for .NET.
+// Rqlite: Client for .NET
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
 using System;

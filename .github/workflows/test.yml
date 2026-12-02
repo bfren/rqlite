@@ -1,18 +1,19 @@
 name: Test
 
 on:
-  push:
-    branches-ignore:
-      - 'main'
-    tags-ignore:
-      - '**'
+  pull_request: # tests the merge result, for any base branch so stacked PRs are tested too
   workflow_dispatch:
+
+concurrency: # a newer push cancels the superseded run
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
     uses: bfren/dotnet/.github/workflows/test.yml@main
     with:
       solution: "Rqlite.slnx"
+      dotnet-versions: 11.0.x # Rqlite 2.x targets net11.0 only
       name: Rqlite
-      configuration: Test
+      style: false # the build enforces style (EnforceCodeStyleInBuild), and dotnet format cannot see generated code
     secrets: inherit

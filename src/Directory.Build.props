@@ -3,16 +3,23 @@
 
   <!-- Standard Configuration -->
   <PropertyGroup Label="Framework and Language">
-    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net11.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- pinned, so a newer SDK can't add rules that fail CI; raise it with the target framework -->
+    <AnalysisLevel>11.0-recommended</AnalysisLevel>
+    <!-- GitHub Actions sets CI=true, so CI fails on any warning; run dotnet build -warnaserror to match it locally -->
+    <TreatWarningsAsErrors Condition="'$(CI)' == 'true'">true</TreatWarningsAsErrors>
+    <!-- a non-exhaustive switch over a union must fail the build, not throw at runtime -->
+    <WarningsAsErrors>$(WarningsAsErrors);CS8509;CS8655</WarningsAsErrors>
   </PropertyGroup>
 
   <!-- Global Usings -->
   <ItemGroup>
-    <Using Include="Wrap"/>
-    <Using Include="Wrap.Extensions"/>
-    <Using Include="Wrap.Linq"/>
+    <Using Include="Wrap" />
+    <Using Include="Wrap.Extensions" />
+    <Using Include="Wrap.Linq" />
   </ItemGroup>
 
   <!-- Enable Internal Testing -->
@@ -26,7 +33,7 @@
   </ItemGroup>
 
   <!-- Documentation -->
-  <PropertyGroup Label="Documentation" Condition="'$(Configuration)'=='Release'">
+  <PropertyGroup Label="Documentation">
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
@@ -41,7 +48,7 @@
     <LocalPackFile>Local.pack.props</LocalPackFile>
     <LocalPackPath>$([MSBuild]::GetPathOfFileAbove('$(LocalPackFile)'))</LocalPackPath>
     <!--<LogoFile>logo.png</LogoFile>
-		<LogoPath>$([System.IO.Path]::Combine('$(SolutionRootPath)', 'artwork', '$(LogoFile)'))</LogoPath>-->
+    <LogoPath>$([System.IO.Path]::Combine('$(SolutionRootPath)', 'artwork', '$(LogoFile)'))</LogoPath>-->
     <ReadmeFile>README.md</ReadmeFile>
     <ReadmePath>$([MSBuild]::GetPathOfFileAbove('$(ReadmeFile)', '$(MSBuildProjectDirectory)'))</ReadmePath>
     <VersionFile>Version</VersionFile>
@@ -50,9 +57,9 @@
 
   <!-- Import Files -->
   <ItemGroup Label="Files" Condition="'$(Configuration)'=='Release'">
-    <None Include="$(LicencePath)" Pack="true" PackagePath="/"/>
-    <!--<None Include="$(LogoPath)" Pack="true" PackagePath="/"/>-->
-    <None Include="$(ReadmePath)" Pack="true" PackagePath="/"/>
+    <None Include="$(LicencePath)" Pack="true" PackagePath="/" />
+    <!--<None Include="$(LogoPath)" Pack="true" PackagePath="/" />-->
+    <None Include="$(ReadmePath)" Pack="true" PackagePath="/" />
   </ItemGroup>
 
   <!-- Read Version File -->
@@ -64,7 +71,7 @@
   <PropertyGroup Label="Package Configuration">
     <Authors>bfren</Authors>
     <Company>bfren.dev</Company>
-    <Copyright>Copyright © bfren.dev $([System.DateTime]::Now.ToString(yyyy))</Copyright>
+    <Copyright>Copyright © bfren.dev 2023-$([System.DateTime]::Now.ToString(yyyy))</Copyright>
     <DebugType>embedded</DebugType>
     <Description>$(MSBuildProjectName) library</Description>
     <!--<PackageIcon>$(LogoFile)</PackageIcon>-->
@@ -78,24 +85,24 @@
   </PropertyGroup>
 
   <!--
-		[Optional]
-		Create Local Packages
-		Use 'DispatchToInnerBuilds' target to run after builds are completed for all frameworks
-			1. Import local repo
-			2. Enable package validation
-			3. Create package
-			4. Publish package to local repository
-			5. Cleanup
-	-->
-  <Import Project="$(LocalPackPath)" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'"/>
+    [Optional]
+    Create Local Packages
+    Use 'DispatchToInnerBuilds' target to run after builds are completed for all frameworks
+      1. Import local repo
+      2. Enable package validation
+      3. Create package
+      4. Publish package to local repository
+      5. Cleanup
+  -->
+  <Import Project="$(LocalPackPath)" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'" />
   <PropertyGroup Label="Local Package Validation" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'">
-    <EnablePackageValidation>true</EnablePackageValidation>
-    <PackageValidationBaselineVersion>1.1.0</PackageValidationBaselineVersion>
+    <EnablePackageValidation>false</EnablePackageValidation>
+    <PackageValidationBaselineVersion>2.0.0</PackageValidationBaselineVersion>
   </PropertyGroup>
   <Target Name="PackAndPushToLocalNuget" AfterTargets="DispatchToInnerBuilds" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'">
-    <Exec Command="dotnet pack &quot;$(ProjectFileName)&quot; -p:PackageVersion=$(RqliteVersion) --no-build --configuration Release"/>
-    <Exec Command="nuget init &quot;$(MSBuildProjectDirectory)\bin\Release&quot; &quot;$(LocalNugetRepository)&quot;"/>
-    <Exec Command="del &quot;$(MSBuildProjectDirectory)\bin\Release\*.nupkg&quot;"/>
+    <Exec Command="dotnet pack &quot;$(ProjectFileName)&quot; -p:PackageVersion=$(RqliteVersion) --no-build --configuration Release" />
+    <Exec Command="nuget init &quot;$(MSBuildProjectDirectory)\bin\Release&quot; &quot;$(LocalNugetRepository)&quot;" />
+    <Exec Command="del &quot;$(MSBuildProjectDirectory)\bin\Release\*.nupkg&quot;" />
   </Target>
 
 </Project>
