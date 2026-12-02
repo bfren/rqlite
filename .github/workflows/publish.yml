@@ -21,6 +21,8 @@ jobs:
     uses: bfren/dotnet/.github/workflows/prepare.yml@main
     with:
       solution: "Rqlite.slnx"
+      dotnet-versions: 11.0.x # Rqlite 2.x targets net11.0 only
+      style: false # the build enforces style (EnforceCodeStyleInBuild)
   nuget:
     needs: prepare
     runs-on: ubuntu-latest
