@@ -2,17 +2,15 @@
   <Configurations>
     <BuildType Name="Debug" />
     <BuildType Name="Release" />
-    <BuildType Name="Test" />
   </Configurations>
   <Folder Name="/apps/">
     <File Path="apps/.editorconfig" />
+    <File Path="apps/Directory.Build.props" />
     <Project Path="apps/ConsoleApp/ConsoleApp.csproj">
       <Build Solution="Release|*" Project="false" />
-      <Build Solution="Test|*" Project="false" />
     </Project>
     <Project Path="apps/ReadmeApp/ReadmeApp.csproj">
       <Build Solution="Release|*" Project="false" />
-      <Build Solution="Test|*" Project="false" />
     </Project>
   </Folder>
   <Folder Name="/docs/">
@@ -26,12 +24,14 @@
   </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
     <File Path=".github/FUNDING.yml" />
     <File Path=".github/workflows/build-docs.yml" />
     <File Path=".github/workflows/publish.yml" />
     <File Path=".github/workflows/test.yml" />
     <File Path=".github/workflows/workflow-cleanup.yml" />
     <File Path=".gitignore" />
+    <File Path="CLAUDE.md" />
     <File Path="Directory.Packages.props" />
     <File Path="global.json" />
     <File Path="LICENSE" />

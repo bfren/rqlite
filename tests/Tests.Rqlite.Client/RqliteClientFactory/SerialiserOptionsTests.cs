@@ -3,7 +3,7 @@
 
 namespace Rqlite.Client.RqliteClientFactoryTests.SerialiserOptionsTests;
 
-/// <see cref="JsonContent.SerialiserOptions"/>
+/// <see cref="RqliteClientFactory.JsonOptions"/>
 
 public class default_value : RqliteClientFactoryTests
 {

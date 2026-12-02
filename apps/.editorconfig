@@ -1,4 +1,6 @@
-﻿[*.{cs,csx,cake,vb,vbx}]
+[*.{cs,csx,cake,vb,vbx}]
 
 file_header_template = Rqlite: Test Apps\nCopyright (c) bfren - licensed under https://mit.bfren.dev/2023
-insert_final_newline = true
+
+# IDE0073: Require file header
+dotnet_diagnostic.IDE0073.severity = error

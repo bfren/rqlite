@@ -3,7 +3,7 @@
 
 namespace Rqlite.Internal.Request.JsonContentTests.ConstructorTests;
 
-/// <see cref="JsonContent(object)"/>
+/// <see cref="JsonContent(object, System.Text.Json.JsonSerializerOptions)"/>
 
 public class when_called
 {
