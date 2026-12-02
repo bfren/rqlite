@@ -18,12 +18,12 @@
     <WarningsAsErrors>$(WarningsAsErrors);CS8509;CS8655</WarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <Using Include="NSubstitute"/>
-    <Using Include="RndF"/>
-    <Using Include="Wrap"/>
-    <Using Include="Wrap.Extensions"/>
-    <Using Include="Wrap.Testing"/>
-    <Using Include="Xunit"/>
+    <Using Include="NSubstitute" />
+    <Using Include="RndF" />
+    <Using Include="Wrap" />
+    <Using Include="Wrap.Extensions" />
+    <Using Include="Wrap.Testing" />
+    <Using Include="Xunit" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="coverlet.collector">

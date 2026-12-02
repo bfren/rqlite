@@ -17,9 +17,9 @@
 
   <!-- Global Usings -->
   <ItemGroup>
-    <Using Include="Wrap"/>
-    <Using Include="Wrap.Extensions"/>
-    <Using Include="Wrap.Linq"/>
+    <Using Include="Wrap" />
+    <Using Include="Wrap.Extensions" />
+    <Using Include="Wrap.Linq" />
   </ItemGroup>
 
   <!-- Enable Internal Testing -->
@@ -57,9 +57,9 @@
 
   <!-- Import Files -->
   <ItemGroup Label="Files" Condition="'$(Configuration)'=='Release'">
-    <None Include="$(LicencePath)" Pack="true" PackagePath="/"/>
-    <!--<None Include="$(LogoPath)" Pack="true" PackagePath="/"/>-->
-    <None Include="$(ReadmePath)" Pack="true" PackagePath="/"/>
+    <None Include="$(LicencePath)" Pack="true" PackagePath="/" />
+    <!--<None Include="$(LogoPath)" Pack="true" PackagePath="/" />-->
+    <None Include="$(ReadmePath)" Pack="true" PackagePath="/" />
   </ItemGroup>
 
   <!-- Read Version File -->
@@ -94,15 +94,15 @@
       4. Publish package to local repository
       5. Cleanup
   -->
-  <Import Project="$(LocalPackPath)" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'"/>
+  <Import Project="$(LocalPackPath)" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'" />
   <PropertyGroup Label="Local Package Validation" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'">
     <EnablePackageValidation>false</EnablePackageValidation>
     <PackageValidationBaselineVersion>2.0.0</PackageValidationBaselineVersion>
   </PropertyGroup>
   <Target Name="PackAndPushToLocalNuget" AfterTargets="DispatchToInnerBuilds" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'">
-    <Exec Command="dotnet pack &quot;$(ProjectFileName)&quot; -p:PackageVersion=$(RqliteVersion) --no-build --configuration Release"/>
-    <Exec Command="nuget init &quot;$(MSBuildProjectDirectory)\bin\Release&quot; &quot;$(LocalNugetRepository)&quot;"/>
-    <Exec Command="del &quot;$(MSBuildProjectDirectory)\bin\Release\*.nupkg&quot;"/>
+    <Exec Command="dotnet pack &quot;$(ProjectFileName)&quot; -p:PackageVersion=$(RqliteVersion) --no-build --configuration Release" />
+    <Exec Command="nuget init &quot;$(MSBuildProjectDirectory)\bin\Release&quot; &quot;$(LocalNugetRepository)&quot;" />
+    <Exec Command="del &quot;$(MSBuildProjectDirectory)\bin\Release\*.nupkg&quot;" />
   </Target>
 
 </Project>
