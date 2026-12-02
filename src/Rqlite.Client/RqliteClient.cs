@@ -16,7 +16,7 @@ namespace Rqlite.Client;
 public sealed partial class RqliteClient : IRqliteClient
 {
 	/// <summary>
-	/// Returns the URI path for execute requests, optionally including timings.
+	/// Gets the URI path for execute requests, optionally including timings.
 	/// </summary>
 	internal Func<IUriBuilder> ExecuteUri { get; private init; }
 
@@ -31,7 +31,7 @@ public sealed partial class RqliteClient : IRqliteClient
 	internal ILogger<RqliteClient> Logger { get; private init; }
 
 	/// <summary>
-	/// Returns the URI path for query requests, optionally including timings.
+	/// Gets the URI path for query requests, optionally including timings.
 	/// </summary>
 	internal Func<IUriBuilder> QueryUri { get; private init; }
 

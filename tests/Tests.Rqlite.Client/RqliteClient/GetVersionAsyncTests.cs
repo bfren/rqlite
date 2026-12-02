@@ -15,10 +15,10 @@ public class when_called : RqliteClientTests
 		_ = await client.GetVersionAsync();
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(m =>
+		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(m =>
 			m.Method == HttpMethod.Get
 			&& m.RequestUri!.PathAndQuery.Contains("/status")
-		));
+		), Arg.Any<CancellationToken>());
 	}
 }
 

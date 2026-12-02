@@ -17,9 +17,9 @@ public class with_query : RqliteClientTests
 		_ = await client.GetScalarAsync<int>(query);
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 			m => expected == Helpers.ReadContent(m)
-		));
+		), Arg.Any<CancellationToken>());
 	}
 }
 
@@ -38,8 +38,8 @@ public class with_parameterised_query : RqliteClientTests
 		_ = await client.GetScalarAsync<int>(query, param);
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 			m => expected == Helpers.ReadContent(m)
-		));
+		), Arg.Any<CancellationToken>());
 	}
 }

@@ -12,7 +12,7 @@ public abstract class RqliteClientTests
 	protected static (RqliteClient, Vars) Setup(bool? withTimings = null, HttpStatusCode? status = null, HttpContent? content = null)
 	{
 		var handler = Substitute.ForPartsOf<HttpMessageHandlerMock>(status);
-		handler.SendAsync(default!).ReturnsForAnyArgs(x =>
+		handler.HandleAsync(default!, default).ReturnsForAnyArgs(x =>
 		{
 			var status = handler.Status;
 			var value = handler.Value;
@@ -53,9 +53,9 @@ public abstract class RqliteClientTests
 			(Status, Value) = (status ?? HttpStatusCode.OK, new(Rnd.Guid, Rnd.Int));
 
 		protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
-			SendAsync(request);
+			HandleAsync(request, cancellationToken);
 
-		public abstract Task<HttpResponseMessage> SendAsync(HttpRequestMessage request);
+		public abstract Task<HttpResponseMessage> HandleAsync(HttpRequestMessage request, CancellationToken cancellationToken);
 	}
 
 	public abstract class LoggerMock : ILogger<RqliteClient>

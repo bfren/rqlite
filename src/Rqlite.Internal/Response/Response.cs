@@ -15,7 +15,7 @@ public sealed record class Response<T>
 	where T : ResponseResult, new()
 {
 	/// <summary>
-	/// Returns indexed list of errors while executing a request.
+	/// Gets the indexed list of errors while executing a request.
 	/// </summary>
 	public Dictionary<int, string> Errors =>
 		(

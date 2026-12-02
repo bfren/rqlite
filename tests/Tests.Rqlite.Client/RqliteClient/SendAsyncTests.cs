@@ -42,7 +42,7 @@ public class when_called : RqliteClientTests
 		_ = await client.SendAsync<Response>(request);
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(request);
+		await v.HttpMessageHandler.Received().HandleAsync(request, Arg.Any<CancellationToken>());
 	}
 
 	[Fact]

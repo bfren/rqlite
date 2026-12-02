@@ -13,11 +13,6 @@ Published on [NuGet](https://www.nuget.org/packages/rqlite/). User documentation
 
 The shared bfren .NET rules come from the `dotnet` plugin in [bfren/dotnet](https://github.com/bfren/dotnet), turned on in `.claude/settings.json`. This file adds only what is specific to Rqlite.
 
-- The solution is `Rqlite.slnx`.
-- File header: `// Rqlite: Client for .NET` / `// Copyright (c) bfren - licensed under https://mit.bfren.dev/2023`.
-- Rqlite targets **.NET 11** only (`net11.0`, set in each folder's `Directory.Build.props`). `global.json` pins the .NET 11 SDK (11.0.100, `rollForward: latestFeature`).
-
 ## Rqlite-specific notes
 
 - `apps/ConsoleApp` and `apps/ReadmeApp` need a running rqlite node: `./run.sh` starts one in Docker on port 4001. `jeebsconfig-secrets.json` is git-ignored and optional.
-- xUnit1051 is off in `tests`: it fires on NSubstitute `Received().SendAsync(...)` checks, where passing a token would stop the call matching.
