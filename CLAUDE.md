@@ -15,7 +15,7 @@ The shared bfren .NET rules (build and test, EditorConfig, style checking, layou
 
 - The solution is `Rqlite.slnx`. CI calls the shared `test.yml` with `style: false`, so the build is the only style check.
 - The test projects and apps are excluded from Release builds of the solution, so run tests in Debug.
-- File header: every C# file starts with the two-line `// Rqlite …` / `// Copyright (c) bfren …` header (IDE0073, an error in `src` and `apps`).
+- File header: every C# file starts with the two-line `// Rqlite: …` / `// Copyright (c) bfren …` header (IDE0073, an error in `src` and `apps`).
 - Rqlite targets **.NET 11** only (`net11.0`, set in each folder's `Directory.Build.props`). `global.json` pins the .NET 11 SDK (11.0.100, `rollForward: latestFeature`).
 
 ## Rqlite-specific notes
