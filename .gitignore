@@ -401,4 +401,5 @@ Local.pack.props
 .claude/*
 !.claude/settings.json
 
+# Rqlite: Jeebs secrets
 **/jeebsconfig-secrets*

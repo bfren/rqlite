@@ -11,11 +11,10 @@ Published on [NuGet](https://www.nuget.org/packages/rqlite/). User documentation
 
 ## Shared rules
 
-The shared bfren .NET rules (build and test, EditorConfig, style checking, layout, culture, tests, before acting) come from the `dotnet` plugin in [bfren/dotnet](https://github.com/bfren/dotnet), turned on in `.claude/settings.json`. This file adds only what is specific to Rqlite.
+The shared bfren .NET rules come from the `dotnet` plugin in [bfren/dotnet](https://github.com/bfren/dotnet), turned on in `.claude/settings.json`. This file adds only what is specific to Rqlite.
 
-- The solution is `Rqlite.slnx`. CI calls the shared `test.yml` with `style: false`, so the build is the only style check.
-- The test projects and apps are excluded from Release builds of the solution, so run tests in Debug.
-- File header: every C# file starts with the two-line `// Rqlite: …` / `// Copyright (c) bfren …` header (IDE0073, an error in `src` and `apps`).
+- The solution is `Rqlite.slnx`.
+- File header: `// Rqlite: Client for .NET` / `// Copyright (c) bfren - licensed under https://mit.bfren.dev/2023`.
 - Rqlite targets **.NET 11** only (`net11.0`, set in each folder's `Directory.Build.props`). `global.json` pins the .NET 11 SDK (11.0.100, `rollForward: latestFeature`).
 
 ## Rqlite-specific notes
