@@ -46,7 +46,7 @@
     <LocalPackFile>Local.pack.props</LocalPackFile>
     <LocalPackPath>$([MSBuild]::GetPathOfFileAbove('$(LocalPackFile)'))</LocalPackPath>
     <!--<LogoFile>logo.png</LogoFile>
-		<LogoPath>$([System.IO.Path]::Combine('$(SolutionRootPath)', 'artwork', '$(LogoFile)'))</LogoPath>-->
+    <LogoPath>$([System.IO.Path]::Combine('$(SolutionRootPath)', 'artwork', '$(LogoFile)'))</LogoPath>-->
     <ReadmeFile>README.md</ReadmeFile>
     <ReadmePath>$([MSBuild]::GetPathOfFileAbove('$(ReadmeFile)', '$(MSBuildProjectDirectory)'))</ReadmePath>
     <VersionFile>Version</VersionFile>
@@ -83,15 +83,15 @@
   </PropertyGroup>
 
   <!--
-		[Optional]
-		Create Local Packages
-		Use 'DispatchToInnerBuilds' target to run after builds are completed for all frameworks
-			1. Import local repo
-			2. Enable package validation
-			3. Create package
-			4. Publish package to local repository
-			5. Cleanup
-	-->
+    [Optional]
+    Create Local Packages
+    Use 'DispatchToInnerBuilds' target to run after builds are completed for all frameworks
+      1. Import local repo
+      2. Enable package validation
+      3. Create package
+      4. Publish package to local repository
+      5. Cleanup
+  -->
   <Import Project="$(LocalPackPath)" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'"/>
   <PropertyGroup Label="Local Package Validation" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'">
     <EnablePackageValidation>false</EnablePackageValidation>
