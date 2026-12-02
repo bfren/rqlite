@@ -17,9 +17,9 @@ public class with_commands_as_string_params : RqliteClientTests
 		_ = await client.ExecuteAsync(commands);
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 			m => expected == Helpers.ReadContent(m)
-		));
+		), Arg.Any<CancellationToken>());
 	}
 
 	[Fact]
@@ -33,9 +33,9 @@ public class with_commands_as_string_params : RqliteClientTests
 		_ = await client.ExecuteAsync(commands);
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 			m => m.RequestUri!.OriginalString.Contains("transaction")
-		));
+		), Arg.Any<CancellationToken>());
 	}
 
 	public class and_asSingleTransaction
@@ -52,9 +52,9 @@ public class with_commands_as_string_params : RqliteClientTests
 			_ = await client.ExecuteAsync(asTransaction, commands);
 
 			// Assert
-			await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+			await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 				m => asTransaction == m.RequestUri!.OriginalString.Contains("transaction")
-			));
+			), Arg.Any<CancellationToken>());
 		}
 	}
 }
@@ -74,9 +74,9 @@ public class with_parameterised_command : RqliteClientTests
 		_ = await client.ExecuteAsync(command, param);
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 			m => expected == Helpers.ReadContent(m)
-		));
+		), Arg.Any<CancellationToken>());
 	}
 }
 
@@ -97,9 +97,9 @@ public class with_parameterised_commands_as_tuple_params : RqliteClientTests
 		_ = await client.ExecuteAsync((c0, v0), (c1, v1));
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 			m => expected == Helpers.ReadContent(m)
-		));
+		), Arg.Any<CancellationToken>());
 	}
 
 	[Fact]
@@ -112,9 +112,9 @@ public class with_parameterised_commands_as_tuple_params : RqliteClientTests
 		_ = await client.ExecuteAsync((Rnd.Str, Rnd.Guid), (Rnd.Str, Rnd.Double));
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 			m => !m.RequestUri!.OriginalString.Contains("transaction")
-		));
+		), Arg.Any<CancellationToken>());
 	}
 
 	public class and_asSingleTransaction
@@ -130,9 +130,9 @@ public class with_parameterised_commands_as_tuple_params : RqliteClientTests
 			_ = await client.ExecuteAsync(asTransaction, (Rnd.Str, Rnd.Guid), (Rnd.Str, Rnd.Double));
 
 			// Assert
-			await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+			await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 				m => asTransaction == m.RequestUri!.OriginalString.Contains("transaction")
-			));
+			), Arg.Any<CancellationToken>());
 		}
 	}
 }

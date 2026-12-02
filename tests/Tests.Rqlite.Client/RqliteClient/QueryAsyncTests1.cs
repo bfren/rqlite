@@ -17,9 +17,9 @@ public class with_commands_as_string_params : RqliteClientTests
 		_ = await client.QueryAsync<int>(queries);
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 			m => expected == Helpers.ReadContent(m)
-		));
+		), Arg.Any<CancellationToken>());
 	}
 
 	[Fact]
@@ -33,9 +33,9 @@ public class with_commands_as_string_params : RqliteClientTests
 		_ = await client.QueryAsync<int>(queries);
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 			m => !m.RequestUri!.OriginalString.Contains("transaction")
-		));
+		), Arg.Any<CancellationToken>());
 	}
 }
 
@@ -54,9 +54,9 @@ public class with_parameterised_command : RqliteClientTests
 		_ = await client.QueryAsync<int>(command, param);
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 			m => expected == Helpers.ReadContent(m)
-		));
+		), Arg.Any<CancellationToken>());
 	}
 }
 
@@ -77,9 +77,9 @@ public class with_parameterised_commands_as_tuple_params : RqliteClientTests
 		_ = await client.QueryAsync<int>((c0, v0), (c1, v1));
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 			m => expected == Helpers.ReadContent(m)
-		));
+		), Arg.Any<CancellationToken>());
 	}
 
 	[Fact]
@@ -92,8 +92,8 @@ public class with_parameterised_commands_as_tuple_params : RqliteClientTests
 		_ = await client.QueryAsync<int>((Rnd.Str, Rnd.Guid), (Rnd.Str, Rnd.Double));
 
 		// Assert
-		await v.HttpMessageHandler.Received().SendAsync(Arg.Is<HttpRequestMessage>(
+		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 			m => !m.RequestUri!.OriginalString.Contains("transaction")
-		));
+		), Arg.Any<CancellationToken>());
 	}
 }
