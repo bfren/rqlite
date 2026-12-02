@@ -69,7 +69,7 @@
   <PropertyGroup Label="Package Configuration">
     <Authors>bfren</Authors>
     <Company>bfren.dev</Company>
-    <Copyright>Copyright © bfren.dev $([System.DateTime]::Now.ToString(yyyy))</Copyright>
+    <Copyright>Copyright © bfren.dev 2023-$([System.DateTime]::Now.ToString(yyyy))</Copyright>
     <DebugType>embedded</DebugType>
     <Description>$(MSBuildProjectName) library</Description>
     <!--<PackageIcon>$(LogoFile)</PackageIcon>-->
