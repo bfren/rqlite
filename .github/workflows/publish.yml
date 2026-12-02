@@ -35,23 +35,12 @@ jobs:
         name: nupkgs # uploaded by bfren/dotnet prepare.yml
         path: ${{ env.PACKAGES_DIR }}
     -
-      name: NuGet login # must run from this repo's own workflow file - NuGet rejects logins from shared workflows
-      uses: NuGet/login@v1
-      id: login
+      name: Push # a composite action, so the login runs in this job - NuGet rejects logins from shared workflows
+      uses: bfren/dotnet/.github/actions/nuget-push@main
       with:
-        user: ${{ secrets.NUGET_USER }}
-    -
-      if: ${{ !inputs.dry_run }} # inputs.dry_run is empty on release, so this pushes
-      name: Push
-      run: |
-        dotnet nuget push "${{ env.PACKAGES_DIR }}/*.nupkg" \
-          --skip-duplicate \
-          --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
-          --source https://api.nuget.org/v3/index.json
-        dotnet nuget push "${{ env.PACKAGES_DIR }}/*.nupkg" \
-          --skip-duplicate \
-          --api-key ${{ secrets.GITHUB_TOKEN }} \
-          --source https://nuget.pkg.github.com/bfren/index.json
+        packages-dir: ${{ env.PACKAGES_DIR }}
+        nuget-user: ${{ secrets.NUGET_USER }}
+        dry-run: ${{ inputs.dry_run }} # empty on release, so this pushes
   notify:
     needs: [prepare, nuget]
     if: always() && !inputs.dry_run # always(): otherwise this job is skipped when an earlier job fails, and the failure message is never sent
