@@ -120,7 +120,9 @@ Method QueryAsync
   
 </h3>
 
-<div class="markdown level1 summary"></div>
+<div class="markdown level1 summary"><p>Execute queries and return strongly-typed results. Warning: each query MUST have the same return value or columns,
+or the deserialisation to <code class="typeparamref">T</code> will fail.</p>
+</div>
 <div class="markdown level1 conceptual"></div>
 
 <div class="codewrapper">
@@ -130,19 +132,22 @@ Method QueryAsync
 <h4 class="section">Parameters</h4>
 <dl class="parameters">
   <dt><code>queries</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
-  <dd></dd>
+  <dd><p>Rqlite queries.</p>
+</dd>
 </dl>
 
 <h4 class="section">Returns</h4>
 <dl class="parameters">
   <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;&gt;&gt;</dt>
-  <dd></dd>
+  <dd><p>Query results.</p>
+</dd>
 </dl>
 
 <h4 class="section">Type Parameters</h4>
 <dl class="parameters">
   <dt><code>T</code></dt>
-  <dd></dd>
+  <dd><p>Return model type.</p>
+</dd>
 </dl>
 
 
@@ -161,7 +166,8 @@ Method QueryAsync
   
 </h3>
 
-<div class="markdown level1 summary"></div>
+<div class="markdown level1 summary"><p>Execute parameterised query and return results.</p>
+</div>
 <div class="markdown level1 conceptual"></div>
 
 <div class="codewrapper">
@@ -171,21 +177,25 @@ Method QueryAsync
 <h4 class="section">Parameters</h4>
 <dl class="parameters">
   <dt><code>query</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-  <dd></dd>
+  <dd><p>Rqlite parameterised query.</p>
+</dd>
   <dt><code>param</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
-  <dd></dd>
+  <dd><p>Query parameters - property names must match parameter names.</p>
+</dd>
 </dl>
 
 <h4 class="section">Returns</h4>
 <dl class="parameters">
   <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;&gt;&gt;</dt>
-  <dd></dd>
+  <dd><p>Query results.</p>
+</dd>
 </dl>
 
 <h4 class="section">Type Parameters</h4>
 <dl class="parameters">
   <dt><code>T</code></dt>
-  <dd></dd>
+  <dd><p>Return model type.</p>
+</dd>
 </dl>
 
 
@@ -204,7 +214,9 @@ Method QueryAsync
   
 </h3>
 
-<div class="markdown level1 summary"></div>
+<div class="markdown level1 summary"><p>Execute parameterised queries and return results. Warning: each query MUST have the same return value or columns,
+or the deserialisation to <code class="typeparamref">T</code> will fail.</p>
+</div>
 <div class="markdown level1 conceptual"></div>
 
 <div class="codewrapper">
@@ -214,19 +226,22 @@ Method QueryAsync
 <h4 class="section">Parameters</h4>
 <dl class="parameters">
   <dt><code>queries</code> (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.object-.command">command</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.object-.param">param</a>)[]</dt>
-  <dd></dd>
+  <dd><p>Rqlite parameterised queries and parameters - property names must match parameter names.</p>
+</dd>
 </dl>
 
 <h4 class="section">Returns</h4>
 <dl class="parameters">
   <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;&gt;&gt;</dt>
-  <dd></dd>
+  <dd><p>Query results.</p>
+</dd>
 </dl>
 
 <h4 class="section">Type Parameters</h4>
 <dl class="parameters">
   <dt><code>T</code></dt>
-  <dd></dd>
+  <dd><p>Return model type.</p>
+</dd>
 </dl>
 
 

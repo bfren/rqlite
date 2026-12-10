@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Interface IRqliteClient | Rqlite ">
       
-      
+      <meta name="description" content="Makes requests to Rqlite instance using HttpClient.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -93,7 +93,8 @@ Interface IRqliteClient
   <dl><dt>Assembly</dt><dd>Rqlite.Client.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"></div>
+  <div class="markdown summary"><p>Makes requests to Rqlite instance using HttpClient.</p>
+</div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
@@ -123,7 +124,8 @@ Interface IRqliteClient
 
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClient.JsonOptions.html#Rqlite_Client_IRqliteClient_JsonOptions">JsonOptions</a></dt>
-    <dd></dd>
+    <dd><p>Set by RqliteClientFactory to customise JSON serialisation (e.g. type mapping, property naming).</p>
+</dd>
   </dl>
 
   <h2 class="section" id="methods">Methods
@@ -131,51 +133,69 @@ Interface IRqliteClient
 
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_Boolean_System_String___">ExecuteAsync(bool, params string[])</a></dt>
-    <dd></dd>
+    <dd><p>Execute commands and return results, optionally using a single transaction
+(i.e. if one fails, none will be executed).</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_Boolean_System_ValueTuple_System_String_System_Object____">ExecuteAsync(bool, params (string command, object param)[])</a></dt>
-    <dd></dd>
+    <dd><p>Execute parameterised commands and return results, optionally using a single transaction
+(i.e. if one fails, none will be executed).</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_String_System_Object_">ExecuteAsync(string, object)</a></dt>
-    <dd></dd>
+    <dd><p>Execute parameterised command and return results.</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_String___">ExecuteAsync(params string[])</a></dt>
-    <dd></dd>
+    <dd><p>Execute commands and return results. (Does not use a transaction -
+i.e. if one fails, the others will be executed.)</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_ValueTuple_System_String_System_Object____">ExecuteAsync(params (string command, object param)[])</a></dt>
-    <dd></dd>
+    <dd><p>Execute parameterised commands and return results. (Does not use a transaction -
+i.e. if one fails, the others will be executed.)</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClient.GetScalarAsync.html#Rqlite_Client_IRqliteClient_GetScalarAsync__1_System_String_">GetScalarAsync&lt;T&gt;(string)</a></dt>
-    <dd></dd>
+    <dd><p>Execute a query and return a strongly-typed value.</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClient.GetScalarAsync.html#Rqlite_Client_IRqliteClient_GetScalarAsync__1_System_String_System_Object_">GetScalarAsync&lt;T&gt;(string, object)</a></dt>
-    <dd></dd>
+    <dd><p>Execute parameterised query and return a strongly-typed value.</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClient.GetStatusAsync.html#Rqlite_Client_IRqliteClient_GetStatusAsync">GetStatusAsync()</a></dt>
-    <dd></dd>
+    <dd><p>Use /status endpoint to get the status of the connected Rqlite instance.</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClient.GetVersionAsync.html#Rqlite_Client_IRqliteClient_GetVersionAsync">GetVersionAsync()</a></dt>
-    <dd></dd>
+    <dd><p>Use /status endpoint to check Rqlite is running and return the version of the connected instance.</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClient.QueryAsync.html#Rqlite_Client_IRqliteClient_QueryAsync__1_System_String_System_Object_">QueryAsync&lt;T&gt;(string, object)</a></dt>
-    <dd></dd>
+    <dd><p>Execute parameterised query and return results.</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClient.QueryAsync.html#Rqlite_Client_IRqliteClient_QueryAsync__1_System_String___">QueryAsync&lt;T&gt;(params string[])</a></dt>
-    <dd></dd>
+    <dd><p>Execute queries and return strongly-typed results. Warning: each query MUST have the same return value or columns,
+or the deserialisation to <code class="typeparamref">T</code> will fail.</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClient.QueryAsync.html#Rqlite_Client_IRqliteClient_QueryAsync__1_System_ValueTuple_System_String_System_Object____">QueryAsync&lt;T&gt;(params (string query, object param)[])</a></dt>
-    <dd></dd>
+    <dd><p>Execute parameterised queries and return results. Warning: each query MUST have the same return value or columns,
+or the deserialisation to <code class="typeparamref">T</code> will fail.</p>
+</dd>
   </dl>
 
 

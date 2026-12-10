@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class RqliteClientFactory | Rqlite ">
       
-      
+      <meta name="description" content="Create  instances.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -93,7 +93,8 @@ Class RqliteClientFactory
   <dl><dt>Assembly</dt><dd>Rqlite.Client.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"></div>
+  <div class="markdown summary"><p>Create <a class="xref" href="Rqlite.Client.IRqliteClient.html">IRqliteClient</a> instances.</p>
+</div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
@@ -151,7 +152,8 @@ Class RqliteClientFactory
 
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.RqliteClientFactory.-ctor.html#Rqlite_Client_RqliteClientFactory__ctor_System_Net_Http_IHttpClientFactory_Microsoft_Extensions_Logging_ILogger_Rqlite_Client_RqliteClient__Microsoft_Extensions_Options_IOptions_Rqlite_Client_RqliteOptions__">RqliteClientFactory(IHttpClientFactory, ILogger&lt;RqliteClient&gt;, IOptions&lt;RqliteOptions&gt;)</a></dt>
-    <dd></dd>
+    <dd><p>Create RqliteClient factory instance.</p>
+</dd>
   </dl>
 
   <h2 class="section" id="properties">Properties
@@ -159,7 +161,8 @@ Class RqliteClientFactory
 
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.RqliteClientFactory.JsonOptions.html#Rqlite_Client_RqliteClientFactory_JsonOptions">JsonOptions</a></dt>
-    <dd></dd>
+    <dd><p>Allows custom JSON serialisation (e.g. type mapping, property naming).</p>
+</dd>
   </dl>
 
   <h2 class="section" id="methods">Methods
@@ -167,15 +170,19 @@ Class RqliteClientFactory
 
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.RqliteClientFactory.CreateClient.html#Rqlite_Client_RqliteClientFactory_CreateClient">CreateClient()</a></dt>
-    <dd></dd>
+    <dd><p>Create a new <a class="xref" href="Rqlite.Client.IRqliteClient.html">IRqliteClient</a> using the default named HttpClient
+(see <a class="xref" href="Rqlite.Client.RqliteOptions.DefaultClientName.html#Rqlite_Client_RqliteOptions_DefaultClientName">DefaultClientName</a>.</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.RqliteClientFactory.CreateClient.html#Rqlite_Client_RqliteClientFactory_CreateClient_System_String_">CreateClient(string)</a></dt>
-    <dd></dd>
+    <dd><p>Create a new <a class="xref" href="Rqlite.Client.IRqliteClient.html">IRqliteClient</a> using named HttpClient <code class="paramref">httpClientName</code>.</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.RqliteClientFactory.CreateClientWithDefaults.html#Rqlite_Client_RqliteClientFactory_CreateClientWithDefaults">CreateClientWithDefaults()</a></dt>
-    <dd></dd>
+    <dd><p>Create a client using default values in <a class="xref" href="Rqlite.Client.RqliteOptions.html">RqliteOptions</a>.</p>
+</dd>
   </dl>
 
 

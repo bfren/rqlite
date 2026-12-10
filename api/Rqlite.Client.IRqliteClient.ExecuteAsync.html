@@ -120,7 +120,9 @@ Method ExecuteAsync
   
 </h3>
 
-<div class="markdown level1 summary"></div>
+<div class="markdown level1 summary"><p>Execute commands and return results. (Does not use a transaction -
+i.e. if one fails, the others will be executed.)</p>
+</div>
 <div class="markdown level1 conceptual"></div>
 
 <div class="codewrapper">
@@ -130,13 +132,15 @@ Method ExecuteAsync
 <h4 class="section">Parameters</h4>
 <dl class="parameters">
   <dt><code>commands</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
-  <dd></dd>
+  <dd><p>Rqlite commands.</p>
+</dd>
 </dl>
 
 <h4 class="section">Returns</h4>
 <dl class="parameters">
   <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Rqlite.Client.RqliteCommandResult.html">RqliteCommandResult</a>&gt;&gt;&gt;</dt>
-  <dd></dd>
+  <dd><p>Command results.</p>
+</dd>
 </dl>
 
 
@@ -156,7 +160,9 @@ Method ExecuteAsync
   
 </h3>
 
-<div class="markdown level1 summary"></div>
+<div class="markdown level1 summary"><p>Execute commands and return results, optionally using a single transaction
+(i.e. if one fails, none will be executed).</p>
+</div>
 <div class="markdown level1 conceptual"></div>
 
 <div class="codewrapper">
@@ -166,15 +172,18 @@ Method ExecuteAsync
 <h4 class="section">Parameters</h4>
 <dl class="parameters">
   <dt><code>asSingleTransaction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-  <dd></dd>
+  <dd><p>If true, commands will be executed together as a single transaction.</p>
+</dd>
   <dt><code>commands</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
-  <dd></dd>
+  <dd><p>Rqlite commands.</p>
+</dd>
 </dl>
 
 <h4 class="section">Returns</h4>
 <dl class="parameters">
   <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Rqlite.Client.RqliteCommandResult.html">RqliteCommandResult</a>&gt;&gt;&gt;</dt>
-  <dd></dd>
+  <dd><p>Command results.</p>
+</dd>
 </dl>
 
 
@@ -194,7 +203,8 @@ Method ExecuteAsync
   
 </h3>
 
-<div class="markdown level1 summary"></div>
+<div class="markdown level1 summary"><p>Execute parameterised command and return results.</p>
+</div>
 <div class="markdown level1 conceptual"></div>
 
 <div class="codewrapper">
@@ -204,15 +214,18 @@ Method ExecuteAsync
 <h4 class="section">Parameters</h4>
 <dl class="parameters">
   <dt><code>command</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-  <dd></dd>
+  <dd><p>Rqlite parameterised command.</p>
+</dd>
   <dt><code>param</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
-  <dd></dd>
+  <dd><p>Command parameters - property names must match parameter names.</p>
+</dd>
 </dl>
 
 <h4 class="section">Returns</h4>
 <dl class="parameters">
   <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="Rqlite.Client.RqliteCommandResult.html">RqliteCommandResult</a>&gt;&gt;</dt>
-  <dd></dd>
+  <dd><p>Command results.</p>
+</dd>
 </dl>
 
 
@@ -232,7 +245,9 @@ Method ExecuteAsync
   
 </h3>
 
-<div class="markdown level1 summary"></div>
+<div class="markdown level1 summary"><p>Execute parameterised commands and return results. (Does not use a transaction -
+i.e. if one fails, the others will be executed.)</p>
+</div>
 <div class="markdown level1 conceptual"></div>
 
 <div class="codewrapper">
@@ -242,13 +257,15 @@ Method ExecuteAsync
 <h4 class="section">Parameters</h4>
 <dl class="parameters">
   <dt><code>commands</code> (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.object-.command">command</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.object-.param">param</a>)[]</dt>
-  <dd></dd>
+  <dd><p>Rqlite parameterised commands - property names must match parameter names.</p>
+</dd>
 </dl>
 
 <h4 class="section">Returns</h4>
 <dl class="parameters">
   <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Rqlite.Client.RqliteCommandResult.html">RqliteCommandResult</a>&gt;&gt;&gt;</dt>
-  <dd></dd>
+  <dd><p>Command results.</p>
+</dd>
 </dl>
 
 
@@ -268,7 +285,9 @@ Method ExecuteAsync
   
 </h3>
 
-<div class="markdown level1 summary"></div>
+<div class="markdown level1 summary"><p>Execute parameterised commands and return results, optionally using a single transaction
+(i.e. if one fails, none will be executed).</p>
+</div>
 <div class="markdown level1 conceptual"></div>
 
 <div class="codewrapper">
@@ -278,15 +297,18 @@ Method ExecuteAsync
 <h4 class="section">Parameters</h4>
 <dl class="parameters">
   <dt><code>asSingleTransaction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-  <dd></dd>
+  <dd><p>If true, commands will be executed together as a single transaction.</p>
+</dd>
   <dt><code>commands</code> (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.object-.command">command</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.object-.param">param</a>)[]</dt>
-  <dd></dd>
+  <dd><p>Rqlite parameterised commands - property names must match parameter names.</p>
+</dd>
 </dl>
 
 <h4 class="section">Returns</h4>
 <dl class="parameters">
   <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Rqlite.Client.RqliteCommandResult.html">RqliteCommandResult</a>&gt;&gt;&gt;</dt>
-  <dd></dd>
+  <dd><p>Command results.</p>
+</dd>
 </dl>
 
 
