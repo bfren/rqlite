@@ -25,6 +25,9 @@ trim_trailing_whitespace = false
 indent_style = tab
 indent_size = tab
 tab_size = 4
+# guidance, not checked by the build: read by Rider and Visual Studio's Max Line Length extension, while VS Code needs
+# editor.rulers in the workspace file (bfren/wrap#324)
+max_line_length = 120
 
 # Severities: every style rule is a suggestion, except the few below that can catch a bug or keep the API clean
 dotnet_analyzer_diagnostic.category-Style.severity = suggestion
