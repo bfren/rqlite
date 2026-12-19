@@ -1,4 +1,5 @@
-<Project Sdk="Microsoft.Build.Traversal/2.0.24">
+<Project Sdk="Microsoft.Build.Traversal">
+  <!-- The SDK version is in global.json, because Dependabot does not update one pinned here - #96 -->
   <ItemGroup>
     <ProjectReference Include="src/**/*.csproj" />
   </ItemGroup>
