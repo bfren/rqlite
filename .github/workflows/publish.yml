@@ -46,7 +46,7 @@ jobs:
   notify:
     needs: [prepare, nuget]
     if: always() && !inputs.dry_run # always(): otherwise this job is skipped when an earlier job fails, and the failure message is never sent
-    uses: bfren/dotnet/.github/workflows/notify.yml@main
+    uses: bfren/bfren/.github/workflows/notify.yml@main
     with:
       name: Rqlite
       results: ${{ toJSON(needs.*.result) }}
