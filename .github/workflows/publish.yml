@@ -32,7 +32,7 @@ jobs:
     steps:
     -
       name: Retrieve
-      uses: actions/download-artifact@v8
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
       with:
         name: nupkgs # uploaded by bfren/dotnet prepare.yml
         path: ${{ env.PACKAGES_DIR }}
@@ -46,7 +46,7 @@ jobs:
   notify:
     needs: [prepare, nuget]
     if: always() && !inputs.dry_run # always(): otherwise this job is skipped when an earlier job fails, and the failure message is never sent
-    uses: bfren/bfren/.github/workflows/notify.yml@main
+    uses: bfren/bfren/.github/workflows/notify.yml@021687c8226cd3feac439c60f41b62f1e569a701 # v1.0.0
     with:
       name: Rqlite
       results: ${{ toJSON(needs.*.result) }}
