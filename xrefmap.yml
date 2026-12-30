@@ -2642,6 +2642,22 @@ references:
   fullName.vb: Rqlite.Internal.Response.Response(Of T).Equals
   nameWithType: Response<T>.Equals
   nameWithType.vb: Response(Of T).Equals
+- uid: Rqlite.Internal.Response.Response`1.Error
+  name: Error
+  href: api/Rqlite.Internal.Response.Response-1.Error.html#Rqlite_Internal_Response_Response_1_Error
+  commentId: P:Rqlite.Internal.Response.Response`1.Error
+  fullName: Rqlite.Internal.Response.Response<T>.Error
+  fullName.vb: Rqlite.Internal.Response.Response(Of T).Error
+  nameWithType: Response<T>.Error
+  nameWithType.vb: Response(Of T).Error
+- uid: Rqlite.Internal.Response.Response`1.Error*
+  name: Error
+  href: api/Rqlite.Internal.Response.Response-1.Error.html
+  commentId: Overload:Rqlite.Internal.Response.Response`1.Error
+  fullName: Rqlite.Internal.Response.Response<T>.Error
+  fullName.vb: Rqlite.Internal.Response.Response(Of T).Error
+  nameWithType: Response<T>.Error
+  nameWithType.vb: Response(Of T).Error
 - uid: Rqlite.Internal.Response.Response`1.Errors
   name: Errors
   href: api/Rqlite.Internal.Response.Response-1.Errors.html#Rqlite_Internal_Response_Response_1_Errors

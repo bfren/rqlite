@@ -167,8 +167,14 @@ Class Response&lt;T&gt;
 </h2>
 
   <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Internal.Response.Response-1.Error.html#Rqlite_Internal_Response_Response_1_Error">Error</a></dt>
+    <dd><p>Gets the error when the whole request failed, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> if it did not.
+Errors in individual results are in <a class="xref" href="Rqlite.Internal.Response.Response-1.Errors.html#Rqlite_Internal_Response_Response_1_Errors">Errors</a>.</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Internal.Response.Response-1.Errors.html#Rqlite_Internal_Response_Response_1_Errors">Errors</a></dt>
-    <dd><p>Gets the indexed list of errors while executing a request.</p>
+    <dd><p>Gets the errors in <a class="xref" href="Rqlite.Internal.Response.Response-1.Results.html#Rqlite_Internal_Response_Response_1_Results">Results</a>, where the key is the position of the result.</p>
 </dd>
   </dl>
   <dl class="jumplist">
