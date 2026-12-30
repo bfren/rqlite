@@ -20,7 +20,6 @@ public class when_json_options_are_configured
 		var second = new JsonStringEnumConverter();
 		var services = new ServiceCollection();
 		_ = services.AddLogging();
-		_ = services.AddHttpClient();
 		_ = services.AddSingleton<IConfiguration>(new ConfigurationBuilder().Build());
 		_ = services.AddRqlite();
 		_ = services.Configure<RqliteOptions>(opt => opt.JsonOptions.Converters.Add(first));
@@ -33,6 +32,38 @@ public class when_json_options_are_configured
 		// Assert
 		Assert.Equal<JsonConverter>([first, second], client.JsonOptions.Converters);
 		Assert.True(client.JsonOptions.PropertyNameCaseInsensitive);
+	}
+}
+
+public class when_there_are_no_named_clients
+{
+	[Fact]
+	public void client_uses_global_options()
+	{
+		// Arrange
+		// AddHttpClient() is not called here, because AddRqlite() must register everything the factory needs - #111
+		var config = new ConfigurationBuilder()
+			.AddInMemoryCollection(new Dictionary<string, string?>
+			{
+				["Rqlite:BaseAddress"] = "http://db:4001",
+				["Rqlite:IncludeTimings"] = "true",
+				["Rqlite:TimeoutInSeconds"] = "5"
+			})
+			.Build();
+		var services = new ServiceCollection();
+		_ = services.AddLogging();
+		_ = services.AddSingleton<IConfiguration>(config);
+		_ = services.AddRqlite();
+		using var provider = services.BuildServiceProvider();
+
+		// Act
+		using var result = provider.GetRequiredService<IRqliteClientFactory>().CreateClient();
+
+		// Assert
+		var client = Assert.IsType<RqliteClient>(result);
+		Assert.Equal("http://db:4001/", client.HttpClient.BaseAddress!.AbsoluteUri);
+		Assert.Equal(TimeSpan.FromSeconds(5), client.HttpClient.Timeout);
+		Assert.Contains("timings", client.ExecuteUri().QueryVars.AllKeys);
 	}
 }
 

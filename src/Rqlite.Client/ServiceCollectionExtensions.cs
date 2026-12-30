@@ -25,6 +25,9 @@ public static class ServiceCollectionExtensions
 		_ = @this.AddSingleton<IRqliteClientFactory, RqliteClientFactory>();
 		_ = @this.AddOptions<RqliteOptions>().BindConfiguration("Rqlite");
 
+		// RqliteClientFactory needs IHttpClientFactory even when there are no named clients - #111
+		_ = @this.AddHttpClient();
+
 		// Add configured HttpClients
 		using var provider = @this.BuildServiceProvider();
 		var rqliteOptions = provider.GetRequiredService<IOptions<RqliteOptions>>().Value;
