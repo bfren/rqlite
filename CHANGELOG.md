@@ -27,6 +27,7 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - **Behaviour:** a client with an empty name in `RqliteOptions.Clients` now throws an `OptionsValidationException` when `IRqliteClientFactory` is first resolved, or any `HttpClient` is first created through `IHttpClientFactory`. .NET uses the empty name for the unnamed `HttpClient`, so every unnamed `HttpClient` in the app was given that client's address and login (#134).
 - **Behaviour:** `ExecuteAsync` now runs multiple parameterised commands in a single transaction by default, so if one fails, none are executed: to keep the old behaviour, pass `asSingleTransaction: false` as the first argument. Multiple commands without parameters already used a transaction, although the doc comment said they didn't (#118).
 - **Behaviour:** when `GetScalarAsync` can't convert the value to the type asked for, the failure's message is now `Exception while getting scalar.` (was `Exception while executing request.`). It still holds the exception (#122).
+- **Behaviour:** if you write an `RqliteStatus` as JSON, its property names are now the ones rqlite uses, such as `build` (was `Build`), unless your options already changed them (#151).
 - **Behaviour:** a path in `BaseAddress` is now used. If yours has a path that isn't part of the node's address, remove it, because it was ignored until now. In Rqlite.Internal, `UriBuilder.Build()` returns a path without a `/` at the start (#121).
 
 ### Fixed
@@ -38,6 +39,7 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - Request bodies are no longer copied and decoded for logging when Debug logging is off, so large inserts use less memory (#125).
 - `GetVersionAsync()` now returns `None` when the response has no `build` section, instead of throwing a `NullReferenceException` (#147).
 - Setting `UnmappedMemberHandling.Disallow` in `RqliteOptions.JsonOptions` no longer makes calls fail on rqlite's own response. It still applies to your own types (#147).
+- A failed request no longer returns OK, and `QueryAsync` no longer returns no rows, when `JsonOptions` is case sensitive, such as `new()` or `JsonSerializerOptions.Strict`. The client now reads rqlite's response the same way whatever the options are (#151).
 - Control characters, line and paragraph separators, and characters that change text direction are now written as `\uXXXX` in the Debug log, for requests and responses. A value can no longer clear a terminal, look like a new line, or show the text after it reversed (#147, #149).
 - Escaped quotes and backslashes in a request now stay escaped in the Debug log, so it always shows the same JSON values that were sent (#150).
 - The `Err` logging extension in Rqlite.Internal now logs the failure's exception (#147).
