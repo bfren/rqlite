@@ -11,13 +11,16 @@ public class when_strings_are_separate_arguments
 	// parameter, and rqlite runs that string as its own SQL statement. A build can't contain a call that doesn't
 	// compile, so this checks for the overloads that stop it compiling (#120).
 	[Theory]
-	[InlineData(nameof(IRqliteClient.ExecuteAsync), typeof(string), typeof(string))]
-	[InlineData(nameof(IRqliteClient.ExecuteAsync), typeof(bool), typeof(string), typeof(string))]
-	[InlineData(nameof(IRqliteClient.QueryAsync), typeof(string), typeof(string))]
-	public void does_not_compile(string name, params Type[] parameters)
+	[InlineData(typeof(IRqliteClient), nameof(RqliteClient.ExecuteAsync), typeof(string), typeof(string))]
+	[InlineData(typeof(IRqliteClient), nameof(RqliteClient.ExecuteAsync), typeof(bool), typeof(string), typeof(string))]
+	[InlineData(typeof(IRqliteClient), nameof(RqliteClient.QueryAsync), typeof(string), typeof(string))]
+	[InlineData(typeof(RqliteClient), nameof(RqliteClient.ExecuteAsync), typeof(string), typeof(string))]
+	[InlineData(typeof(RqliteClient), nameof(RqliteClient.ExecuteAsync), typeof(bool), typeof(string), typeof(string))]
+	[InlineData(typeof(RqliteClient), nameof(RqliteClient.QueryAsync), typeof(string), typeof(string))]
+	public void does_not_compile(Type client, string name, params Type[] parameters)
 	{
 		// Arrange
-		var overload = Assert.Single(typeof(IRqliteClient).GetMethods(), m =>
+		var overload = Assert.Single(client.GetMethods(), m =>
 			m.Name == name && m.GetParameters().Select(p => p.ParameterType).SequenceEqual(parameters)
 		);
 
@@ -31,7 +34,7 @@ public class when_strings_are_separate_arguments
 
 public class when_strings_are_in_an_array : RqliteClientTests
 {
-	// Called through the interface, which is where the overloads that don't compile are (#120)
+	// Called through the interface, as apps do (#120)
 	private static async Task SendsBoth(Func<IRqliteClient, string, string, Task> send)
 	{
 		// Arrange

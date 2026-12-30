@@ -68,6 +68,11 @@ public sealed partial class RqliteClient : IRqliteClient
 		ExecuteAsync(true, (command, param)).GetSingleAsync(x => x.Value<RqliteCommandResult>());
 
 	/// <inheritdoc/>
+	[Obsolete(IRqliteClient.TwoStrings, error: true)]
+	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(string command, string value) =>
+		throw new NotSupportedException(IRqliteClient.TwoStrings);
+
+	/// <inheritdoc/>
 	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(params string[] commands) =>
 		ExecuteAsync(true, commands);
 
@@ -80,6 +85,13 @@ public sealed partial class RqliteClient : IRqliteClient
 			jsonOptions: JsonOptions,
 			send: GetResultsAsync<ExecuteResponseResult>
 		);
+
+	/// <inheritdoc/>
+	[Obsolete(IRqliteClient.TwoStringsAfterBool, error: true)]
+	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(
+		bool asSingleTransaction, string command, string value
+	) =>
+		throw new NotSupportedException(IRqliteClient.TwoStringsAfterBool);
 
 	/// <inheritdoc/>
 	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(params (string command, object param)[] commands) =>

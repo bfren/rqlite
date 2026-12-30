@@ -16,12 +16,13 @@ public interface IRqliteClient : IDisposable
 	// A string is a better match for 'params string[]' than for 'object param', so without the overloads that use these
 	// messages a string passed as a parameter is run as its own SQL statement (#120). Their last argument isn't called
 	// 'param', so that 'param: text' still picks 'object param', which sends the text as a parameter.
-	private const string TwoStrings =
+	// They have bodies here so that other classes that implement this interface don't need to change.
+	internal const string TwoStrings =
 		"The second string would be run as SQL. To pass a value, use :name in the SQL and pass new { name }. "
 		+ "To run two statements, pass an array: [\"...\", \"...\"].";
 
 	// There is no (bool, string, object) overload, so a value has to go in a tuple.
-	private const string TwoStringsAfterBool =
+	internal const string TwoStringsAfterBool =
 		"The second string would be run as SQL. To pass a value, use :name in the SQL and pass "
 		+ "(\"...\", new { name }). To run two statements, pass an array: [\"...\", \"...\"].";
 
