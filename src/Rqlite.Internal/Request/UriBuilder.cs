@@ -2,8 +2,7 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
 using System;
-using System.Collections.Specialized;
-using System.Text;
+using System.Collections.Generic;
 
 namespace Rqlite.Internal.Request;
 
@@ -19,9 +18,9 @@ public sealed class UriBuilder(string path)
 	public string Path { get; } = path.TrimStart('/');
 
 	/// <summary>
-	/// Gets the query vars collection.
+	/// Gets the keys of the query vars, which have no values.
 	/// </summary>
-	public NameValueCollection QueryVars { get; } = [];
+	public List<string> QueryVars { get; } = [];
 
 	/// <summary>
 	/// Create builder and optionally include timings with all requests.
@@ -41,7 +40,7 @@ public sealed class UriBuilder(string path)
 	/// </summary>
 	/// <param name="key">Query var key.</param>
 	public void AddQueryVar(string key) =>
-		QueryVars.Add(key, null);
+		QueryVars.Add(key);
 
 	/// <summary>
 	/// Build relative URI.
@@ -49,30 +48,10 @@ public sealed class UriBuilder(string path)
 	/// <returns>Relative URI built with <see cref="Path"/> and the keys in <see cref="QueryVars"/>.</returns>
 	public Uri Build()
 	{
-		// Start URI with path
-		var uri = new StringBuilder("/").Append(Path);
-
 		// If there are query vars we need to add them
-		if (QueryVars.Count > 0)
-		{
-			// Start with query
-			_ = uri.Append('?');
-
-			// Add each query var
-			for (var i = 0; i < QueryVars.Count; i++)
-			{
-				// If this is not the first iteration, append &
-				if (i > 0)
-				{
-					_ = uri.Append('&');
-				}
-
-				// Append key name
-				_ = uri.Append(QueryVars.AllKeys[i]);
-			}
-		}
+		var query = QueryVars.Count > 0 ? "?" + string.Join('&', QueryVars) : string.Empty;
 
 		// Return as relative URI - the base address is defined in the named HttpClient instances
-		return new(uri.ToString(), UriKind.Relative);
+		return new("/" + Path + query, UriKind.Relative);
 	}
 }

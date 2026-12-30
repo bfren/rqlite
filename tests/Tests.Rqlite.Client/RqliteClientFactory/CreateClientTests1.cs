@@ -98,7 +98,7 @@ public class when_Clients_contains_named_client : RqliteClientFactoryTests
 
 		// Assert
 		var client = Assert.IsType<RqliteClient>(result);
-		var single = Assert.Single(client.ExecuteUri().QueryVars.AllKeys);
+		var single = Assert.Single(client.ExecuteUri().QueryVars);
 		Assert.Equal("timings", single);
 	}
 
@@ -113,7 +113,7 @@ public class when_Clients_contains_named_client : RqliteClientFactoryTests
 
 		// Assert
 		var client = Assert.IsType<RqliteClient>(result);
-		Assert.Empty(client.ExecuteUri().QueryVars.AllKeys);
+		Assert.Empty(client.ExecuteUri().QueryVars);
 	}
 
 	[Fact]

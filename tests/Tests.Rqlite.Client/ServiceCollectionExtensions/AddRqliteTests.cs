@@ -64,7 +64,7 @@ public class when_there_are_no_named_clients
 		var client = Assert.IsType<RqliteClient>(result);
 		Assert.Equal("http://db:4001/", client.HttpClient.BaseAddress!.AbsoluteUri);
 		Assert.Equal(TimeSpan.FromSeconds(5), client.HttpClient.Timeout);
-		Assert.Contains("timings", client.ExecuteUri().QueryVars.AllKeys);
+		Assert.Contains("timings", client.ExecuteUri().QueryVars);
 	}
 }
 

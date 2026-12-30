@@ -30,7 +30,7 @@ public class without_DefaultClientName
 			var client = Assert.IsType<RqliteClient>(result);
 			Assert.Equal($"{v.Options.BaseAddress}/", client.HttpClient.BaseAddress!.AbsoluteUri);
 			Assert.Equal(TimeSpan.FromSeconds(v.Options.TimeoutInSeconds), client.HttpClient.Timeout);
-			Assert.Contains("timings", client.ExecuteUri().QueryVars.AllKeys);
+			Assert.Contains("timings", client.ExecuteUri().QueryVars);
 		}
 	}
 
@@ -86,7 +86,7 @@ public class with_DefaultClientName
 			var client = Assert.IsType<RqliteClient>(result);
 			Assert.Equal($"{v.Options.BaseAddress}/", client.HttpClient.BaseAddress!.AbsoluteUri);
 			Assert.Equal(TimeSpan.FromSeconds(v.Options.TimeoutInSeconds), client.HttpClient.Timeout);
-			Assert.Contains("timings", client.ExecuteUri().QueryVars.AllKeys);
+			Assert.Contains("timings", client.ExecuteUri().QueryVars);
 		}
 	}
 

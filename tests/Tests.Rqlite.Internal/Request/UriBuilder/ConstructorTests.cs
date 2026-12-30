@@ -44,7 +44,7 @@ public class when_called
 			var result = new UriBuilder(Rnd.Str, true);
 
 			// Assert
-			var single = Assert.Single(result.QueryVars.AllKeys);
+			var single = Assert.Single(result.QueryVars);
 			Assert.Equal("timings", single);
 		}
 	}

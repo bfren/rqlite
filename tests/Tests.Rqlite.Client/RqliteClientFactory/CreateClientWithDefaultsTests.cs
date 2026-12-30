@@ -27,6 +27,6 @@ public class when_called : RqliteClientFactoryTests
 		var client = Assert.IsType<RqliteClient>(result);
 		Assert.Equal($"{defaults.BaseAddress}/", client.HttpClient.BaseAddress!.AbsoluteUri);
 		Assert.Equal(TimeSpan.FromSeconds(defaults.TimeoutInSeconds), client.HttpClient.Timeout);
-		Assert.Empty(client.ExecuteUri().QueryVars.AllKeys);
+		Assert.Empty(client.ExecuteUri().QueryVars);
 	}
 }

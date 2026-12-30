@@ -8,7 +8,7 @@ namespace Rqlite.Internal.Request.UriBuilderTests.AddQueryVarTests;
 public class with_key
 {
 	[Fact]
-	public void adds_key_to_QueryVars_with_null_value()
+	public void adds_key_to_QueryVars()
 	{
 		// Arrange
 		var key = Rnd.Str;
@@ -18,8 +18,7 @@ public class with_key
 		builder.AddQueryVar(key);
 
 		// Assert
-		var single = Assert.Single(builder.QueryVars.AllKeys);
+		var single = Assert.Single(builder.QueryVars);
 		Assert.Equal(key, single);
-		Assert.Null(builder.QueryVars[key]);
 	}
 }
