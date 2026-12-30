@@ -1,7 +1,6 @@
 // Rqlite: Client for .NET
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -12,7 +11,7 @@ namespace Rqlite.Internal.Response;
 /// </summary>
 /// <typeparam name="T">Result class type.</typeparam>
 public sealed record class Response<T>
-	where T : ResponseResult, new()
+	where T : ResponseResult
 {
 	/// <summary>
 	/// Gets the error when the whole request failed, or <see langword="null"/> if it did not.
@@ -42,25 +41,4 @@ public sealed record class Response<T>
 	/// If IncludeTimings is set, will include the time taken to execute the request.
 	/// </summary>
 	public double Time { get; init; }
-
-	/// <summary>
-	/// Create an empty response.
-	/// </summary>
-	public Response() { }
-
-	/// <summary>
-	/// Create a response with an error message.
-	/// </summary>
-	/// <param name="error">Error message.</param>
-	public Response(string error) : this() =>
-		Results =
-		[
-			new() { Error = error }
-		];
-
-	/// <summary>
-	/// Create a response from an Exception.
-	/// </summary>
-	/// <param name="exception">Exception object.</param>
-	public Response(Exception exception) : this(exception.ToString()) { }
 }

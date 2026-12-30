@@ -20,7 +20,7 @@ public sealed partial class RqliteClient : IRqliteClient
 	/// <returns>Deserialised JSON response.</returns>
 	/// <exception cref="JsonException">If the JSON response returns a null value.</exception>
 	internal async Task<Result<List<T>>> GetResultsAsync<T>(HttpRequestMessage request)
-		where T : ResponseResult, new()
+		where T : ResponseResult
 	{
 		try
 		{
@@ -53,7 +53,7 @@ public sealed partial class RqliteClient : IRqliteClient
 	/// <param name="response">Response from rqlite.</param>
 	/// <returns>The errors, each on its own line, or an empty string if there are none.</returns>
 	private static string GetErrorText<T>(Response<T> response)
-		where T : ResponseResult, new()
+		where T : ResponseResult
 	{
 		var resultErrors = string.Join(Environment.NewLine, response.Errors);
 		return string.IsNullOrEmpty(response.Error) || resultErrors.Length == 0
