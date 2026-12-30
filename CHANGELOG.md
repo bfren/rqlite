@@ -13,6 +13,7 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 ### Fixed
 
 - Client factories no longer share one set of JSON options, so using one factory doesn't stop converters being added to another (#108).
+- `AuthString` now works: the `Authorization` header is sent with the `Basic` scheme, so clients can connect to a node that has basic auth turned on (#110).
 
 ## [2.0.0-beta.5] - 2026-12-29
 
