@@ -6,6 +6,10 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 
 ## [Unreleased]
 
+### Changed
+
+- Rqlite now depends on [Wrap 3.0.0-rc.8](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.8) (was 3.0.0-rc.7) (#128).
+
 ## [2.0.0-beta.7] - 2026-12-30
 
 ### Added
