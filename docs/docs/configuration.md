@@ -98,3 +98,22 @@ using var clientAuth = factory.CreateClient("short_timeout");
 // IncludeTimings: false
 // TimeoutInSeconds: 5
 ```
+
+## JSON Options
+
+To change how values are read and written as JSON, such as by adding a custom converter, configure `RqliteOptions.JsonOptions` when you register Rqlite:
+
+```csharp
+using System.Text.Json.Serialization;
+using Microsoft.Extensions.DependencyInjection;
+using Rqlite.Client;
+
+services.AddRqlite();
+services.Configure<RqliteOptions>(opt =>
+    opt.JsonOptions.Converters.Add(new JsonStringEnumConverter())
+);
+```
+
+These options are used by every client. You can call `Configure` more than once, and each call adds to the same options.
+
+Add converters here and not through `IRqliteClientFactory.JsonOptions`: the options become read-only once a client has made a request, so adding a converter after that throws an `InvalidOperationException`.
