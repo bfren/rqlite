@@ -5,6 +5,7 @@ using System.Net;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace Rqlite.Client.ServiceCollectionExtensionsTests.AddRqliteTests;
 
@@ -244,24 +245,6 @@ public class when_there_are_named_clients
 	}
 
 	[Fact]
-	public void client_with_empty_name_has_its_settings()
-	{
-		// Arrange
-		// "" is also the name of the unnamed HttpClient, but it is a valid key in Clients - #116
-		var services = GetServices().AddRqlite();
-		_ = services.Configure<RqliteOptions>(opt => opt.Clients.Add("", new() { BaseAddress = "http://empty:4001" }));
-		using var provider = services.BuildServiceProvider();
-
-		// Act
-		using var result = provider.GetRequiredService<IRqliteClientFactory>().CreateClient("");
-
-		// Assert
-		var client = Assert.IsType<RqliteClient>(result);
-		Assert.Equal("http://empty:4001/", client.HttpClient.BaseAddress?.AbsoluteUri);
-		Assert.Equal(TimeSpan.FromSeconds(5), client.HttpClient.Timeout);
-	}
-
-	[Fact]
 	public void HttpClient_from_IHttpClientFactory_has_client_settings()
 	{
 		// Arrange
@@ -281,7 +264,7 @@ public class when_there_are_named_clients
 	public void other_HttpClients_are_left_alone(string name)
 	{
 		// Arrange
-		// "" is the unnamed client, which is only an Rqlite client if Clients has that key
+		// "" is the unnamed client, which is never an Rqlite client - #134
 		using var expected = new HttpClient();
 		using var provider = GetServices().AddRqlite().BuildServiceProvider();
 
@@ -293,6 +276,111 @@ public class when_there_are_named_clients
 		Assert.Null(result.DefaultRequestHeaders.Authorization);
 		Assert.Equal(expected.Timeout, result.Timeout);
 		Assert.Equal(expected.DefaultRequestVersion, result.DefaultRequestVersion);
+	}
+}
+
+public class when_client_has_empty_name
+{
+	// "" is also the name of the unnamed HttpClient, so accepting it would give this login to every one of them - #134
+	private const string AuthString =
+		"bob:secret1";
+
+	private static ServiceCollection GetServices(params (string key, string value)[] settings)
+	{
+		var config = new ConfigurationBuilder()
+			.AddInMemoryCollection(settings.ToDictionary(x => x.key, x => (string?)x.value))
+			.Build();
+		var services = new ServiceCollection();
+		_ = services.AddLogging();
+		_ = services.AddSingleton<IConfiguration>(config);
+		return services;
+	}
+
+	private static void AddClient(IServiceCollection services, string name) =>
+		services.Configure<RqliteOptions>(opt => opt.Clients.Add(name, new() { AuthString = AuthString }));
+
+	private static void AssertClearError(OptionsValidationException ex)
+	{
+		var message = Assert.Single(ex.Failures);
+		Assert.Contains("empty name", message);
+		Assert.DoesNotContain(AuthString, message);
+	}
+
+	[Fact]
+	public void throws_if_client_is_added_in_code()
+	{
+		// Arrange
+		var services = GetServices().AddRqlite();
+		AddClient(services, "");
+		using var provider = services.BuildServiceProvider();
+
+		// Act
+		var result = Record.Exception(provider.GetRequiredService<IRqliteClientFactory>);
+
+		// Assert
+		AssertClearError(Assert.IsType<OptionsValidationException>(result));
+	}
+
+	[Fact]
+	public void throws_if_client_is_in_configuration()
+	{
+		// Arrange
+		using var provider = GetServices(("Rqlite:Clients::AuthString", AuthString)).AddRqlite().BuildServiceProvider();
+
+		// Act
+		var result = Record.Exception(provider.GetRequiredService<IRqliteClientFactory>);
+
+		// Assert
+		AssertClearError(Assert.IsType<OptionsValidationException>(result));
+	}
+
+	[Fact]
+	public void unnamed_HttpClient_is_not_created()
+	{
+		// Arrange
+		var services = GetServices().AddRqlite();
+		AddClient(services, "");
+		using var provider = services.BuildServiceProvider();
+		var factory = provider.GetRequiredService<IHttpClientFactory>();
+
+		// Act
+		var result = Record.Exception(factory.CreateClient);
+
+		// Assert
+		AssertClearError(Assert.IsType<OptionsValidationException>(result));
+	}
+
+	[Fact]
+	public void calling_AddRqlite_again_does_not_repeat_the_error()
+	{
+		// Arrange
+		// OptionsBuilder.Validate() would add the check again, and the message would be written twice - #134
+		var services = GetServices().AddRqlite().AddRqlite();
+		AddClient(services, "");
+		using var provider = services.BuildServiceProvider();
+
+		// Act
+		var result = Record.Exception(provider.GetRequiredService<IRqliteClientFactory>);
+
+		// Assert
+		AssertClearError(Assert.IsType<OptionsValidationException>(result));
+	}
+
+	[Fact]
+	public void name_made_of_spaces_is_allowed()
+	{
+		// Arrange
+		// only "" is the name of the unnamed HttpClient - #134
+		var services = GetServices().AddRqlite();
+		AddClient(services, " ");
+		using var provider = services.BuildServiceProvider();
+
+		// Act
+		using var result = provider.GetRequiredService<IRqliteClientFactory>().CreateClient(" ");
+
+		// Assert
+		var client = Assert.IsType<RqliteClient>(result);
+		Assert.NotNull(client.HttpClient.DefaultRequestHeaders.Authorization);
 	}
 }
 
