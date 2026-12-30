@@ -12,9 +12,14 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - **Breaking:** Rqlite.Internal no longer has `IUriBuilder` (use `UriBuilder`), `QueryResponseResult<T>.Types`, or the `Response<T>` constructors that take an error message or an exception (#127).
 - **Breaking:** query vars in `UriBuilder` no longer have values: `AddQueryVar(string key, string value)` is removed, and `QueryVars` is a `List<string>` of keys (#127).
 - **Breaking:** `ExecuteAsync` (with or without `asSingleTransaction`) and `QueryAsync` no longer compile with exactly two separate strings, such as `client.QueryAsync<Foo>("SELECT * FROM foo WHERE name = ?", input)`, because the second string was run as SQL, not sent as a parameter. To pass a value, use `:name` in the SQL and pass `new { name }`, or the tuple `("...", new { name })` after `asSingleTransaction`. To run two statements, pass an array: `["...", "..."]` (#120).
+- **Breaking:** `RqliteStatusStore.SizeInBytes` is now a `long` (was an `int`), so the status of a node with over 2 GB of data can be read (#119).
 - **Behaviour:** `ExecuteAsync` no longer sends `wait`, which rqlite ignores on writes that aren't queued. Writes still finish before it returns, as before (#127).
 - **Behaviour:** a client with an empty name in `RqliteOptions.Clients` now throws an `OptionsValidationException` when `IRqliteClientFactory` is first resolved, or any `HttpClient` is first created through `IHttpClientFactory`. .NET uses the empty name for the unnamed `HttpClient`, so every unnamed `HttpClient` in the app was given that client's address and login (#134).
 - **Behaviour:** `ExecuteAsync` now runs multiple parameterised commands in a single transaction by default, so if one fails, none are executed: to keep the old behaviour, pass `asSingleTransaction: false` as the first argument. Multiple commands without parameters already used a transaction, although the doc comment said they didn't (#118).
+
+### Fixed
+
+- `GetStatusAsync()` and `GetVersionAsync()` now log the error and return `None` when the request fails or times out, such as when a node is down, instead of throwing (#119).
 
 ## [2.0.0-beta.7] - 2026-12-30
 
