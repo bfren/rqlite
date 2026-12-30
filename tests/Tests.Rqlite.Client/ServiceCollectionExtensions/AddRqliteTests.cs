@@ -351,19 +351,21 @@ public class when_client_has_empty_name
 	}
 
 	[Fact]
-	public void calling_AddRqlite_again_does_not_repeat_the_error()
+	public void unnamed_HttpClient_has_no_login_if_validation_is_bypassed()
 	{
 		// Arrange
-		// OptionsBuilder.Validate() would add the check again, and the message would be written twice - #134
-		var services = GetServices().AddRqlite().AddRqlite();
-		AddClient(services, "");
+		// .NET only validates options it builds itself, so an app's own IOptions can still have an empty name - #134
+		var options = new RqliteOptions { Clients = { [""] = new() { AuthString = AuthString } } };
+		var services = GetServices().AddRqlite();
+		_ = services.AddSingleton(Options.Create(options));
 		using var provider = services.BuildServiceProvider();
 
 		// Act
-		var result = Record.Exception(provider.GetRequiredService<IRqliteClientFactory>);
+		using var result = provider.GetRequiredService<IHttpClientFactory>().CreateClient();
 
 		// Assert
-		AssertClearError(Assert.IsType<OptionsValidationException>(result));
+		Assert.Null(result.BaseAddress);
+		Assert.Null(result.DefaultRequestHeaders.Authorization);
 	}
 
 	[Fact]
