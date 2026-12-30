@@ -91,10 +91,9 @@ public class when_queries_is_not_empty
 			var queries = new[] { Rnd.Str, Rnd.Str };
 			var path = Rnd.Str;
 			var key = Rnd.Str;
-			var value = Rnd.Str;
 			var builder = new UriBuilder(path);
-			builder.AddQueryVar(key, value);
-			var expected = $"/{path}?{key}={value}&associative";
+			builder.AddQueryVar(key);
+			var expected = $"/{path}?{key}&associative";
 			var send = Helpers.GetQuerySubstitute<int>();
 
 			// Act

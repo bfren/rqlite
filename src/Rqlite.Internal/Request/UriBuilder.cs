@@ -44,17 +44,9 @@ public sealed class UriBuilder(string path)
 		QueryVars.Add(key, null);
 
 	/// <summary>
-	/// Add a query var with a value.
-	/// </summary>
-	/// <param name="key">Query var key.</param>
-	/// <param name="value">Query var value.</param>
-	public void AddQueryVar(string key, string value) =>
-		QueryVars.Add(key, value);
-
-	/// <summary>
 	/// Build relative URI.
 	/// </summary>
-	/// <returns>Relative URI built with <see cref="Path"/> and query from <see cref="QueryVars"/>.</returns>
+	/// <returns>Relative URI built with <see cref="Path"/> and the keys in <see cref="QueryVars"/>.</returns>
 	public Uri Build()
 	{
 		// Start URI with path
@@ -76,15 +68,7 @@ public sealed class UriBuilder(string path)
 				}
 
 				// Append key name
-				var key = QueryVars.AllKeys[i];
-				_ = uri.Append(key);
-
-				// Append value with = if value is not null
-				var values = QueryVars.Get(key);
-				if (values is not null)
-				{
-					_ = uri.Append('=').Append(Uri.EscapeDataString(values));
-				}
+				_ = uri.Append(QueryVars.AllKeys[i]);
 			}
 		}
 

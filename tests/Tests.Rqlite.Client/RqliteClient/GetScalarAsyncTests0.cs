@@ -50,10 +50,9 @@ public class when_called
 			// Arrange
 			var path = Rnd.Str;
 			var key = Rnd.Str;
-			var value = Rnd.Str;
 			var builder = new UriBuilder(path);
-			builder.AddQueryVar(key, value);
-			var expected = $"/{path}?{key}={value}";
+			builder.AddQueryVar(key);
+			var expected = $"/{path}?{key}";
 			var send = Helpers.GetScalarSubstitute<int>();
 
 			// Act

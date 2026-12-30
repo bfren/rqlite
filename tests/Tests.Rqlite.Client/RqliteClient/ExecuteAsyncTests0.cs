@@ -72,10 +72,9 @@ public class when_commands_is_not_empty
 			var commands = new[] { Rnd.Str, Rnd.Str };
 			var path = Rnd.Str;
 			var key = Rnd.Str;
-			var value = Rnd.Str;
 			var builder = new UriBuilder(path);
-			builder.AddQueryVar(key, value);
-			var expected = $"/{path}?{key}={value}";
+			builder.AddQueryVar(key);
+			var expected = $"/{path}?{key}";
 			var send = Helpers.GetExecuteSubstitute(Rnd.Int, Rnd.Int);
 
 			// Act
