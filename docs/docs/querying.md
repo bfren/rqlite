@@ -14,7 +14,7 @@ Don't pass a string on its own: `ExecuteAsync` and `QueryAsync` run each separat
 
 ## Bytes
 
-A `byte[]` parameter is stored as a BLOB. Use a column declared `BLOB`, and it reads back as the same bytes:
+A `byte[]` parameter is stored as a BLOB, which needs rqlite 8.31.0 or later: an older node rejects the request. Use a column declared `BLOB`, and it reads back as the same bytes:
 
 ```csharp
 await client.ExecuteAsync("CREATE TABLE file (id INTEGER PRIMARY KEY, data BLOB)");
@@ -33,7 +33,9 @@ var max = hex.Map(x => Convert.FromHexString(x));
 
 Up to version 2.0.0-beta.7, `byte[]` was stored as base64 text. Those values still read as the same bytes (but not with `hex()`), and `WHERE data = :data` doesn't match them until you save them again.
 
-To keep storing base64 text, such as when your bytes are in a `TEXT` column, add .NET's own converter when you register Rqlite. Any converter you add for `byte[]` is used instead of the default one:
+`Memory<byte>` and `ReadOnlyMemory<byte>` parameters are still stored as base64 text, so use `byte[]` instead.
+
+To keep storing base64 text, such as when your bytes are in a `TEXT` column or your node is older than 8.31.0, add .NET's own converter when you register Rqlite. Any converter you add for `byte[]` is used instead of the default one:
 
 ```csharp
 using System.Text.Json;
