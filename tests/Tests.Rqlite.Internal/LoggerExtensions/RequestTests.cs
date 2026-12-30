@@ -77,7 +77,7 @@ public abstract class LoggerMock(LogLevel minimum) : ILogger
 		Exception? exception,
 		Func<TState, Exception?, string> formatter
 	) =>
-		Log(logLevel, formatter(state, exception));
+		Log(logLevel, formatter(state, exception), exception);
 
-	public abstract void Log(LogLevel logLevel, string message);
+	public abstract void Log(LogLevel logLevel, string message, Exception? exception = null);
 }
