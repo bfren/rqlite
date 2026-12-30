@@ -2,6 +2,7 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
 using System.Collections.Generic;
+using System.Text.Json;
 
 namespace Rqlite.Client;
 
@@ -29,6 +30,13 @@ public sealed record class RqliteOptions
 	/// The default timeout in seconds.
 	/// </summary>
 	public int TimeoutInSeconds { get; init; } = 30;
+
+	/// <summary>
+	/// Gets the JSON options used by every client. Add custom converters here when registering services,
+	/// because the options become read-only once a client has made a request.
+	/// </summary>
+	public JsonSerializerOptions JsonOptions { get; } =
+		new() { PropertyNameCaseInsensitive = true };
 
 	/// <summary>
 	/// Rqlite clients to be configured.

@@ -16,7 +16,7 @@ public abstract class RqliteClientTests
 		{
 			var status = handler.Status;
 			var value = handler.Value;
-			return Task.FromResult(new HttpResponseMessage(status) { Content = content ?? new Internal.Request.JsonContent(value, RqliteClientFactory.DefaultJsonOptions) });
+			return Task.FromResult(new HttpResponseMessage(status) { Content = content ?? new Internal.Request.JsonContent(value, Helpers.JsonOptions) });
 		});
 
 		var httpClient = new HttpClient(handler) { BaseAddress = new("http://localhost:4001") };
@@ -25,11 +25,11 @@ public abstract class RqliteClientTests
 
 		var logger = Substitute.ForPartsOf<LoggerMock>();
 
-		return (new(httpClient, RqliteClientFactory.DefaultJsonOptions, includeTimings, logger), new(httpClient, handler, includeTimings, logger));
+		return (new(httpClient, Helpers.JsonOptions, includeTimings, logger), new(httpClient, handler, includeTimings, logger));
 	}
 
 	protected static string Json<T>(T obj) =>
-		JsonSerializer.Serialize(obj, RqliteClientFactory.DefaultJsonOptions);
+		JsonSerializer.Serialize(obj, Helpers.JsonOptions);
 
 	public sealed record class Vars(
 		HttpClient HttpClient,

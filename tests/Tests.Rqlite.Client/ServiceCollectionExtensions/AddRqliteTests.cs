@@ -1,0 +1,37 @@
+// Rqlite: Unit Tests
+// Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
+
+using System.Text.Json.Serialization;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Rqlite.Client.ServiceCollectionExtensionsTests.AddRqliteTests;
+
+/// <see cref="ServiceCollectionExtensions.AddRqlite(IServiceCollection)"/>
+
+public class when_json_options_are_configured
+{
+	[Fact]
+	public void every_converter_reaches_the_clients()
+	{
+		// Arrange
+		// converters are added at registration, because the options are read-only after the first request - #108
+		var first = new JsonStringEnumConverter();
+		var second = new JsonStringEnumConverter();
+		var services = new ServiceCollection();
+		_ = services.AddLogging();
+		_ = services.AddHttpClient();
+		_ = services.AddSingleton<IConfiguration>(new ConfigurationBuilder().Build());
+		_ = services.AddRqlite();
+		_ = services.Configure<RqliteOptions>(opt => opt.JsonOptions.Converters.Add(first));
+		_ = services.Configure<RqliteOptions>(opt => opt.JsonOptions.Converters.Add(second));
+		using var provider = services.BuildServiceProvider();
+
+		// Act
+		using var client = provider.GetRequiredService<IRqliteClientFactory>().CreateClient();
+
+		// Assert
+		Assert.Equal<JsonConverter>([first, second], client.JsonOptions.Converters);
+		Assert.True(client.JsonOptions.PropertyNameCaseInsensitive);
+	}
+}

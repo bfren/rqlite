@@ -2,12 +2,19 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
 using System.Text;
+using System.Text.Json;
 using Rqlite.Internal.Response;
 
 namespace Rqlite.Client;
 
 internal static class Helpers
 {
+	/// <summary>
+	/// The default options, so tests use the same JSON settings as real clients.
+	/// </summary>
+	public static JsonSerializerOptions JsonOptions { get; } =
+		new RqliteOptions().JsonOptions;
+
 	#region ExecuteAsync
 
 	public static Func<HttpRequestMessage, Task<Result<List<ExecuteResponseResult>>>> GetExecuteSubstitute() =>
@@ -72,7 +79,7 @@ internal static class Helpers
 			Store: new(Rnd.Int)
 		);
 
-		return new Internal.Request.JsonContent(content, RqliteClientFactory.DefaultJsonOptions);
+		return new Internal.Request.JsonContent(content, JsonOptions);
 	}
 
 	#endregion
