@@ -22,11 +22,14 @@ public static class ServiceCollectionExtensions
 	{
 		// Register Rqlite classes
 		_ = @this.AddSingleton<IRqliteClientFactory, RqliteClientFactory>();
-		_ = @this.AddOptions<RqliteOptions>().BindConfiguration("Rqlite");
 
-		// Check client names, only once so a second call can't repeat the error, as .Validate() would - #134
-		@this.TryAddEnumerable(
-			ServiceDescriptor.Singleton<IValidateOptions<RqliteOptions>, RejectEmptyClientName>()
+		// "" is also the name of the unnamed HttpClient, so accepting it would mean giving that client's address and
+		// login to every unnamed HttpClient in the app. Names made of spaces don't clash, so they are allowed - #134
+		_ = @this.AddOptions<RqliteOptions>().BindConfiguration("Rqlite").Validate(
+			options => !options.Clients.ContainsKey(Options.DefaultName),
+			"A client in Rqlite settings (RqliteOptions.Clients) has an empty name. Give it a name: "
+				+ ".NET uses the empty name for the unnamed HttpClient, so every unnamed HttpClient in the app would "
+				+ "get this client's address and login."
 		);
 
 		// RqliteClientFactory needs IHttpClientFactory even when there are no named clients - #111
