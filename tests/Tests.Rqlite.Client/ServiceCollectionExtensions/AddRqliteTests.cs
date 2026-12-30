@@ -35,3 +35,35 @@ public class when_json_options_are_configured
 		Assert.True(client.JsonOptions.PropertyNameCaseInsensitive);
 	}
 }
+
+public class when_client_has_auth_string
+{
+	[Theory]
+	[InlineData("bob:secret1", "Ym9iOnNlY3JldDE=")]
+	[InlineData("bob2:secret1", "Ym9iMjpzZWNyZXQx")]
+	public void sends_basic_authorization_header(string authString, string encoded)
+	{
+		// Arrange
+		// without a scheme, padded base64 throws and unpadded base64 is taken as the scheme, so test both - #110
+		var name = Rnd.Str;
+		var config = new ConfigurationBuilder()
+			.AddInMemoryCollection(new Dictionary<string, string?>
+			{
+				[$"Rqlite:Clients:{name}:AuthString"] = authString
+			})
+			.Build();
+		var services = new ServiceCollection();
+		_ = services.AddSingleton<IConfiguration>(config);
+		_ = services.AddRqlite();
+		using var provider = services.BuildServiceProvider();
+
+		// Act
+		using var client = provider.GetRequiredService<IHttpClientFactory>().CreateClient(name);
+
+		// Assert
+		var header = client.DefaultRequestHeaders.Authorization;
+		Assert.NotNull(header);
+		Assert.Equal("Basic", header.Scheme);
+		Assert.Equal(encoded, header.Parameter);
+	}
+}

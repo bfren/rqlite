@@ -39,7 +39,7 @@ public static class ServiceCollectionExtensions
 				if (!string.IsNullOrEmpty(client.AuthString))
 				{
 					var encodedAuth = Convert.ToBase64String(Encoding.UTF8.GetBytes(client.AuthString));
-					opt.DefaultRequestHeaders.Add("Authorization", encodedAuth);
+					opt.DefaultRequestHeaders.Authorization = new("Basic", encodedAuth);
 				}
 			});
 		}
