@@ -10,6 +10,10 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 
 - `RqliteOptions.JsonOptions` sets the JSON options for every client, so custom converters can be added when registering services (#108).
 
+### Changed
+
+- Rqlite now depends on [Wrap 3.0.0-rc.7](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.7) (was 3.0.0-rc.6) (#110).
+
 ### Fixed
 
 - Client factories no longer share one set of JSON options, so using one factory doesn't stop converters being added to another (#108).
