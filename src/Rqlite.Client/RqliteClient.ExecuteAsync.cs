@@ -83,7 +83,7 @@ public sealed partial class RqliteClient : IRqliteClient
 
 	/// <inheritdoc/>
 	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(params (string command, object param)[] commands) =>
-		ExecuteAsync(false, commands);
+		ExecuteAsync(true, commands);
 
 	/// <inheritdoc/>
 	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(bool asSingleTransaction, params (string command, object param)[] commands) =>
