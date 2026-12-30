@@ -8,17 +8,25 @@ namespace Rqlite.Client.RqliteClientFactoryTests.CreateClientWithDefaultTests;
 public class when_called : RqliteClientFactoryTests
 {
 	[Fact]
-	public void returns_client_with_defaults()
+	public void ignores_global_options()
 	{
 		// Arrange
-		var (factory, v) = Setup();
+		// this is the only way to get a client without any configured values - #111
+		var defaults = new RqliteOptions();
+		var (factory, _) = Setup(new()
+		{
+			BaseAddress = "http://db:4001",
+			IncludeTimings = true,
+			TimeoutInSeconds = 5
+		});
 
 		// Act
-		var result = factory.CreateClient();
+		var result = factory.CreateClientWithDefaults();
 
 		// Assert
 		var client = Assert.IsType<RqliteClient>(result);
-		Assert.Equal($"{v.Options.BaseAddress}/", client.HttpClient.BaseAddress!.AbsoluteUri);
-		Assert.Equal(TimeSpan.FromSeconds(v.Options.TimeoutInSeconds), client.HttpClient.Timeout);
+		Assert.Equal($"{defaults.BaseAddress}/", client.HttpClient.BaseAddress!.AbsoluteUri);
+		Assert.Equal(TimeSpan.FromSeconds(defaults.TimeoutInSeconds), client.HttpClient.Timeout);
+		Assert.Empty(client.ExecuteUri().QueryVars.AllKeys);
 	}
 }

@@ -12,10 +12,16 @@ public class without_DefaultClientName
 	public class without_Clients : RqliteClientFactoryTests
 	{
 		[Fact]
-		public void returns_client_with_defaults()
+		public void returns_client_with_global_options()
 		{
 			// Arrange
-			var (factory, v) = Setup();
+			// values that differ from the defaults, so a client built from the defaults fails - #111
+			var (factory, v) = Setup(new()
+			{
+				BaseAddress = "http://db:4001",
+				IncludeTimings = true,
+				TimeoutInSeconds = 5
+			});
 
 			// Act
 			var result = factory.CreateClient();
@@ -24,6 +30,7 @@ public class without_DefaultClientName
 			var client = Assert.IsType<RqliteClient>(result);
 			Assert.Equal($"{v.Options.BaseAddress}/", client.HttpClient.BaseAddress!.AbsoluteUri);
 			Assert.Equal(TimeSpan.FromSeconds(v.Options.TimeoutInSeconds), client.HttpClient.Timeout);
+			Assert.Contains("timings", client.ExecuteUri().QueryVars.AllKeys);
 		}
 	}
 
@@ -60,10 +67,17 @@ public class with_DefaultClientName
 	public class without_Clients : RqliteClientFactoryTests
 	{
 		[Fact]
-		public void returns_client_with_defaults()
+		public void returns_client_with_global_options()
 		{
 			// Arrange
-			var (factory, v) = Setup(new() { DefaultClientName = Rnd.Str });
+			// values that differ from the defaults, so a client built from the defaults fails - #111
+			var (factory, v) = Setup(new()
+			{
+				DefaultClientName = Rnd.Str,
+				BaseAddress = "http://db:4001",
+				IncludeTimings = true,
+				TimeoutInSeconds = 5
+			});
 
 			// Act
 			var result = factory.CreateClient();
@@ -72,6 +86,7 @@ public class with_DefaultClientName
 			var client = Assert.IsType<RqliteClient>(result);
 			Assert.Equal($"{v.Options.BaseAddress}/", client.HttpClient.BaseAddress!.AbsoluteUri);
 			Assert.Equal(TimeSpan.FromSeconds(v.Options.TimeoutInSeconds), client.HttpClient.Timeout);
+			Assert.Contains("timings", client.ExecuteUri().QueryVars.AllKeys);
 		}
 	}
 
