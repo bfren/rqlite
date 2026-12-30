@@ -47,9 +47,9 @@ public sealed class RqliteClientFactory : IRqliteClientFactory
 	public IRqliteClient CreateClient() =>
 		Options.DefaultClientName switch
 		{
-			// without any configured clients, we need to use default options
+			// without any configured clients, we need to use the global options
 			_ when Options.Clients.Count == 0 =>
-				CreateClientWithDefaults(),
+				CreateUnnamedClient(Options),
 
 			// attempt to create the specified client
 			string httpClientName when Options.Clients.Count > 0 =>
@@ -75,17 +75,21 @@ public sealed class RqliteClientFactory : IRqliteClientFactory
 		);
 
 	/// <inheritdoc/>
-	public IRqliteClient CreateClientWithDefaults()
-	{
-		// get default options
-		var options = new RqliteOptions();
+	public IRqliteClient CreateClientWithDefaults() =>
+		CreateUnnamedClient(new());
 
+	/// <summary>
+	/// Create a client that doesn't use a named HttpClient.
+	/// </summary>
+	/// <param name="options">The options to take the base address, timeout and timings setting from.</param>
+	/// <returns>RqliteClient instance.</returns>
+	private RqliteClient CreateUnnamedClient(RqliteOptions options)
+	{
 		// create and configure the HttpClient
 		var httpClient = HttpClientFactory.CreateClient();
 		httpClient.BaseAddress = new(options.BaseAddress);
 		httpClient.Timeout = TimeSpan.FromSeconds(options.TimeoutInSeconds);
 
-		// return default RqliteClient
-		return new RqliteClient(httpClient, JsonOptions, options.IncludeTimings, Logger);
+		return new(httpClient, JsonOptions, options.IncludeTimings, Logger);
 	}
 }

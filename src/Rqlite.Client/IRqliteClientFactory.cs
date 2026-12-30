@@ -17,7 +17,8 @@ public interface IRqliteClientFactory
 
 	/// <summary>
 	/// Create a new <see cref="IRqliteClient"/> using the default named HttpClient
-	/// (see <see cref="RqliteOptions.DefaultClientName"/>.
+	/// (see <see cref="RqliteOptions.DefaultClientName"/>), or the global values in <see cref="RqliteOptions"/>
+	/// if there are no named clients.
 	/// </summary>
 	/// <returns>IRqliteClient instance.</returns>
 	IRqliteClient CreateClient();
@@ -30,8 +31,12 @@ public interface IRqliteClientFactory
 	IRqliteClient CreateClient(string httpClientName);
 
 	/// <summary>
-	/// Create a client using default values in <see cref="RqliteOptions"/>.
+	/// Create a client using the built-in default base address, timeout and timings setting of
+	/// <see cref="RqliteOptions"/>, ignoring any configured values.
 	/// </summary>
+	/// <remarks>
+	/// <see cref="JsonOptions"/> still applies, as it does to every client.
+	/// </remarks>
 	/// <returns>Default RqliteClient instance.</returns>
 	IRqliteClient CreateClientWithDefaults();
 }
