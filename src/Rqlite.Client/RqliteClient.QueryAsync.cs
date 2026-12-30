@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using Rqlite.Internal.Request;
 using Rqlite.Internal.Response;
@@ -70,16 +71,26 @@ public sealed partial class RqliteClient : IRqliteClient
 
 	/// <inheritdoc/>
 	public Task<Result<List<T>>> QueryAsync<T>(params string[] queries) =>
+		QueryAsync<T>(queries, CancellationToken.None);
+
+	/// <inheritdoc/>
+	public Task<Result<List<T>>> QueryAsync<T>(string[] queries, CancellationToken cancellationToken) =>
 		QueryAsync(
 			queries: queries,
 			uriBuilder: QueryUri(),
 			jsonOptions: JsonOptions,
-			send: GetResultsAsync<QueryResponseResult<T>>
+			send: request => GetResultsAsync<QueryResponseResult<T>>(request, cancellationToken)
 		);
 
 	/// <inheritdoc/>
-	public Task<Result<List<T>>> QueryAsync<T>(string query, object param) =>
-		QueryAsync<T>((query, param));
+	public Task<Result<List<T>>> QueryAsync<T>(string query, CancellationToken cancellationToken) =>
+		QueryAsync<T>([query], cancellationToken);
+
+	/// <inheritdoc/>
+	public Task<Result<List<T>>> QueryAsync<T>(
+		string query, object param, CancellationToken cancellationToken = default
+	) =>
+		QueryAsync<T>([(query, param)], cancellationToken);
 
 	/// <inheritdoc/>
 	[Obsolete(IRqliteClient.TwoStrings, error: true)]
@@ -88,10 +99,16 @@ public sealed partial class RqliteClient : IRqliteClient
 
 	/// <inheritdoc/>
 	public Task<Result<List<T>>> QueryAsync<T>(params (string query, object param)[] queries) =>
+		QueryAsync<T>(queries, CancellationToken.None);
+
+	/// <inheritdoc/>
+	public Task<Result<List<T>>> QueryAsync<T>(
+		(string query, object param)[] queries, CancellationToken cancellationToken
+	) =>
 		QueryAsync(
 			queries: (from q in queries select new[] { q.query, q.param }).ToArray(),
 			uriBuilder: QueryUri(),
 			jsonOptions: JsonOptions,
-			send: GetResultsAsync<QueryResponseResult<T>>
+			send: request => GetResultsAsync<QueryResponseResult<T>>(request, cancellationToken)
 		);
 }

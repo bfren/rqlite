@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using Rqlite.Internal.Request;
 using Rqlite.Internal.Response;
@@ -100,21 +101,23 @@ public sealed partial class RqliteClient : IRqliteClient
 	private static partial Failure ExceptionWhileGettingScalar(Exception ex);
 
 	/// <inheritdoc/>
-	public Task<Result<T>> GetScalarAsync<T>(string query) =>
+	public Task<Result<T>> GetScalarAsync<T>(string query, CancellationToken cancellationToken = default) =>
 		GetScalarAsync<string[], T>(
 			query: [query],
 			uriBuilder: QueryUri(),
 			jsonOptions: JsonOptions,
-			send: GetResultsAsync<ScalarResponseResult>
+			send: request => GetResultsAsync<ScalarResponseResult>(request, cancellationToken)
 		);
 
 	/// <inheritdoc/>
-	public Task<Result<T>> GetScalarAsync<T>(string query, object param) =>
+	public Task<Result<T>> GetScalarAsync<T>(
+		string query, object param, CancellationToken cancellationToken = default
+	) =>
 		GetScalarAsync<object[][], T>(
 			query: [[query, param]],
 			uriBuilder: QueryUri(),
 			jsonOptions: JsonOptions,
-			send: GetResultsAsync<ScalarResponseResult>
+			send: request => GetResultsAsync<ScalarResponseResult>(request, cancellationToken)
 		);
 
 }

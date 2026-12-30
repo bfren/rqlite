@@ -23,7 +23,7 @@ public class when_request_fails_as_a_whole : RqliteClientTests
 		var (client, _) = Setup(content: new StringContent(json));
 
 		// Act
-		var result = await client.ExecuteAsync([Rnd.Str, Rnd.Str]);
+		var result = await client.ExecuteAsync([Rnd.Str, Rnd.Str], TestContext.Current.CancellationToken);
 
 		// Assert
 		Assert.Equal($"Errors: {Error}.", result.AssertFailure().ToString());
@@ -37,7 +37,7 @@ public class when_request_fails_as_a_whole : RqliteClientTests
 		var (client, _) = Setup(content: new StringContent(json));
 
 		// Act
-		var result = await client.QueryAsync<Response>(Rnd.Str);
+		var result = await client.QueryAsync<Response>(Rnd.Str, TestContext.Current.CancellationToken);
 
 		// Assert
 		Assert.Equal($"Errors: {Error}.", result.AssertFailure().ToString());
@@ -51,7 +51,7 @@ public class when_request_fails_as_a_whole : RqliteClientTests
 		var (client, _) = Setup(content: new StringContent(json));
 
 		// Act
-		var result = await client.GetScalarAsync<int>(Rnd.Str);
+		var result = await client.GetScalarAsync<int>(Rnd.Str, TestContext.Current.CancellationToken);
 
 		// Assert
 		Assert.Equal($"Errors: {Error}.", result.AssertFailure().ToString());
@@ -66,7 +66,7 @@ public class when_request_fails_as_a_whole : RqliteClientTests
 		var expected = $"Errors: {Error}{Environment.NewLine}[1, no such table: foo].";
 
 		// Act
-		var result = await client.ExecuteAsync([Rnd.Str, Rnd.Str]);
+		var result = await client.ExecuteAsync([Rnd.Str, Rnd.Str], TestContext.Current.CancellationToken);
 
 		// Assert
 		Assert.Equal(expected, result.AssertFailure().ToString());
@@ -87,7 +87,7 @@ public class when_results_have_identical_errors : RqliteClientTests
 		var (client, _) = Setup(content: new StringContent(Json));
 
 		// Act
-		var result = await client.ExecuteAsync([Rnd.Str, Rnd.Str]);
+		var result = await client.ExecuteAsync([Rnd.Str, Rnd.Str], TestContext.Current.CancellationToken);
 
 		// Assert
 		Assert.Equal(expected, result.AssertFailure().ToString());
@@ -100,7 +100,7 @@ public class when_results_have_identical_errors : RqliteClientTests
 		var (client, _) = Setup(content: new StringContent(Json));
 
 		// Act
-		var result = await client.QueryAsync<Response>([Rnd.Str, Rnd.Str]);
+		var result = await client.QueryAsync<Response>([Rnd.Str, Rnd.Str], TestContext.Current.CancellationToken);
 
 		// Assert
 		Assert.Equal(expected, result.AssertFailure().ToString());
@@ -116,7 +116,7 @@ public class when_results_is_null_without_an_error : RqliteClientTests
 		var (client, _) = Setup(content: new StringContent("""{"results":null}"""));
 
 		// Act
-		var result = await client.ExecuteAsync([Rnd.Str, Rnd.Str]);
+		var result = await client.ExecuteAsync([Rnd.Str, Rnd.Str], TestContext.Current.CancellationToken);
 
 		// Assert
 		_ = result.AssertFailure();

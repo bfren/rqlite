@@ -4,6 +4,7 @@
 using System;
 using System.Net.Http;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Rqlite.Internal;
@@ -56,15 +57,16 @@ public sealed partial class RqliteClient : IRqliteClient
 	/// </summary>
 	/// <typeparam name="T">Response type.</typeparam>
 	/// <param name="request">Request message</param>
+	/// <param name="cancellationToken">Cancels the request.</param>
 	/// <returns>Deserialised JSON response.</returns>
-	internal async Task<Result<T>> SendAsync<T>(HttpRequestMessage request)
+	internal async Task<Result<T>> SendAsync<T>(HttpRequestMessage request, CancellationToken cancellationToken)
 	{
 		// Log the HTTP request
 		Logger.Request(request);
 
 		// Perform HTTP request and log HTTP response
-		var httpResponse = await HttpClient.SendAsync(request);
-		var json = await httpResponse.EnsureSuccessStatusCode().Content.ReadAsStringAsync();
+		var httpResponse = await HttpClient.SendAsync(request, cancellationToken);
+		var json = await httpResponse.EnsureSuccessStatusCode().Content.ReadAsStringAsync(cancellationToken);
 		Logger.ResponseJson(json);
 
 		// Attempt to parse response

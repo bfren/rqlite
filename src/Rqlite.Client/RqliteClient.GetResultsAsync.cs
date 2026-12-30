@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using Rqlite.Internal.Response;
 
@@ -17,16 +18,19 @@ public sealed partial class RqliteClient : IRqliteClient
 	/// </summary>
 	/// <typeparam name="T">Response type.</typeparam>
 	/// <param name="request">Request message</param>
+	/// <param name="cancellationToken">Cancels the request.</param>
 	/// <returns>Deserialised JSON response.</returns>
 	/// <exception cref="JsonException">If the JSON response returns a null value.</exception>
-	internal async Task<Result<List<T>>> GetResultsAsync<T>(HttpRequestMessage request)
+	internal async Task<Result<List<T>>> GetResultsAsync<T>(
+		HttpRequestMessage request, CancellationToken cancellationToken
+	)
 		where T : ResponseResult
 	{
 		try
 		{
 			return await
 				SendAsync<Response<T>>(
-					request
+					request, cancellationToken
 				)
 				.BindAsync(
 					x => GetErrorText(x) switch

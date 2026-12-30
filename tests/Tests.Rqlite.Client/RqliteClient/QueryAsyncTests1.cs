@@ -17,7 +17,7 @@ public class with_commands_as_string_params : RqliteClientTests
 		var expected = Json(queries);
 
 		// Act
-		_ = await client.QueryAsync<int>(queries);
+		_ = await WithoutToken(() => client.QueryAsync<int>(queries));
 
 		// Assert
 		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
@@ -33,7 +33,7 @@ public class with_commands_as_string_params : RqliteClientTests
 		var queries = new[] { Rnd.Str, Rnd.Str };
 
 		// Act
-		_ = await client.QueryAsync<int>(queries);
+		_ = await WithoutToken(() => client.QueryAsync<int>(queries));
 
 		// Assert
 		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
@@ -54,7 +54,7 @@ public class with_parameterised_command : RqliteClientTests
 		var expected = Json(new[] { new object[] { command, param } });
 
 		// Act
-		_ = await client.QueryAsync<int>(command, param);
+		_ = await client.QueryAsync<int>(command, param, TestContext.Current.CancellationToken);
 
 		// Assert
 		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
@@ -77,7 +77,7 @@ public class with_parameterised_commands_as_tuple_params : RqliteClientTests
 		var expected = Json(new[] { new object[] { c0, v0 }, [c1, v1] });
 
 		// Act
-		_ = await client.QueryAsync<int>((c0, v0), (c1, v1));
+		_ = await WithoutToken(() => client.QueryAsync<int>((c0, v0), (c1, v1)));
 
 		// Assert
 		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
@@ -92,7 +92,7 @@ public class with_parameterised_commands_as_tuple_params : RqliteClientTests
 		var (client, v) = Setup();
 
 		// Act
-		_ = await client.QueryAsync<int>((Rnd.Str, Rnd.Guid), (Rnd.Str, Rnd.Double));
+		_ = await WithoutToken(() => client.QueryAsync<int>((Rnd.Str, Rnd.Guid), (Rnd.Str, Rnd.Double)));
 
 		// Assert
 		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
@@ -110,7 +110,9 @@ public class with_param_that_cannot_be_serialised : RqliteClientTests
 		var (client, _) = Setup();
 
 		// Act
-		var result = await client.QueryAsync<int>(Rnd.Str, new { x = double.NaN });
+		var result = await client.QueryAsync<int>(
+			Rnd.Str, new { x = double.NaN }, TestContext.Current.CancellationToken
+		);
 
 		// Assert
 		var failure = result.AssertFailure("Exception while executing queries.");
@@ -133,7 +135,7 @@ public class when_JsonOptions_disallows_unmapped_members : RqliteClientTests
 		var (client, _) = Setup(content: new StringContent(json), jsonOptions: Strict);
 
 		// Act
-		var result = await client.QueryAsync<Response>(Rnd.Str);
+		var result = await client.QueryAsync<Response>(Rnd.Str, TestContext.Current.CancellationToken);
 
 		// Assert
 		var single = Assert.Single(result.AssertOk());
@@ -149,7 +151,7 @@ public class when_JsonOptions_disallows_unmapped_members : RqliteClientTests
 		var (client, _) = Setup(content: new StringContent(json), jsonOptions: Strict);
 
 		// Act
-		var result = await client.QueryAsync<Response>(Rnd.Str);
+		var result = await client.QueryAsync<Response>(Rnd.Str, TestContext.Current.CancellationToken);
 
 		// Assert
 		var ex = Assert.IsType<JsonException>(result.AssertFailure().Exception);

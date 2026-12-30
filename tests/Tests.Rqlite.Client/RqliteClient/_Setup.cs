@@ -36,6 +36,13 @@ public abstract class RqliteClientTests
 		);
 	}
 
+	/// <summary>
+	/// Make a call that doesn't pass a token, to test an overload with 'params', which can't take one. In a test
+	/// method, xUnit1051 asks for a token, which picks another overload, but it doesn't check lambdas (#124).
+	/// </summary>
+	protected static Task<T> WithoutToken<T>(Func<Task<T>> call) =>
+		call();
+
 	protected static string Json<T>(T obj) =>
 		JsonSerializer.Serialize(obj, Helpers.JsonOptions);
 
