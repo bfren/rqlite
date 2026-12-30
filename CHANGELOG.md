@@ -13,6 +13,7 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 ### Changed
 
 - Rqlite now depends on [Wrap 3.0.0-rc.7](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.7) (was 3.0.0-rc.6) (#110).
+- **Behaviour:** a named client's base address, timeout, `Authorization` header and HTTP version are now set by `IRqliteClientFactory.CreateClient(name)`. An `HttpClient` taken straight from `IHttpClientFactory` by the client's name no longer has them, and they replace any set with `AddHttpClient(name, ...)`, though the header only when there is an `AuthString` (#116).
 
 ### Fixed
 
@@ -21,6 +22,8 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - `RqliteOptions.Client.ToString()` no longer shows the username and password in `AuthString`: a set value is written as `***`. Serialising the options, or logging them with a destructuring placeholder such as `{@Client}`, still does (#113).
 - `AddRqlite()` now registers `IHttpClientFactory` when there are no named clients, so `IRqliteClientFactory` can be resolved without calling `AddHttpClient()` first (#111).
 - `CreateClient()` now uses the global `BaseAddress`, `IncludeTimings` and `TimeoutInSeconds` when there are no named clients, instead of the built-in defaults. `CreateClientWithDefaults()` still ignores the configuration (#111).
+- `AddRqlite()` no longer disposes the app's configuration, so `appsettings.json` still reloads when it changes, and more sources can be added to `builder.Configuration` (#116).
+- Clients added in code with `services.Configure<RqliteOptions>(...)` now have their base address and other settings, instead of every request failing (#116).
 
 ## [2.0.0-beta.5] - 2026-12-29
 
