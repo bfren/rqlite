@@ -15,15 +15,21 @@ public sealed record class Response<T>
 	where T : ResponseResult, new()
 {
 	/// <summary>
-	/// Gets the indexed list of errors while executing a request.
+	/// Gets the error when the whole request failed, or <see langword="null"/> if it did not.
+	/// Errors in individual results are in <see cref="Errors"/>.
 	/// </summary>
+	public string? Error { get; init; }
+
+	/// <summary>
+	/// Gets the errors in <see cref="Results"/>, where the key is the position of the result.
+	/// </summary>
+	// the position comes from Select, not IndexOf, which gives equal records the same index;
+	// Results is null when rqlite sends "results":null (#117)
 	public Dictionary<int, string> Errors =>
 		(
-			from x in Results
-			let index = Results.IndexOf(x)
-			let error = x.Error
-			where !string.IsNullOrEmpty(error)
-			select (index, error)
+			from x in (Results ?? []).Select((result, index) => (index, error: result.Error))
+			where !string.IsNullOrEmpty(x.error)
+			select x
 		)
 		.ToDictionary(x => x.index, x => x.error);
 

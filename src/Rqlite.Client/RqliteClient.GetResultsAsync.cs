@@ -29,14 +29,14 @@ public sealed partial class RqliteClient : IRqliteClient
 					request
 				)
 				.BindAsync(
-					x => x.Errors.Count switch
+					x => GetErrorText(x) switch
 					{
-						> 0 =>
-							ErrorsWhileExecutingRequest(string.Join(Environment.NewLine, x.Errors))
-								.WithContext(nameof(RqliteClient), nameof(GetResultsAsync)),
+						"" =>
+							R.Wrap(x.Results),
 
-						_ =>
-							R.Wrap(x.Results)
+						string errors =>
+							ErrorsWhileExecutingRequest(errors)
+								.WithContext(nameof(RqliteClient), nameof(GetResultsAsync))
 					}
 				);
 		}
@@ -44,6 +44,21 @@ public sealed partial class RqliteClient : IRqliteClient
 		{
 			return ExceptionWhileExecutingRequest(ex);
 		}
+	}
+
+	/// <summary>
+	/// Join the error for the whole request, if there is one, and any errors in its results.
+	/// </summary>
+	/// <typeparam name="T">Result class type.</typeparam>
+	/// <param name="response">Response from rqlite.</param>
+	/// <returns>The errors, each on its own line, or an empty string if there are none.</returns>
+	private static string GetErrorText<T>(Response<T> response)
+		where T : ResponseResult, new()
+	{
+		var resultErrors = string.Join(Environment.NewLine, response.Errors);
+		return string.IsNullOrEmpty(response.Error) || resultErrors.Length == 0
+			? response.Error + resultErrors
+			: response.Error + Environment.NewLine + resultErrors;
 	}
 
 	[Failure("Errors: {errors}")]
