@@ -63,6 +63,6 @@ public sealed record class RqliteStatus(
 	/// </summary>
 	/// <param name="SizeInBytes">The size of the attached SQLite store in bytes.</param>
 	public sealed record RqliteStatusStore(
-		[property: JsonPropertyName("dir_size")] int SizeInBytes
+		[property: JsonPropertyName("dir_size")] long SizeInBytes
 	);
 }

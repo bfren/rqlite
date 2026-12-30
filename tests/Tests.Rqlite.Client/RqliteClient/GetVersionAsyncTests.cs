@@ -1,6 +1,8 @@
 // Rqlite: Unit Tests
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
+using System.Net;
+
 namespace Rqlite.Client.RqliteClientTests.GetVersionAsyncTests;
 
 public class when_called : RqliteClientTests
@@ -36,5 +38,21 @@ public class when_status_returns_build_version : RqliteClientTests
 
 		// Assert
 		Assert.Equal(version, result);
+	}
+}
+
+public class when_response_is_not_successful : RqliteClientTests
+{
+	[Fact]
+	public async Task returns_none()
+	{
+		// Arrange
+		var (client, _) = Setup(status: HttpStatusCode.ServiceUnavailable);
+
+		// Act
+		var result = await client.GetVersionAsync();
+
+		// Assert
+		result.AssertNone();
 	}
 }

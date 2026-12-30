@@ -19,13 +19,22 @@ public sealed partial class RqliteClient : IRqliteClient
 			RequestUri = new Uri("/status", UriKind.Relative)
 		};
 
-		return await SendAsync<RqliteStatus>(request).MatchAsync(
-			fFail: e =>
-			{
-				Logger.Err(e);
-				return M.None;
-			},
-			fOk: M.Wrap
-		);
+		try
+		{
+			return await SendAsync<RqliteStatus>(request).MatchAsync(
+				fFail: e =>
+				{
+					Logger.Err(e);
+					return M.None;
+				},
+				fOk: M.Wrap
+			);
+		}
+		catch (Exception ex)
+		{
+			// Log, not Err, because Err leaves out the exception
+			Logger.Log(ExceptionWhileExecutingRequest(ex));
+			return M.None;
+		}
 	}
 }

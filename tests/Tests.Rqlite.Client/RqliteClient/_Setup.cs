@@ -73,8 +73,8 @@ public abstract class RqliteClientTests
 		public bool IsEnabled(LogLevel logLevel) => true;
 
 		public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) =>
-			Log(logLevel, formatter(state, exception));
+			Log(logLevel, formatter(state, exception), exception);
 
-		public abstract void Log(LogLevel logLevel, string message);
+		public abstract void Log(LogLevel logLevel, string message, Exception? exception = null);
 	}
 }
