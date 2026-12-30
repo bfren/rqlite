@@ -57,3 +57,40 @@ public class when_includeTimings_is_false : RqliteClientTests
 		Assert.DoesNotContain("timings", client.QueryUri().QueryVars);
 	}
 }
+
+public class when_HttpClient_has_no_base_address : RqliteClientTests
+{
+	[Fact]
+	public void leaves_it_unset()
+	{
+		// Arrange
+		var (_, v) = Setup();
+		using var httpClient = new HttpClient();
+
+		// Act
+		using var client = new RqliteClient(httpClient, Helpers.JsonOptions, v.IncludeTimings, v.Logger);
+
+		// Assert
+		Assert.Null(client.HttpClient.BaseAddress);
+	}
+}
+
+public class when_HttpClient_has_sent_a_request : RqliteClientTests
+{
+	// Setting BaseAddress then throws, even to the same value, so it mustn't be set when it needs no slash (#121)
+	[Fact]
+	public async Task does_not_set_base_address()
+	{
+		// Arrange
+		var (first, v) = Setup();
+		_ = await first.GetStatusAsync(TestContext.Current.CancellationToken);
+
+		// Act
+		var result = Record.Exception(
+			() => new RqliteClient(v.HttpClient, Helpers.JsonOptions, v.IncludeTimings, v.Logger)
+		);
+
+		// Assert
+		Assert.Null(result);
+	}
+}
