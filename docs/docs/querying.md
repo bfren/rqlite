@@ -14,6 +14,6 @@ Don't pass a string on its own: `ExecuteAsync` and `QueryAsync` run each separat
 
 ## Cancelling
 
-Every method takes a `CancellationToken` as its last argument. To pass one with several statements, put them in an array: `client.ExecuteAsync(["...", "..."], cancellationToken)`.
+Every method takes a `CancellationToken` as its last argument. To pass one with several statements, put them in an array: `client.ExecuteAsync(["...", "..."], cancellationToken)`. In `client.ExecuteAsync("...", text, cancellationToken)`, `text` is sent as a parameter, not run as SQL.
 
 Cancelling doesn't throw. It returns a failure whose `Kind` is `FailureKind.Cancelled` (`FailureKind.Timeout` for a timeout), or `None` from `GetStatusAsync` and `GetVersionAsync`. It doesn't undo a write: if rqlite has already received it, it still runs.
