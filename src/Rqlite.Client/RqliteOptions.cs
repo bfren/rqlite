@@ -37,8 +37,12 @@ public sealed record class RqliteOptions
 	/// Gets the JSON options used by every client. Add custom converters here when registering services,
 	/// because the options become read-only once a client has made a request.
 	/// </summary>
+	/// <remarks>
+	/// By default a <c>byte[]</c> is written as an array of numbers, which rqlite stores as a BLOB, and read from
+	/// base64 or an array of numbers. A converter you add for <c>byte[]</c> is used instead.
+	/// </remarks>
 	public JsonSerializerOptions JsonOptions { get; } =
-		new() { PropertyNameCaseInsensitive = true };
+		new() { PropertyNameCaseInsensitive = true, Converters = { new ByteArrayConverterFactory() } };
 
 	/// <summary>
 	/// Rqlite clients to be configured, by name. A name can't be empty, because .NET uses the empty name for the

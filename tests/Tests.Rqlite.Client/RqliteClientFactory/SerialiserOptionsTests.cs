@@ -41,7 +41,7 @@ public class when_another_factory_has_been_used : RqliteClientFactoryTests
 		factory.JsonOptions.Converters.Add(converter);
 
 		// Assert
-		Assert.Same(converter, Assert.Single(factory.JsonOptions.Converters));
-		Assert.Empty(used.JsonOptions.Converters);
+		Assert.Contains(converter, factory.JsonOptions.Converters);
+		Assert.DoesNotContain(converter, used.JsonOptions.Converters);
 	}
 }
