@@ -1,10 +1,9 @@
 // Rqlite: Client for .NET
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
-using System;
-using System.Net;
-using System.Text;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Http;
 using Microsoft.Extensions.Options;
 
 namespace Rqlite.Client;
@@ -28,24 +27,12 @@ public static class ServiceCollectionExtensions
 		// RqliteClientFactory needs IHttpClientFactory even when there are no named clients - #111
 		_ = @this.AddHttpClient();
 
-		// Add configured HttpClients
-		using var provider = @this.BuildServiceProvider();
-		var rqliteOptions = provider.GetRequiredService<IOptions<RqliteOptions>>().Value;
-		foreach (var (name, client) in rqliteOptions.Clients)
-		{
-			_ = @this.AddHttpClient(name, opt =>
-			{
-				opt.DefaultRequestVersion = HttpVersion.Version20;
-				opt.BaseAddress = new(client.BaseAddress ?? rqliteOptions.BaseAddress);
-				opt.Timeout = TimeSpan.FromSeconds(client.TimeoutInSeconds ?? rqliteOptions.TimeoutInSeconds);
-
-				if (!string.IsNullOrEmpty(client.AuthString))
-				{
-					var encodedAuth = Convert.ToBase64String(Encoding.UTF8.GetBytes(client.AuthString));
-					opt.DefaultRequestHeaders.Authorization = new("Basic", encodedAuth);
-				}
-			});
-		}
+		// Configure named HttpClients, only once so a second call can't overwrite the app's own settings.
+		// It is added through a client builder, whichever client that is for, because .NET then runs the app's
+		// ConfigureHttpClientDefaults() before it, even when that is called after AddRqlite() - #116
+		@this.AddHttpClient(Options.DefaultName).Services.TryAddEnumerable(
+			ServiceDescriptor.Singleton<IConfigureOptions<HttpClientFactoryOptions>, ConfigureNamedHttpClients>()
+		);
 
 		return @this;
 	}
