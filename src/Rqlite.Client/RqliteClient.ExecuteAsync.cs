@@ -44,24 +44,34 @@ public sealed partial class RqliteClient : IRqliteClient
 			uriBuilder.AddQueryVar("transaction");
 		}
 
-		var request = new HttpRequestMessage
+		try
 		{
-			Content = new JsonContent(commands, jsonOptions),
-			Method = HttpMethod.Post,
-			RequestUri = uriBuilder.Build(),
-		};
+			var request = new HttpRequestMessage
+			{
+				Content = new JsonContent(commands, jsonOptions),
+				Method = HttpMethod.Post,
+				RequestUri = uriBuilder.Build(),
+			};
 
-		return await
-			send(
-				request
-			)
-			.MapAsync(
-				x => x.Select(RqliteCommandResult.Create).ToList()
-			);
+			return await
+				send(
+					request
+				)
+				.MapAsync(
+					x => x.Select(RqliteCommandResult.Create).ToList()
+				);
+		}
+		catch (Exception ex)
+		{
+			return ExceptionWhileExecutingCommands(ex);
+		}
 	}
 
 	[Failure("You must pass at least one command.")]
 	private static partial Failure NoCommandsPassed();
+
+	[Failure("Exception while executing commands.")]
+	private static partial Failure ExceptionWhileExecutingCommands(Exception ex);
 
 	/// <inheritdoc/>
 	public Task<Result<RqliteCommandResult>> ExecuteAsync(string command, object param) =>

@@ -51,20 +51,25 @@ internal static class Helpers
 
 	#region GetScalarAsync
 
-	public static Func<HttpRequestMessage, Task<Result<List<ScalarResponseResult<T>>>>> GetScalarSubstitute<T>() =>
-		Substitute.For<Func<HttpRequestMessage, Task<Result<List<ScalarResponseResult<T>>>>>>();
+	public static Func<HttpRequestMessage, Task<Result<List<ScalarResponseResult>>>> GetScalarSubstitute() =>
+		Substitute.For<Func<HttpRequestMessage, Task<Result<List<ScalarResponseResult>>>>>();
 
-	public static Func<HttpRequestMessage, Task<Result<List<ScalarResponseResult<T>>>>> GetScalarSubstitute<T>(T returnValue)
+	public static Func<HttpRequestMessage, Task<Result<List<ScalarResponseResult>>>> GetScalarSubstitute<T>(
+		T returnValue
+	)
 		where T : struct
 	{
-		var sub = GetScalarSubstitute<T>();
+		var sub = GetScalarSubstitute();
 		sub.Invoke(default!).ReturnsForAnyArgs(GetScalarResponseResult(returnValue));
 		return sub;
 	}
 
-	public static Result<List<ScalarResponseResult<T>>> GetScalarResponseResult<T>(T value)
+	public static Result<List<ScalarResponseResult>> GetScalarResponseResult<T>(T value)
 		where T : struct =>
-		new List<ScalarResponseResult<T>> { { new() { Values = [[value]] } } };
+		new List<ScalarResponseResult>
+		{
+			new() { Values = [[JsonSerializer.SerializeToElement(value, JsonOptions)]] }
+		};
 
 	#endregion
 

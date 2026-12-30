@@ -158,17 +158,31 @@ public interface IRqliteClient : IDisposable
 	/// <summary>
 	/// Execute a query and return a strongly-typed value.
 	/// </summary>
+	/// <remarks>
+	/// A NULL is a failure. If the value may be NULL, use <c>Maybe&lt;T&gt;</c> as the type, which returns <c>None</c>,
+	/// or <c>COALESCE</c> in the SQL.
+	/// </remarks>
 	/// <typeparam name="T">Return value type.</typeparam>
 	/// <param name="query">Rqlite query.</param>
-	/// <returns>Query value.</returns>
+	/// <returns>
+	/// Query value, or a failure if the request fails or doesn't return exactly one value that
+	/// <typeparamref name="T"/> can hold.
+	/// </returns>
 	Task<Result<T>> GetScalarAsync<T>(string query);
 
 	/// <summary>
 	/// Execute parameterised query and return a strongly-typed value.
 	/// </summary>
+	/// <remarks>
+	/// A NULL is a failure. If the value may be NULL, use <c>Maybe&lt;T&gt;</c> as the type, which returns <c>None</c>,
+	/// or <c>COALESCE</c> in the SQL.
+	/// </remarks>
 	/// <typeparam name="T">Return value type.</typeparam>
 	/// <param name="query">Rqlite parameterised query.</param>
 	/// <param name="param">Query parameters - property names must match parameter names.</param>
-	/// <returns>Query value.</returns>
+	/// <returns>
+	/// Query value, or a failure if the request fails or doesn't return exactly one value that
+	/// <typeparamref name="T"/> can hold.
+	/// </returns>
 	Task<Result<T>> GetScalarAsync<T>(string query, object param);
 }

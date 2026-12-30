@@ -39,15 +39,15 @@ public sealed partial class RqliteClient : IRqliteClient
 
 		uriBuilder.AddQueryVar("associative");
 
-		var request = new HttpRequestMessage
-		{
-			Content = new JsonContent(queries, jsonOptions),
-			Method = HttpMethod.Post,
-			RequestUri = uriBuilder.Build(),
-		};
-
 		try
 		{
+			var request = new HttpRequestMessage
+			{
+				Content = new JsonContent(queries, jsonOptions),
+				Method = HttpMethod.Post,
+				RequestUri = uriBuilder.Build(),
+			};
+
 			return await
 				send(
 					request
