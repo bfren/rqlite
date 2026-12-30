@@ -2,7 +2,9 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
 using System;
+using System.Net;
 using System.Net.Http;
+using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -66,17 +68,35 @@ public sealed class RqliteClientFactory : IRqliteClientFactory
 	public IRqliteClient CreateClient(string httpClientName) =>
 		Options.Clients.GetValueOrNone(httpClientName).Match(
 			fNone: () => throw new UnknownClientException($"Client '{httpClientName}' cannot be found in Rqlite settings."),
-			fSome: x => new RqliteClient(
-				httpClient: HttpClientFactory.CreateClient(httpClientName),
-				jsonOptions: JsonOptions,
-				includeTimings: x.IncludeTimings ?? Options.IncludeTimings,
-				logger: Logger
-			)
+			fSome: x => CreateNamedClient(httpClientName, x)
 		);
 
 	/// <inheritdoc/>
 	public IRqliteClient CreateClientWithDefaults() =>
 		CreateUnnamedClient(new());
+
+	/// <summary>
+	/// Create a client that uses a named HttpClient.
+	/// </summary>
+	/// <param name="name">The name of the HttpClient.</param>
+	/// <param name="client">The connection details, which override the global options.</param>
+	/// <returns>RqliteClient instance.</returns>
+	private RqliteClient CreateNamedClient(string name, RqliteOptions.Client client)
+	{
+		// create and configure the HttpClient
+		var httpClient = HttpClientFactory.CreateClient(name);
+		httpClient.DefaultRequestVersion = HttpVersion.Version20;
+		httpClient.BaseAddress = new(client.BaseAddress ?? Options.BaseAddress);
+		httpClient.Timeout = TimeSpan.FromSeconds(client.TimeoutInSeconds ?? Options.TimeoutInSeconds);
+
+		if (!string.IsNullOrEmpty(client.AuthString))
+		{
+			var encodedAuth = Convert.ToBase64String(Encoding.UTF8.GetBytes(client.AuthString));
+			httpClient.DefaultRequestHeaders.Authorization = new("Basic", encodedAuth);
+		}
+
+		return new(httpClient, JsonOptions, client.IncludeTimings ?? Options.IncludeTimings, Logger);
+	}
 
 	/// <summary>
 	/// Create a client that doesn't use a named HttpClient.
