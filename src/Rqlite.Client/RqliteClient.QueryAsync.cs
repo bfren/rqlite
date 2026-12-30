@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -91,6 +92,11 @@ public sealed partial class RqliteClient : IRqliteClient
 		string query, object param, CancellationToken cancellationToken = default
 	) =>
 		QueryAsync<T>([(query, param)], cancellationToken);
+
+	/// <inheritdoc/>
+	[OverloadResolutionPriority(1)]
+	public Task<Result<List<T>>> QueryAsync<T>(string query, string value, CancellationToken cancellationToken) =>
+		QueryAsync<T>(query, param: value, cancellationToken);
 
 	/// <inheritdoc/>
 	[Obsolete(IRqliteClient.TwoStrings, error: true)]

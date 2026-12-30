@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -81,6 +82,13 @@ public sealed partial class RqliteClient : IRqliteClient
 		ExecuteAsync(true, [(command, param)], cancellationToken).GetSingleAsync(x => x.Value<RqliteCommandResult>());
 
 	/// <inheritdoc/>
+	[OverloadResolutionPriority(1)]
+	public Task<Result<RqliteCommandResult>> ExecuteAsync(
+		string command, string value, CancellationToken cancellationToken
+	) =>
+		ExecuteAsync(command, param: value, cancellationToken);
+
+	/// <inheritdoc/>
 	[Obsolete(IRqliteClient.TwoStrings, error: true)]
 	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(string command, string value) =>
 		throw new NotSupportedException(IRqliteClient.TwoStrings);
@@ -119,6 +127,14 @@ public sealed partial class RqliteClient : IRqliteClient
 	[Obsolete(IRqliteClient.TwoStringsAfterBool, error: true)]
 	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(
 		bool asSingleTransaction, string command, string value
+	) =>
+		throw new NotSupportedException(IRqliteClient.TwoStringsAfterBool);
+
+	/// <inheritdoc/>
+	[Obsolete(IRqliteClient.TwoStringsAfterBool, error: true)]
+	[OverloadResolutionPriority(1)]
+	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(
+		bool asSingleTransaction, string command, string value, CancellationToken cancellationToken
 	) =>
 		throw new NotSupportedException(IRqliteClient.TwoStringsAfterBool);
 

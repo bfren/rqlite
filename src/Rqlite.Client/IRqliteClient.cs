@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -22,10 +23,11 @@ public interface IRqliteClient : IDisposable
 		"The second string would be run as SQL. To pass a value, use :name in the SQL and pass new { name }. "
 		+ "To run two statements, pass an array: [\"...\", \"...\"].";
 
-	// There is no (bool, string, object) overload, so a value has to go in a tuple.
+	// There is no (bool, string, object) overload, so a value has to go in a tuple. The tuple is in an array because a
+	// token can follow an array, but not a separate tuple (#124).
 	internal const string TwoStringsAfterBool =
 		"The second string would be run as SQL. To pass a value, use :name in the SQL and pass "
-		+ "(\"...\", new { name }). To run two statements, pass an array: [\"...\", \"...\"].";
+		+ "[(\"...\", new { name })]. To run two statements, pass an array: [\"...\", \"...\"].";
 
 	/// <summary>
 	/// Set by RqliteClientFactory to customise JSON serialisation (e.g. type mapping, property naming).
@@ -44,7 +46,8 @@ public interface IRqliteClient : IDisposable
 	/// </summary>
 	/// <param name="cancellationToken">Cancels the request, which returns <c>None</c>.</param>
 	/// <returns>
-	/// RqliteStatus values, or <c>None</c> if the request fails or its response can't be read (the error is logged).
+	/// RqliteStatus values, or <c>None</c> if the request fails or its response can't be read (the error is logged), or
+	/// if the request is cancelled (no error is logged).
 	/// </returns>
 	Task<Maybe<RqliteStatus>> GetStatusAsync(CancellationToken cancellationToken = default);
 
@@ -124,6 +127,22 @@ public interface IRqliteClient : IDisposable
 		throw new NotSupportedException(TwoStringsAfterBool);
 
 	/// <summary>
+	/// Not supported: calls with two separate strings don't compile, because the second would be run as SQL.
+	/// </summary>
+	/// <param name="asSingleTransaction">Not used.</param>
+	/// <param name="command">Not used.</param>
+	/// <param name="value">Not used.</param>
+	/// <param name="cancellationToken">Not used.</param>
+	/// <returns>Nothing, because it always throws.</returns>
+	/// <exception cref="NotSupportedException">Always thrown.</exception>
+	[Obsolete(TwoStringsAfterBool, error: true)]
+	[OverloadResolutionPriority(1)]
+	Task<Result<List<RqliteCommandResult>>> ExecuteAsync(
+		bool asSingleTransaction, string command, string value, CancellationToken cancellationToken
+	) =>
+		throw new NotSupportedException(TwoStringsAfterBool);
+
+	/// <summary>
 	/// Execute parameterised command and return results.
 	/// </summary>
 	/// <param name="command">Rqlite parameterised command.</param>
@@ -136,6 +155,23 @@ public interface IRqliteClient : IDisposable
 	Task<Result<RqliteCommandResult>> ExecuteAsync(
 		string command, object param, CancellationToken cancellationToken = default
 	);
+
+	// 'default' can also be a string, so a call with two strings and 'default' as the token would pick
+	// 'params string[]', which sends the second string as SQL. This overload, the same one of QueryAsync, and the one
+	// above that stops these calls compiling after asSingleTransaction are picked instead. They need the priority
+	// because the call is ambiguous without it (#124).
+	/// <summary>
+	/// Execute parameterised command and return results.
+	/// </summary>
+	/// <param name="command">Rqlite parameterised command.</param>
+	/// <param name="value">Command parameter - it is sent as a value, not run as SQL.</param>
+	/// <param name="cancellationToken">
+	/// Cancels the request, which returns a failure of kind <see cref="FailureKind.Cancelled"/>. Commands that rqlite
+	/// has already received still run.
+	/// </param>
+	/// <returns>Command results.</returns>
+	[OverloadResolutionPriority(1)]
+	Task<Result<RqliteCommandResult>> ExecuteAsync(string command, string value, CancellationToken cancellationToken);
 
 	/// <summary>
 	/// Not supported: calls with two separate strings don't compile, because the second would be run as SQL.
@@ -243,6 +279,19 @@ public interface IRqliteClient : IDisposable
 	/// </param>
 	/// <returns>Query results.</returns>
 	Task<Result<List<T>>> QueryAsync<T>(string query, object param, CancellationToken cancellationToken = default);
+
+	/// <summary>
+	/// Execute parameterised query and return results.
+	/// </summary>
+	/// <typeparam name="T">Return model type.</typeparam>
+	/// <param name="query">Rqlite parameterised query.</param>
+	/// <param name="value">Query parameter - it is sent as a value, not run as SQL.</param>
+	/// <param name="cancellationToken">
+	/// Cancels the request, which returns a failure of kind <see cref="FailureKind.Cancelled"/>.
+	/// </param>
+	/// <returns>Query results.</returns>
+	[OverloadResolutionPriority(1)]
+	Task<Result<List<T>>> QueryAsync<T>(string query, string value, CancellationToken cancellationToken);
 
 	/// <summary>
 	/// Not supported: calls with two separate strings don't compile, because the second would be run as SQL.
