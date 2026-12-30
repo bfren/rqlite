@@ -50,6 +50,8 @@ using var client = factory.CreateClient();
 // TimeoutInSeconds: 5
 ```
 
+If your node is behind a reverse proxy that uses a path, include the path in `BaseAddress`, with or without a trailing slash, e.g. `http://proxy/rqlite`.  Requests then go to `http://proxy/rqlite/db/query` and so on, so the proxy needs to remove `/rqlite` before it passes them to the node.
+
 ## Defining Clients
 
 You can define named clients with different options:
