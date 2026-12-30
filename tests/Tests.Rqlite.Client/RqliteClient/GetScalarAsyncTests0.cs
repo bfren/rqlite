@@ -2,26 +2,12 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
 using NSubstitute.ExceptionExtensions;
-using Rqlite.Internal.Request;
+using UriBuilder = Rqlite.Internal.Request.UriBuilder;
 
 namespace Rqlite.Client.RqliteClientTests.GetScalarAsyncTests;
 
 public class when_called
 {
-	[Fact]
-	public async Task builds_uri()
-	{
-		// Arrange
-		var builder = Substitute.For<IUriBuilder>();
-		var send = Helpers.GetScalarSubstitute<int>();
-
-		// Act
-		_ = await RqliteClient.GetScalarAsync(Rnd.Str, builder, Helpers.JsonOptions, send);
-
-		// Assert
-		builder.Received().Build();
-	}
-
 	public class sends_request : RqliteClientTests
 	{
 		[Fact]
@@ -29,7 +15,7 @@ public class when_called
 		{
 			// Arrange
 			var command = Rnd.Str;
-			var builder = Substitute.For<IUriBuilder>();
+			var builder = new UriBuilder(Rnd.Str);
 			var send = Helpers.GetScalarSubstitute<int>();
 			var expected = Json(command);
 
@@ -46,7 +32,7 @@ public class when_called
 		public async Task as_http_post()
 		{
 			// Arrange
-			var builder = Substitute.For<IUriBuilder>();
+			var builder = new UriBuilder(Rnd.Str);
 			var send = Helpers.GetScalarSubstitute<int>();
 
 			// Act
@@ -62,9 +48,11 @@ public class when_called
 		public async Task with_built_uri()
 		{
 			// Arrange
-			var uri = $"https://{Rnd.Str}.com/{Rnd.Str}".ToLowerInvariant();
-			var builder = Substitute.For<IUriBuilder>();
-			builder.Build().Returns(new Uri(uri));
+			var path = Rnd.Str;
+			var key = Rnd.Str;
+			var builder = new UriBuilder(path);
+			builder.AddQueryVar(key);
+			var expected = $"/{path}?{key}";
 			var send = Helpers.GetScalarSubstitute<int>();
 
 			// Act
@@ -72,7 +60,7 @@ public class when_called
 
 			// Assert
 			await send.Received().Invoke(Arg.Is<HttpRequestMessage>(m =>
-				uri == m.RequestUri!.AbsoluteUri
+				expected == m.RequestUri!.OriginalString
 			));
 		}
 
@@ -81,7 +69,7 @@ public class when_called
 		{
 			// Arrange
 			var commands = new[] { Rnd.Str, Rnd.Str };
-			var builder = Substitute.For<IUriBuilder>();
+			var builder = new UriBuilder(Rnd.Str);
 			var expected = Rnd.Int;
 			var send = Helpers.GetScalarSubstitute(expected);
 
@@ -100,7 +88,7 @@ public class when_called
 		public async Task returns_RqliteScalarResponse_with_error()
 		{
 			// Arrange
-			var builder = Substitute.For<IUriBuilder>();
+			var builder = new UriBuilder(Rnd.Str);
 			var expected = new ArgumentNullException(Rnd.Str);
 			var send = Helpers.GetScalarSubstitute<int>();
 			send.Invoke(default!).ThrowsAsyncForAnyArgs(expected);

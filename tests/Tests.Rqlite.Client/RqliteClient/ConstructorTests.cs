@@ -14,7 +14,7 @@ public class when_includeTimings_is_true : RqliteClientTests
 		// Act
 
 		// Assert
-		Assert.Contains("timings", client.ExecuteUri().QueryVars.AllKeys);
+		Assert.Contains("timings", client.ExecuteUri().QueryVars);
 	}
 
 	[Fact]
@@ -26,7 +26,7 @@ public class when_includeTimings_is_true : RqliteClientTests
 		// Act
 
 		// Assert
-		Assert.Contains("timings", client.QueryUri().QueryVars.AllKeys);
+		Assert.Contains("timings", client.QueryUri().QueryVars);
 	}
 }
 
@@ -42,7 +42,7 @@ public class when_includeTimings_is_false : RqliteClientTests
 		// Act
 
 		// Assert
-		Assert.DoesNotContain("timings", client.ExecuteUri().QueryVars.AllKeys);
+		Assert.DoesNotContain("timings", client.ExecuteUri().QueryVars);
 	}
 
 	[Fact]
@@ -54,6 +54,6 @@ public class when_includeTimings_is_false : RqliteClientTests
 		// Act
 
 		// Assert
-		Assert.DoesNotContain("timings", client.QueryUri().QueryVars.AllKeys);
+		Assert.DoesNotContain("timings", client.QueryUri().QueryVars);
 	}
 }
