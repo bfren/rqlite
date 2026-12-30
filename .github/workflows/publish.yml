@@ -20,7 +20,7 @@ jobs:
   prepare:
     uses: bfren/dotnet/.github/workflows/prepare.yml@main
     with:
-      solution: "Rqlite.slnx"
+      solution: "Rqlite (v1).slnx"
   nuget:
     needs: prepare
     runs-on: ubuntu-latest

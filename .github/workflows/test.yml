@@ -12,7 +12,7 @@ jobs:
   test:
     uses: bfren/dotnet/.github/workflows/test.yml@main
     with:
-      solution: "Rqlite.slnx"
+      solution: "Rqlite (v1).slnx"
       name: Rqlite
       configuration: Test
     secrets: inherit
