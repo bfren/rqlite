@@ -118,4 +118,6 @@ services.Configure<RqliteOptions>(opt =>
 
 These options are used by every client. You can call `Configure` more than once, and each call adds to the same options.
 
+They apply to parameters as well as to your own types, so a naming policy also renames parameters. With `JsonNamingPolicy.SnakeCaseLower`, `new { firstName }` is sent as `first_name`: use `:first_name` in the SQL, because **rqlite uses NULL for `:firstName` and returns no error**.
+
 Add converters here and not through `IRqliteClientFactory.JsonOptions`: the options become read-only once a client has made a request, so adding a converter after that throws an `InvalidOperationException`.

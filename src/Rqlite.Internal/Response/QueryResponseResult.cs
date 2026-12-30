@@ -16,5 +16,6 @@ public sealed record class QueryResponseResult<T> : ResponseResult
 	/// <summary>
 	/// List of values.
 	/// </summary>
+	[JsonPropertyName("rows")]
 	public List<T>? Rows { get; init; }
 }

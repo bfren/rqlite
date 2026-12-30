@@ -18,5 +18,6 @@ public sealed record class ScalarResponseResult : ResponseResult
 	/// List of matching values.
 	/// </summary>
 	// raw, so the client can check for a single NULL before converting it (#122)
+	[JsonPropertyName("values")]
 	public List<List<JsonElement>>? Values { get; init; }
 }

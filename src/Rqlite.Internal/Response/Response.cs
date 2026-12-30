@@ -12,6 +12,8 @@ namespace Rqlite.Internal.Response;
 /// </summary>
 /// <typeparam name="T">Result class type.</typeparam>
 // a new rqlite version can send members not read here, and an app may set Disallow in RqliteOptions.JsonOptions (#147)
+// Every member is named, here and in the result types, because an app can also make those options case sensitive. If
+// 'results' and 'error' aren't found, it looks like a response with no errors, so a failed write returns OK (#151)
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 public sealed record class Response<T>
 	where T : ResponseResult
@@ -20,6 +22,7 @@ public sealed record class Response<T>
 	/// Gets the error when the whole request failed, or <see langword="null"/> if it did not.
 	/// Errors in individual results are in <see cref="Errors"/>.
 	/// </summary>
+	[JsonPropertyName("error")]
 	public string? Error { get; init; }
 
 	/// <summary>
@@ -38,10 +41,12 @@ public sealed record class Response<T>
 	/// <summary>
 	/// Request results.
 	/// </summary>
+	[JsonPropertyName("results")]
 	public List<T> Results { get; init; } = [];
 
 	/// <summary>
 	/// If IncludeTimings is set, will include the time taken to execute the request.
 	/// </summary>
+	[JsonPropertyName("time")]
 	public double Time { get; init; }
 }
