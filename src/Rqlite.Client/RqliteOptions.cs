@@ -40,7 +40,8 @@ public sealed record class RqliteOptions
 		new() { PropertyNameCaseInsensitive = true };
 
 	/// <summary>
-	/// Rqlite clients to be configured.
+	/// Rqlite clients to be configured, by name. A name can't be empty, because .NET uses the empty name for the
+	/// unnamed HttpClient.
 	/// </summary>
 	public Dictionary<string, Client> Clients { get; init; } = [];
 
