@@ -6,6 +6,8 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 
 ## [Unreleased]
 
+## [2.0.0-beta.7] - 2026-12-30
+
 ### Added
 
 - `RqliteOptions.JsonOptions` sets the JSON options for every client, so custom converters can be added when registering services (#108).
@@ -14,6 +16,7 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 
 - Rqlite now depends on [Wrap 3.0.0-rc.7](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.7) (was 3.0.0-rc.6) (#110).
 - **Behaviour:** `RqliteOptions` can no longer be configured using `IHttpClientFactory`, such as with `AddOptions<RqliteOptions>().Configure<IHttpClientFactory>(...)`, because it throws a circular dependency error. Use your own `HttpClient` there instead (#116).
+- **Behaviour:** a configuration value that can't be read, such as a timeout that isn't a number, no longer throws in `AddRqlite()`. It throws when `IRqliteClientFactory` is first resolved, or any `HttpClient` is first created through `IHttpClientFactory` (#116).
 
 ### Fixed
 
@@ -39,5 +42,6 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - The package copyright reads "2023-" plus the current year, and the LICENSE links to https://mit.bfren.dev/2023 (#82, #88).
 - Property doc summaries start with "Gets", so the IntelliSense text reads consistently (#88).
 
-[Unreleased]: https://github.com/bfren/rqlite/compare/v2.0.0-beta.5...HEAD
+[Unreleased]: https://github.com/bfren/rqlite/compare/v2.0.0-beta.7...HEAD
+[2.0.0-beta.7]: https://github.com/bfren/rqlite/compare/v2.0.0-beta.5...v2.0.0-beta.7
 [2.0.0-beta.5]: https://github.com/bfren/rqlite/compare/v1.1.11...v2.0.0-beta.5
