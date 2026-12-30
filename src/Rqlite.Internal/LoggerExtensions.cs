@@ -15,9 +15,11 @@ namespace Rqlite.Internal;
 /// </summary>
 public static partial class LoggerExtensions
 {
+	// Matches every JSON escape, not only \uXXXX, so that in \\u0041, which is an escaped backslash and then text, the
+	// second backslash isn't read as the start of another - #150
 	// HT https://stackoverflow.com/a/462586/8199362
-	[GeneratedRegex(@"\\U([0-9A-F]{4})", RegexOptions.IgnoreCase, "en-GB")]
-	private static partial Regex UnicodeEscapedCharacters();
+	[GeneratedRegex(@"\\(?:u([0-9A-Fa-f]{4})|.)")]
+	private static partial Regex JsonEscapes();
 
 	// Control characters, line and paragraph separators, and the characters Unicode lists as Bidi_Control. A value with
 	// one in could clear a terminal, look like a new line, or show the text after it reversed. Other invisible
@@ -36,7 +38,8 @@ public static partial class LoggerExtensions
 
 	/// <summary>
 	/// Unescape UTF8 characters to show correctly in logs. Characters that change how a log displays, such as control
-	/// characters, line separators and those that change text direction, are written as <c>\uXXXX</c>.
+	/// characters, line separators and those that change text direction, are written as <c>\uXXXX</c>. Escaped quotes
+	/// and backslashes stay escaped, so JSON still has the same values.
 	/// </summary>
 	/// <param name="bytes">UTF8 string as byte array.</param>
 	/// <returns>Unescaped string (or empty string if <paramref name="bytes"/> is null or empty).</returns>
@@ -47,10 +50,11 @@ public static partial class LoggerExtensions
 			return string.Empty;
 		}
 
-		var regex = UnicodeEscapedCharacters();
-		return EscapeUnsafe(regex.Replace(
+		return EscapeUnsafe(JsonEscapes().Replace(
 			input: Encoding.UTF8.GetString(bytes),
-			evaluator: match => parse(match).ToString()
+			evaluator: match => match.Groups[1].Success && parse(match) is not ('"' or '\\') and var character
+				? character.ToString()
+				: match.Value
 		));
 
 		static char parse(Match m) =>
