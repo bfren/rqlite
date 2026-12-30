@@ -26,7 +26,7 @@ public interface IRqliteClientFactory
 	/// <summary>
 	/// Create a new <see cref="IRqliteClient"/> using named HttpClient <paramref name="httpClientName"/>.
 	/// </summary>
-	/// <param name="httpClientName">Name of a client in <see cref="RqliteOptions.Clients"/>.</param>
+	/// <param name="httpClientName">Name of a preconfigured HttpClient.</param>
 	/// <returns>IRqliteClient instance.</returns>
 	IRqliteClient CreateClient(string httpClientName);
 

@@ -2,6 +2,9 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Http;
+using Microsoft.Extensions.Options;
 
 namespace Rqlite.Client;
 
@@ -23,6 +26,11 @@ public static class ServiceCollectionExtensions
 
 		// RqliteClientFactory needs IHttpClientFactory even when there are no named clients - #111
 		_ = @this.AddHttpClient();
+
+		// Configure named HttpClients, only once so a second call can't overwrite the app's own settings - #116
+		@this.TryAddEnumerable(
+			ServiceDescriptor.Singleton<IConfigureOptions<HttpClientFactoryOptions>, ConfigureNamedHttpClients>()
+		);
 
 		return @this;
 	}
