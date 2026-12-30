@@ -10,5 +10,6 @@ public sealed partial class RqliteClient : IRqliteClient
 {
 	/// <inheritdoc/>
 	public Task<Maybe<string>> GetVersionAsync(CancellationToken cancellationToken = default) =>
-		GetStatusAsync(cancellationToken).MapAsync(x => x.Build.Version);
+		// Build is null if the response has no 'build' section - #147
+		GetStatusAsync(cancellationToken).BindAsync(x => M.Wrap(x.Build?.Version));
 }
