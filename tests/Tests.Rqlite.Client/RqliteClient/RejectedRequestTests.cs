@@ -139,3 +139,41 @@ public class when_response_has_no_reason : RqliteClientTests
 		Assert.Equal(HttpStatusCode.Unauthorized, exception.StatusCode);
 	}
 }
+
+public class when_response_has_an_unknown_character_set : RqliteClientTests
+{
+	// .NET can't read windows-1252, which a proxy may use for its error page, unless the app adds it (#153)
+	private static StringContent Content()
+	{
+		var content = new StringContent(Rnd.Str);
+		content.Headers.ContentType = new("text/html") { CharSet = "windows-1252" };
+		return content;
+	}
+
+	[Fact]
+	public async Task failure_keeps_exception_with_status_code()
+	{
+		// Arrange
+		var (client, _) = Setup(status: HttpStatusCode.BadGateway, content: Content());
+
+		// Act
+		var result = await client.ExecuteAsync(Rnd.Str, TestContext.Current.CancellationToken);
+
+		// Assert
+		var exception = Assert.IsType<HttpRequestException>(result.AssertFailure().Exception);
+		Assert.Equal(HttpStatusCode.BadGateway, exception.StatusCode);
+	}
+
+	[Fact]
+	public async Task successful_response_keeps_the_exception()
+	{
+		// Arrange
+		var (client, _) = Setup(content: Content());
+
+		// Act
+		var result = await client.ExecuteAsync(Rnd.Str, TestContext.Current.CancellationToken);
+
+		// Assert
+		_ = Assert.IsType<InvalidOperationException>(result.AssertFailure().Exception);
+	}
+}
