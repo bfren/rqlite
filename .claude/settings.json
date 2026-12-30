@@ -12,7 +12,7 @@
   },
   "permissions": {
     "deny": [
-      "Read(**/jeebsconfig-secrets.json)"
+      "Read(**/*secrets*.json)"
     ]
   }
 }
