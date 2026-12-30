@@ -28,11 +28,9 @@ public static partial class LoggerExtensions
 	private static readonly Action<ILogger, string, Exception?> LogResponseJson =
 		LoggerMessage.Define<string>(LogLevel.Debug, new(), "Response JSON: {Json}");
 
-	private static readonly Action<ILogger, string, Exception?> LogVersion =
-		LoggerMessage.Define<string>(LogLevel.Information, new(), "Rqlite version: {Version}");
-
 	/// <summary>
-	/// Unescape UTF8 characters to show correctly in logs.
+	/// Unescape UTF8 characters to show correctly in logs. Control characters, and line and paragraph separators, stay
+	/// escaped.
 	/// </summary>
 	/// <param name="bytes">UTF8 string as byte array.</param>
 	/// <returns>Unescaped string (or empty string if <paramref name="bytes"/> is null or empty).</returns>
@@ -46,11 +44,18 @@ public static partial class LoggerExtensions
 		var regex = UnicodeEscapedCharacters();
 		return regex.Replace(
 			input: Encoding.UTF8.GetString(bytes),
-			evaluator: match => parse(match).ToString()
+			evaluator: match => parse(match) is var c && isSafe(c) ? c.ToString() : match.Value
 		);
 
 		static char parse(Match m) =>
 			(char)int.Parse(m.Groups[1].Value, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+
+		// parameters can hold user input, which could clear a terminal, or look like a new line in a log viewer - #147
+		static bool isSafe(char c) =>
+			!char.IsControl(c)
+			&& char.GetUnicodeCategory(c) is not (
+				UnicodeCategory.LineSeparator or UnicodeCategory.ParagraphSeparator
+			);
 	}
 
 	/// <summary>
@@ -59,7 +64,7 @@ public static partial class LoggerExtensions
 	/// <param name="this">ILogger.</param>
 	/// <param name="value">Failure.</param>
 	public static void Err(this ILogger @this, Failure value) =>
-		LogErr(@this, value, null);
+		LogErr(@this, value, value.Exception);
 
 	/// <summary>
 	/// Log a <see cref="HttpRequestMessage"/>.
@@ -85,12 +90,4 @@ public static partial class LoggerExtensions
 	/// <param name="json">Response JSON string.</param>
 	public static void ResponseJson(this ILogger @this, string json) =>
 		LogResponseJson(@this, json, null);
-
-	/// <summary>
-	/// Log the Rqlite version.
-	/// </summary>
-	/// <param name="this"></param>
-	/// <param name="version">Version string.</param>
-	public static void Version(this ILogger @this, string version) =>
-		LogVersion(@this, version, null);
 }
