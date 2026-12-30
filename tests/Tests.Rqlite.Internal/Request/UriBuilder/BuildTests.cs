@@ -48,7 +48,8 @@ public class with_no_QueryVars
 		var result = builder.Build();
 
 		// Assert
-		Assert.Equal($"/{path}", result.OriginalString);
+		// A slash at the start would replace any path in the base address (#121)
+		Assert.Equal(path, result.OriginalString);
 	}
 }
 
@@ -99,7 +100,7 @@ public class with_QueryVars
 		builder.AddQueryVar(k0);
 		builder.AddQueryVar(k1);
 		builder.AddQueryVar(k2);
-		var expected = $"/{path}?{k0}&{k1}&{k2}";
+		var expected = $"{path}?{k0}&{k1}&{k2}";
 
 		// Act
 		var result = builder.Build();

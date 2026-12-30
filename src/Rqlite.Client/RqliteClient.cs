@@ -50,6 +50,14 @@ public sealed partial class RqliteClient : IRqliteClient
 		(HttpClient, JsonOptions, Logger) = (httpClient, jsonOptions, logger);
 		ExecuteUri = () => new UriBuilder("/db/execute", includeTimings);
 		QueryUri = () => new UriBuilder("/db/query", includeTimings);
+
+		// HttpClient drops the last part of the base address's path unless it ends with a slash. Every client is made
+		// here, so this also covers an address the app sets with AddHttpClient(name, ...). An address that already has
+		// the slash isn't set again, because that throws once the HttpClient has sent a request - #121
+		if (httpClient.BaseAddress is Uri address && !address.AbsolutePath.EndsWith('/'))
+		{
+			httpClient.BaseAddress = new System.UriBuilder(address) { Path = address.AbsolutePath + "/" }.Uri;
+		}
 	}
 
 	/// <summary>

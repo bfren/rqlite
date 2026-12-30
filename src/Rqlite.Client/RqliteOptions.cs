@@ -18,7 +18,8 @@ public sealed record class RqliteOptions
 	public string? DefaultClientName { get; init; }
 
 	/// <summary>
-	/// The default base address for all clients (without trailing slash).
+	/// The default base address for all clients. It can include a path, such as <c>http://host/rqlite</c>, with or
+	/// without a trailing slash.
 	/// </summary>
 	public string BaseAddress { get; init; } = "http://localhost:4001";
 
@@ -51,7 +52,8 @@ public sealed record class RqliteOptions
 	public sealed record class Client
 	{
 		/// <summary>
-		/// Set to override the base address of the Rqlite database instance (without trailing slash).
+		/// Set to override the base address of the Rqlite database instance. It can include a path, such as
+		/// <c>http://host/rqlite</c>, with or without a trailing slash.
 		/// </summary>
 		public string? BaseAddress { get; init; }
 

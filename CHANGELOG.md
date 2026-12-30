@@ -23,12 +23,14 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - **Behaviour:** a client with an empty name in `RqliteOptions.Clients` now throws an `OptionsValidationException` when `IRqliteClientFactory` is first resolved, or any `HttpClient` is first created through `IHttpClientFactory`. .NET uses the empty name for the unnamed `HttpClient`, so every unnamed `HttpClient` in the app was given that client's address and login (#134).
 - **Behaviour:** `ExecuteAsync` now runs multiple parameterised commands in a single transaction by default, so if one fails, none are executed: to keep the old behaviour, pass `asSingleTransaction: false` as the first argument. Multiple commands without parameters already used a transaction, although the doc comment said they didn't (#118).
 - **Behaviour:** when `GetScalarAsync` can't convert the value to the type asked for, the failure's message is now `Exception while getting scalar.` (was `Exception while executing request.`). It still holds the exception (#122).
+- **Behaviour:** a path in `BaseAddress` is now used. If yours has a path that isn't part of the node's address, remove it, because it was ignored until now. In Rqlite.Internal, `UriBuilder.Build()` returns a path without a `/` at the start (#121).
 
 ### Fixed
 
 - `GetStatusAsync()` and `GetVersionAsync()` now log the error and return `None` when the request fails or times out, such as when a node is down, instead of throwing (#119).
 - `ExecuteAsync`, `QueryAsync` and `GetScalarAsync` now return a failure holding the exception when a parameter can't be serialised, such as `double.NaN`, instead of throwing (#122).
 - `GetScalarAsync` now fails with `The value received was NULL.` when the only value is NULL, instead of `Zero or multiple values received - required exactly one.` or a JSON error. `GetScalarAsync<Maybe<T>>` still returns `None` (#122).
+- Requests now keep any path in `BaseAddress`, with or without a trailing slash, so clients can reach a node behind a reverse proxy that uses a path, such as `http://proxy/rqlite` (#121).
 
 ## [2.0.0-beta.7] - 2026-12-30
 

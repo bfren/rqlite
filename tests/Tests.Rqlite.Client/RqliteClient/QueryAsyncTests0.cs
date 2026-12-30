@@ -36,7 +36,7 @@ public class when_queries_is_not_empty
 		var path = Rnd.Str;
 		var builder = new UriBuilder(path);
 		var send = Helpers.GetQuerySubstitute<int>();
-		var expected = $"/{path}?associative";
+		var expected = $"{path}?associative";
 
 		// Act
 		_ = await RqliteClient.QueryAsync(queries, builder, Helpers.JsonOptions, send);
@@ -93,7 +93,7 @@ public class when_queries_is_not_empty
 			var key = Rnd.Str;
 			var builder = new UriBuilder(path);
 			builder.AddQueryVar(key);
-			var expected = $"/{path}?{key}&associative";
+			var expected = $"{path}?{key}&associative";
 			var send = Helpers.GetQuerySubstitute<int>();
 
 			// Act

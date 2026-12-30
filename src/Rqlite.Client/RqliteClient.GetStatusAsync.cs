@@ -17,7 +17,8 @@ public sealed partial class RqliteClient : IRqliteClient
 		var request = new HttpRequestMessage
 		{
 			Method = HttpMethod.Get,
-			RequestUri = new Uri("/status", UriKind.Relative)
+			// No slash at the start, because it would replace any path in the base address - #121
+			RequestUri = new Uri("status", UriKind.Relative)
 		};
 
 		try

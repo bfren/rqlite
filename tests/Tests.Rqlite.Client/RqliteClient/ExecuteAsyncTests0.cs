@@ -74,7 +74,7 @@ public class when_commands_is_not_empty
 			var key = Rnd.Str;
 			var builder = new UriBuilder(path);
 			builder.AddQueryVar(key);
-			var expected = $"/{path}?{key}";
+			var expected = $"{path}?{key}";
 			var send = Helpers.GetExecuteSubstitute(Rnd.Int, Rnd.Int);
 
 			// Act
@@ -139,7 +139,7 @@ public class when_asSingleTransaction_is_true
 		var path = Rnd.Str;
 		var builder = new UriBuilder(path);
 		var send = Helpers.GetExecuteSubstitute(Rnd.Int, Rnd.Int);
-		var expected = $"/{path}?transaction";
+		var expected = $"{path}?transaction";
 
 		// Act
 		_ = await RqliteClient.ExecuteAsync(commands, true, builder, Helpers.JsonOptions, send);
@@ -162,7 +162,7 @@ public class when_asSingleTransaction_is_false
 		var builder = new UriBuilder(path);
 		var send = Helpers.GetExecuteSubstitute(Rnd.Int, Rnd.Int);
 		// checks the whole URI, so 'wait' can't come back: rqlite ignores it unless 'queue' is sent too (#127)
-		var expected = $"/{path}";
+		var expected = path;
 
 		// Act
 		_ = await RqliteClient.ExecuteAsync(commands, false, builder, Helpers.JsonOptions, send);
