@@ -64,10 +64,16 @@ public static partial class LoggerExtensions
 	/// <summary>
 	/// Log a <see cref="HttpRequestMessage"/>.
 	/// </summary>
-	/// <param name="this"></param>
+	/// <param name="this">ILogger.</param>
 	/// <param name="request">HttpRequestMessage instance.</param>
 	public static void Request(this ILogger @this, HttpRequestMessage request)
 	{
+		// Getting the content ready to log copies the whole body, so only do it if the message will be written - #125
+		if (!@this.IsEnabled(LogLevel.Debug))
+		{
+			return;
+		}
+
 		var content = UnescapeUTF8(request.Content?.ReadAsByteArrayAsync().Result);
 		LogRequest(@this, request.Method, request.RequestUri, content, null);
 	}
