@@ -24,6 +24,11 @@ public static class ServiceCollectionExtensions
 		_ = @this.AddSingleton<IRqliteClientFactory, RqliteClientFactory>();
 		_ = @this.AddOptions<RqliteOptions>().BindConfiguration("Rqlite");
 
+		// Check client names, only once so a second call can't repeat the error, as .Validate() would - #134
+		@this.TryAddEnumerable(
+			ServiceDescriptor.Singleton<IValidateOptions<RqliteOptions>, RejectEmptyClientName>()
+		);
+
 		// RqliteClientFactory needs IHttpClientFactory even when there are no named clients - #111
 		_ = @this.AddHttpClient();
 

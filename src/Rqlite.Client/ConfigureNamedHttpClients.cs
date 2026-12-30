@@ -22,7 +22,8 @@ internal sealed class ConfigureNamedHttpClients(IOptions<RqliteOptions> rqliteOp
 	: IConfigureNamedOptions<HttpClientFactoryOptions>
 {
 	/// <summary>
-	/// Add the settings for the Rqlite client with an empty name, or do nothing if there isn't one.
+	/// Leave the unnamed HttpClient as it is, because an Rqlite client can't have an empty name: reading the Rqlite
+	/// options throws if one does.
 	/// </summary>
 	/// <param name="options">The options of the unnamed HttpClient.</param>
 	public void Configure(HttpClientFactoryOptions options) =>
