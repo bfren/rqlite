@@ -13,7 +13,6 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 ### Changed
 
 - Rqlite now depends on [Wrap 3.0.0-rc.7](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.7) (was 3.0.0-rc.6) (#110).
-- **Behaviour:** a named client's base address, timeout, `Authorization` header and HTTP version are now set by `IRqliteClientFactory.CreateClient(name)`. An `HttpClient` taken straight from `IHttpClientFactory` by the client's name no longer has them, and they replace any set with `AddHttpClient(name, ...)`, though the header only when there is an `AuthString` (#116).
 
 ### Fixed
 
