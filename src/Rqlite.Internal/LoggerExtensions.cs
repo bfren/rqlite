@@ -15,9 +15,17 @@ namespace Rqlite.Internal;
 /// </summary>
 public static partial class LoggerExtensions
 {
+	// Matches every JSON escape, not only \uXXXX, so that in \\u0041, which is an escaped backslash and then text, the
+	// second backslash isn't read as the start of another - #150
 	// HT https://stackoverflow.com/a/462586/8199362
-	[GeneratedRegex(@"\\U([0-9A-F]{4})", RegexOptions.IgnoreCase, "en-GB")]
-	private static partial Regex UnicodeEscapedCharacters();
+	[GeneratedRegex(@"\\(?:u([0-9A-Fa-f]{4})|.)")]
+	private static partial Regex JsonEscapes();
+
+	// Control characters, line and paragraph separators, and the characters Unicode lists as Bidi_Control. A value with
+	// one in could clear a terminal, look like a new line, or show the text after it reversed. Other invisible
+	// characters aren't here, because emoji and some languages need them - #147 #149
+	[GeneratedRegex(@"[\p{Cc}\p{Zl}\p{Zp}\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]")]
+	private static partial Regex UnsafeCharacters();
 
 	private static readonly Action<ILogger, Failure, Exception?> LogErr =
 		LoggerMessage.Define<Failure>(LogLevel.Error, new(), "Error: {Failure}");
@@ -28,11 +36,10 @@ public static partial class LoggerExtensions
 	private static readonly Action<ILogger, string, Exception?> LogResponseJson =
 		LoggerMessage.Define<string>(LogLevel.Debug, new(), "Response JSON: {Json}");
 
-	private static readonly Action<ILogger, string, Exception?> LogVersion =
-		LoggerMessage.Define<string>(LogLevel.Information, new(), "Rqlite version: {Version}");
-
 	/// <summary>
-	/// Unescape UTF8 characters to show correctly in logs.
+	/// Unescape UTF8 characters to show correctly in logs. Characters that change how a log displays, such as control
+	/// characters, line separators and those that change text direction, are written as <c>\uXXXX</c>. Escaped quotes
+	/// and backslashes stay escaped, so JSON still has the same values.
 	/// </summary>
 	/// <param name="bytes">UTF8 string as byte array.</param>
 	/// <returns>Unescaped string (or empty string if <paramref name="bytes"/> is null or empty).</returns>
@@ -43,15 +50,27 @@ public static partial class LoggerExtensions
 			return string.Empty;
 		}
 
-		var regex = UnicodeEscapedCharacters();
-		return regex.Replace(
+		return EscapeUnsafe(JsonEscapes().Replace(
 			input: Encoding.UTF8.GetString(bytes),
-			evaluator: match => parse(match).ToString()
-		);
+			evaluator: match => match.Groups[1].Success && parse(match) is not ('"' or '\\') and var character
+				? character.ToString()
+				: match.Value
+		));
 
 		static char parse(Match m) =>
 			(char)int.Parse(m.Groups[1].Value, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
 	}
+
+	/// <summary>
+	/// Write each character that changes how a log displays as <c>\uXXXX</c>.
+	/// </summary>
+	/// <param name="text">Text to log.</param>
+	/// <returns>The text, with only those characters changed.</returns>
+	private static string EscapeUnsafe(string text) =>
+		UnsafeCharacters().Replace(
+			input: text,
+			evaluator: match => string.Create(CultureInfo.InvariantCulture, $"\\u{(int)match.Value[0]:X4}")
+		);
 
 	/// <summary>
 	/// Log a Failure.
@@ -59,7 +78,7 @@ public static partial class LoggerExtensions
 	/// <param name="this">ILogger.</param>
 	/// <param name="value">Failure.</param>
 	public static void Err(this ILogger @this, Failure value) =>
-		LogErr(@this, value, null);
+		LogErr(@this, value, value.Exception);
 
 	/// <summary>
 	/// Log a <see cref="HttpRequestMessage"/>.
@@ -79,18 +98,19 @@ public static partial class LoggerExtensions
 	}
 
 	/// <summary>
-	/// Log raw response JSON.
+	/// Log response JSON. Characters that change how a log displays, such as control characters, line separators and
+	/// those that change text direction, are written as <c>\uXXXX</c>.
 	/// </summary>
-	/// <param name="this"></param>
+	/// <param name="this">ILogger.</param>
 	/// <param name="json">Response JSON string.</param>
-	public static void ResponseJson(this ILogger @this, string json) =>
-		LogResponseJson(@this, json, null);
+	public static void ResponseJson(this ILogger @this, string json)
+	{
+		// Looking for characters to escape reads the whole response, so only do it if the message will be logged - #125
+		if (!@this.IsEnabled(LogLevel.Debug))
+		{
+			return;
+		}
 
-	/// <summary>
-	/// Log the Rqlite version.
-	/// </summary>
-	/// <param name="this"></param>
-	/// <param name="version">Version string.</param>
-	public static void Version(this ILogger @this, string version) =>
-		LogVersion(@this, version, null);
+		LogResponseJson(@this, EscapeUnsafe(json), null);
+	}
 }

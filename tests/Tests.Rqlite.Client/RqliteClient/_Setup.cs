@@ -46,6 +46,13 @@ public abstract class RqliteClientTests
 	protected static string Json<T>(T obj) =>
 		JsonSerializer.Serialize(obj, Helpers.JsonOptions);
 
+	/// <summary>
+	/// What rqlite sends for a query with one value.
+	/// </summary>
+	/// <param name="value">The value, as JSON.</param>
+	protected static HttpContent Scalar(string value) =>
+		new StringContent($$"""{"results":[{"columns":["x"],"types":[""],"values":[[{{value}}]]}]}""");
+
 	public sealed record class Vars(
 		HttpClient HttpClient,
 		HttpMessageHandlerMock HttpMessageHandler,

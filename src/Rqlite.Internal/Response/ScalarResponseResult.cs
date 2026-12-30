@@ -3,12 +3,15 @@
 
 using System.Collections.Generic;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Rqlite.Internal.Response;
 
 /// <summary>
 /// Result properties.
 /// </summary>
+// rqlite always sends 'columns', which isn't read, and an app may set Disallow in RqliteOptions.JsonOptions (#147)
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 public sealed record class ScalarResponseResult : ResponseResult
 {
 	/// <summary>

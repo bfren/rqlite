@@ -7,6 +7,7 @@ namespace Rqlite.Client.RqliteOptionsTests.DefaultBaseAddressTests;
 
 public class default_value
 {
+	[Fact]
 	public void is_localhost_4001()
 	{
 		// Arrange

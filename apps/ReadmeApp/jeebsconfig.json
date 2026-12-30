@@ -5,13 +5,20 @@
 			"suite": "Rqlite"
 		},
 		"logging": {
-			"minimum": "Debug",
+			"minimum": "Information",
 			"overrides": {
 				"System.Net.Http.HttpClient": "Warning"
 			},
 			"providers": {
 				"console.serilog": {
 					"enabled": true
+				}
+			}
+		},
+		"services": {
+			"console": {
+				"serilog": {
+					"addPrefix": false
 				}
 			}
 		}

@@ -34,7 +34,7 @@ insertRowResult0.Audit(
 );
 
 Console.WriteLine();
-log.Inf("2 - without specifiying client name");
+log.Inf("2 - without specifying client name");
 var insertRowCommand1 = "INSERT INTO foo(name, age) VALUES(:name, :age)";
 var insertRowResult1 = await client1.ExecuteAsync(
 	(insertRowCommand1, new { name = Rnd.Str, age = Rnd.Int }),
@@ -46,7 +46,7 @@ insertRowResult1.Audit(
 );
 
 Console.WriteLine();
-log.Inf("3 - without specifiying client name");
+log.Inf("3 - without specifying client name");
 var queryResult0 = await client1.QueryAsync<Person>($"SELECT * FROM foo WHERE age > {Rnd.Int}");
 queryResult0.Audit(
 	fFail: e => log.Failure(e),
@@ -54,7 +54,7 @@ queryResult0.Audit(
 );
 
 Console.WriteLine();
-log.Inf("4 - without specifiying client name");
+log.Inf("4 - without specifying client name");
 var queryResult1 = await client1.QueryAsync<Person>($"SELECT * FROM foo WHERE age > {Rnd.Int}");
 queryResult1.Audit(
 	fFail: e => log.Failure(e),

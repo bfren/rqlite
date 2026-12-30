@@ -39,10 +39,19 @@ public sealed record class RqliteOptions
 	/// </summary>
 	/// <remarks>
 	/// By default a <c>byte[]</c> is written as an array of numbers, which rqlite stores as a BLOB, and read from
-	/// base64 or an array of numbers. A converter you add for <c>byte[]</c> is used instead.
+	/// base64 or an array of numbers. A <see langword="bool"/> is read from <c>true</c> or <c>false</c>, or from
+	/// <c>1</c> or <c>0</c>. A converter you add for either type is used instead.
 	/// </remarks>
 	public JsonSerializerOptions JsonOptions { get; } =
-		new() { PropertyNameCaseInsensitive = true, Converters = { new ByteArrayConverterFactory() } };
+		new()
+		{
+			PropertyNameCaseInsensitive = true,
+			Converters =
+			{
+				new DefaultConverterFactory<byte[]>(new ByteArrayConverter()),
+				new DefaultConverterFactory<bool>(new BooleanConverter())
+			}
+		};
 
 	/// <summary>
 	/// Rqlite clients to be configured, by name. A name can't be empty, because .NET uses the empty name for the

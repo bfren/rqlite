@@ -14,6 +14,9 @@ namespace Rqlite.Client;
 /// <param name="Http">HTTP values.</param>
 /// <param name="Node">Node values.</param>
 /// <param name="Store">Store values.</param>
+// rqlite sends many more values than these, and an app may set Disallow in RqliteOptions.JsonOptions, so every type
+// here has to skip the ones it doesn't have (#147)
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 public sealed record class RqliteStatus(
 	RqliteStatusBuild Build,
 	RqliteStatusHttp Http,
@@ -25,6 +28,7 @@ public sealed record class RqliteStatus(
 	/// Rqlite build values.
 	/// </summary>
 	/// <param name="Version">Rqlite version.</param>
+	[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 	public sealed record class RqliteStatusBuild(
 		string Version
 	);
@@ -35,6 +39,7 @@ public sealed record class RqliteStatus(
 	/// <param name="Auth">Whether auth is enabled or disabled.</param>
 	/// <param name="BindAddr">The bind address of the connected instance.</param>
 	/// <param name="Tls">Whether TLS is enabled or disabled.</param>
+	[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 	public sealed record class RqliteStatusHttp(
 		string Auth,
 		[property: JsonPropertyName("bind_addr")] string BindAddr,
@@ -45,6 +50,7 @@ public sealed record class RqliteStatus(
 		/// Rqlite TLS values.
 		/// </summary>
 		/// <param name="Enabled">Whether TLS is enabled or disabled.</param>
+		[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 		public sealed record class RqliteStatusHttpTls(
 			string Enabled
 		);
@@ -54,6 +60,7 @@ public sealed record class RqliteStatus(
 	/// Rqlite node values.
 	/// </summary>
 	/// <param name="Uptime">The length of time this node has been up.</param>
+	[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 	public sealed record RqliteStatusNode(
 		string Uptime
 	);
@@ -61,7 +68,8 @@ public sealed record class RqliteStatus(
 	/// <summary>
 	/// Rqlite store values.
 	/// </summary>
-	/// <param name="SizeInBytes">The size of the attached SQLite store in bytes.</param>
+	/// <param name="SizeInBytes">The size of the node's data directory in bytes.</param>
+	[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 	public sealed record RqliteStatusStore(
 		[property: JsonPropertyName("dir_size")] long SizeInBytes
 	);

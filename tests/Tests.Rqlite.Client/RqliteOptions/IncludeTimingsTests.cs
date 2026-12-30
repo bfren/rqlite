@@ -7,7 +7,8 @@ namespace Rqlite.Client.RqliteOptionsTests.IncludeTimingsTests;
 
 public class default_value
 {
-	public void is_true()
+	[Fact]
+	public void is_false()
 	{
 		// Arrange
 		var options = new RqliteOptions();

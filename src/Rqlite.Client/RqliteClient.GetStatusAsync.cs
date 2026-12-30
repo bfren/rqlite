@@ -40,7 +40,6 @@ public sealed partial class RqliteClient : IRqliteClient
 		}
 		catch (Exception ex)
 		{
-			// Log, not Err, because Err leaves out the exception
 			Logger.Log(ExceptionWhileExecutingRequest(ex));
 			return M.None;
 		}
