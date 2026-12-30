@@ -31,9 +31,13 @@ $ ./run.sh
 $ dotnet run --project apps/ReadmeApp
 ```
 
-This will execute the code below (taken from ReadmeApp's `Program.cs` file).  You can see additional options and code in the ConsoleApp project.
+This will execute the code below (taken from ReadmeApp's `Program.cs` file).  You can see additional options and code in the ConsoleApp project.  To use it in your own project, add the `Rqlite` and `Jeebs.Apps` packages.
 
 ```csharp
+using Microsoft.Extensions.DependencyInjection;
+using Rqlite.Client;
+using Wrap.Extensions;
+
 // register Rqlite with dependency injection
 var (app, log) = Jeebs.Apps.Host.Create(args, (ctx, services) => services.AddRqlite());
 

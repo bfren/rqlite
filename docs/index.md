@@ -29,6 +29,9 @@ builder.Services.AddRqlite();
 You can then inject `IRqliteClientFactory` into a class, which you can then use to create a client, e.g.
 
 ```csharp
+using Rqlite.Client;
+using Wrap.Extensions;
+
 public class Foo(IRqliteClientFactory factory)
 {
     public async Task<string> BarAsync()
