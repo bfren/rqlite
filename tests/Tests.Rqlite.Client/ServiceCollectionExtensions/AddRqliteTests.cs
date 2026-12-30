@@ -1,6 +1,7 @@
 // Rqlite: Unit Tests
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
+using System.Net;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -84,20 +85,164 @@ public class when_client_has_auth_string
 			})
 			.Build();
 		var services = new ServiceCollection();
-		_ = services.AddLogging();
 		_ = services.AddSingleton<IConfiguration>(config);
 		_ = services.AddRqlite();
 		using var provider = services.BuildServiceProvider();
 
 		// Act
-		using var result = provider.GetRequiredService<IRqliteClientFactory>().CreateClient(name);
+		using var client = provider.GetRequiredService<IHttpClientFactory>().CreateClient(name);
 
 		// Assert
-		var client = Assert.IsType<RqliteClient>(result);
-		var header = client.HttpClient.DefaultRequestHeaders.Authorization;
+		var header = client.DefaultRequestHeaders.Authorization;
 		Assert.NotNull(header);
 		Assert.Equal("Basic", header.Scheme);
 		Assert.Equal(encoded, header.Parameter);
+	}
+}
+
+public class when_there_are_named_clients
+{
+	private static string ClientName =>
+		"db";
+
+	// global values that differ from the defaults, so a client built from the defaults fails
+	private static ServiceCollection GetServices(params (string key, string value)[] clientSettings)
+	{
+		var settings = new Dictionary<string, string?>
+		{
+			["Rqlite:BaseAddress"] = "http://global:4001",
+			["Rqlite:TimeoutInSeconds"] = "5",
+			[$"Rqlite:Clients:{ClientName}:AuthString"] = "bob:secret1"
+		};
+		foreach (var (key, value) in clientSettings)
+		{
+			settings[$"Rqlite:Clients:{ClientName}:{key}"] = value;
+		}
+
+		var services = new ServiceCollection();
+		_ = services.AddLogging();
+		_ = services.AddSingleton<IConfiguration>(new ConfigurationBuilder().AddInMemoryCollection(settings).Build());
+		return services;
+	}
+
+	private static HttpClient GetRqliteHttpClient(ServiceProvider provider)
+	{
+		var client = provider.GetRequiredService<IRqliteClientFactory>().CreateClient(ClientName);
+		return Assert.IsType<RqliteClient>(client).HttpClient;
+	}
+
+	[Fact]
+	public void client_uses_global_options()
+	{
+		// Arrange
+		using var provider = GetServices().AddRqlite().BuildServiceProvider();
+
+		// Act
+		using var result = GetRqliteHttpClient(provider);
+
+		// Assert
+		Assert.Equal("http://global:4001/", result.BaseAddress?.AbsoluteUri);
+		Assert.Equal(TimeSpan.FromSeconds(5), result.Timeout);
+	}
+
+	[Fact]
+	public void client_options_override_global_options()
+	{
+		// Arrange
+		using var provider = GetServices(("BaseAddress", "http://client:4001"), ("TimeoutInSeconds", "10"))
+			.AddRqlite()
+			.BuildServiceProvider();
+
+		// Act
+		using var result = GetRqliteHttpClient(provider);
+
+		// Assert
+		Assert.Equal("http://client:4001/", result.BaseAddress?.AbsoluteUri);
+		Assert.Equal(TimeSpan.FromSeconds(10), result.Timeout);
+	}
+
+	[Fact]
+	public void client_uses_http_version_2()
+	{
+		// Arrange
+		using var provider = GetServices().AddRqlite().BuildServiceProvider();
+
+		// Act
+		using var result = GetRqliteHttpClient(provider);
+
+		// Assert
+		Assert.Equal(HttpVersion.Version20, result.DefaultRequestVersion);
+	}
+
+	[Fact]
+	public void app_settings_for_the_HttpClient_win()
+	{
+		// Arrange
+		// settings are applied when the HttpClient is created, in the order they were registered: applying them in
+		// RqliteClientFactory.CreateClient() instead would overwrite what the app sets here - #116
+		var services = GetServices().AddRqlite();
+		_ = services.AddHttpClient(ClientName, c => c.Timeout = TimeSpan.FromMinutes(5));
+		using var provider = services.BuildServiceProvider();
+
+		// Act
+		using var result = GetRqliteHttpClient(provider);
+
+		// Assert
+		Assert.Equal(TimeSpan.FromMinutes(5), result.Timeout);
+		Assert.Equal("http://global:4001/", result.BaseAddress?.AbsoluteUri);
+	}
+
+	[Fact]
+	public void calling_AddRqlite_again_keeps_app_settings()
+	{
+		// Arrange
+		// a second registration would run after the app's settings and overwrite them - #116
+		var services = GetServices().AddRqlite();
+		_ = services.AddHttpClient(ClientName, c => c.Timeout = TimeSpan.FromMinutes(5));
+		_ = services.AddRqlite();
+		using var provider = services.BuildServiceProvider();
+
+		// Act
+		using var result = GetRqliteHttpClient(provider);
+
+		// Assert
+		Assert.Equal(TimeSpan.FromMinutes(5), result.Timeout);
+		Assert.Equal("http://global:4001/", result.BaseAddress?.AbsoluteUri);
+		Assert.Equal("Basic Ym9iOnNlY3JldDE=", result.DefaultRequestHeaders.Authorization?.ToString());
+	}
+
+	[Fact]
+	public void HttpClient_from_IHttpClientFactory_has_client_settings()
+	{
+		// Arrange
+		using var provider = GetServices().AddRqlite().BuildServiceProvider();
+
+		// Act
+		using var result = provider.GetRequiredService<IHttpClientFactory>().CreateClient(ClientName);
+
+		// Assert
+		Assert.Equal("http://global:4001/", result.BaseAddress?.AbsoluteUri);
+		Assert.Equal("Basic Ym9iOnNlY3JldDE=", result.DefaultRequestHeaders.Authorization?.ToString());
+	}
+
+	[Theory]
+	[InlineData("other")]
+	[InlineData("")]
+	public void other_HttpClients_are_left_alone(string name)
+	{
+		// Arrange
+		// "" is the unnamed client
+		using var expected = new HttpClient();
+		using var provider = GetServices().AddRqlite().BuildServiceProvider();
+
+		// Act
+		using var result = provider.GetRequiredService<IHttpClientFactory>().CreateClient(name);
+
+		// Assert
+		Assert.Null(result.BaseAddress);
+		Assert.Null(result.DefaultRequestHeaders.Authorization);
+		Assert.Equal(expected.Timeout, result.Timeout);
+		Assert.Equal(expected.DefaultRequestVersion, result.DefaultRequestVersion);
 	}
 }
 

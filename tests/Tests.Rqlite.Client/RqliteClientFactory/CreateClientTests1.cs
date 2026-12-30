@@ -1,7 +1,6 @@
 // Rqlite: Unit Tests
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
-using System.Net;
 using Rqlite.Client.Exceptions;
 
 namespace Rqlite.Client.RqliteClientFactoryTests.CreateClientTests;
@@ -86,58 +85,6 @@ public class when_Clients_contains_named_client : RqliteClientFactoryTests
 
 		// Assert
 		v.HttpClientFactory.Received().CreateClient(ClientName);
-	}
-
-	[Fact]
-	public void uses_global_options()
-	{
-		// Arrange
-		// values that differ from the defaults, so a client built from the defaults fails - #116
-		var (factory, v) = Setup(new() { Clients = Clients, BaseAddress = "http://db:4001", TimeoutInSeconds = 5 });
-
-		// Act
-		var result = factory.CreateClient(ClientName);
-
-		// Assert
-		var client = Assert.IsType<RqliteClient>(result);
-		Assert.Equal($"{v.Options.BaseAddress}/", client.HttpClient.BaseAddress?.AbsoluteUri);
-		Assert.Equal(TimeSpan.FromSeconds(v.Options.TimeoutInSeconds), client.HttpClient.Timeout);
-		Assert.Null(client.HttpClient.DefaultRequestHeaders.Authorization);
-	}
-
-	[Fact]
-	public void client_options_override_global_options()
-	{
-		// Arrange
-		var clientOptions = new RqliteOptions.Client { BaseAddress = "http://client:4001", TimeoutInSeconds = 10 };
-		var (factory, _) = Setup(new()
-		{
-			Clients = new() { { ClientName, clientOptions } },
-			BaseAddress = "http://db:4001",
-			TimeoutInSeconds = 5
-		});
-
-		// Act
-		var result = factory.CreateClient(ClientName);
-
-		// Assert
-		var client = Assert.IsType<RqliteClient>(result);
-		Assert.Equal($"{clientOptions.BaseAddress}/", client.HttpClient.BaseAddress?.AbsoluteUri);
-		Assert.Equal(TimeSpan.FromSeconds(10), client.HttpClient.Timeout);
-	}
-
-	[Fact]
-	public void uses_http_version_2()
-	{
-		// Arrange
-		var (factory, _) = Setup(new() { Clients = Clients });
-
-		// Act
-		var result = factory.CreateClient(ClientName);
-
-		// Assert
-		var client = Assert.IsType<RqliteClient>(result);
-		Assert.Equal(HttpVersion.Version20, client.HttpClient.DefaultRequestVersion);
 	}
 
 	[Fact]
