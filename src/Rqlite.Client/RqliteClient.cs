@@ -66,7 +66,14 @@ public sealed partial class RqliteClient : IRqliteClient
 	/// <typeparam name="T">Response type.</typeparam>
 	/// <param name="request">Request message</param>
 	/// <param name="cancellationToken">Cancels the request.</param>
-	/// <returns>Deserialised JSON response.</returns>
+	/// <returns>
+	/// Deserialised JSON response, or a failure if it is <see langword="null"/>, or if the status code is not a success
+	/// and the response says why.
+	/// </returns>
+	/// <exception cref="HttpRequestException">
+	/// The request could not be sent, or the status code is not a success and the response is empty or can't be read.
+	/// </exception>
+	/// <exception cref="JsonException">The response can't be read as <typeparamref name="T"/>.</exception>
 	internal async Task<Result<T>> SendAsync<T>(HttpRequestMessage request, CancellationToken cancellationToken)
 	{
 		// Log the HTTP request
@@ -74,19 +81,58 @@ public sealed partial class RqliteClient : IRqliteClient
 
 		// Perform HTTP request and log HTTP response
 		var httpResponse = await HttpClient.SendAsync(request, cancellationToken);
-		var json = await httpResponse.EnsureSuccessStatusCode().Content.ReadAsStringAsync(cancellationToken);
-		Logger.ResponseJson(json);
+		var body = await ReadBodyAsync(httpResponse, cancellationToken);
+		Logger.ResponseJson(body);
+
+		// If rqlite rejected the request, the response is not JSON but text that says why. It is empty for some errors,
+		// such as a wrong password, and then the exception is all there is - #153
+		try
+		{
+			_ = httpResponse.EnsureSuccessStatusCode();
+		}
+		catch (HttpRequestException ex) when (body.Length > 0)
+		{
+			return RequestFailed((int)httpResponse.StatusCode, body, ex);
+		}
 
 		// Attempt to parse response
-		var rqliteResponse = JsonSerializer.Deserialize<T>(json, JsonOptions);
+		var rqliteResponse = JsonSerializer.Deserialize<T>(body, JsonOptions);
 		if (rqliteResponse is null)
 		{
-			return JsonDeserialisedToNullValue(json);
+			return JsonDeserialisedToNullValue(body);
 		}
 
 		// Return response
 		return rqliteResponse;
 	}
+
+	/// <summary>
+	/// Read the body of a response, without the new line that ends rqlite's plain text errors.
+	/// </summary>
+	/// <param name="response">Response message.</param>
+	/// <param name="cancellationToken">Cancels the request.</param>
+	/// <returns>
+	/// The body, or an empty string if the status code is not a success and .NET doesn't know the body's character set.
+	/// </returns>
+	/// <exception cref="InvalidOperationException">
+	/// The status code is a success, but .NET doesn't know the body's character set.
+	/// </exception>
+	private static async Task<string> ReadBodyAsync(HttpResponseMessage response, CancellationToken cancellationToken)
+	{
+		try
+		{
+			return (await response.Content.ReadAsStringAsync(cancellationToken)).Trim();
+		}
+		catch (InvalidOperationException) when (!response.IsSuccessStatusCode)
+		{
+			// Such as a proxy's error page in windows-1252. The caller needs the status code more than this exception,
+			// which would replace it - #153
+			return string.Empty;
+		}
+	}
+
+	[Failure("Request failed with status code {status}: {reason}")]
+	private static partial Failure RequestFailed(int status, string reason, HttpRequestException ex);
 
 	[Failure("'{Json}' deserialised to a null value.")]
 	private static partial Failure JsonDeserialisedToNullValue(string json);
