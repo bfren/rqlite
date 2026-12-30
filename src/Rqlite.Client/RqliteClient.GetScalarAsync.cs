@@ -29,17 +29,17 @@ public sealed partial class RqliteClient : IRqliteClient
 		TQuery query,
 		UriBuilder uriBuilder,
 		JsonSerializerOptions jsonOptions,
-		Func<HttpRequestMessage, Task<Result<List<ScalarResponseResult<TValue>>>>> send)
+		Func<HttpRequestMessage, Task<Result<List<ScalarResponseResult>>>> send)
 	{
-		var request = new HttpRequestMessage
-		{
-			Content = new JsonContent(query, jsonOptions),
-			Method = HttpMethod.Post,
-			RequestUri = uriBuilder.Build(),
-		};
-
 		try
 		{
+			var request = new HttpRequestMessage
+			{
+				Content = new JsonContent(query, jsonOptions),
+				Method = HttpMethod.Post,
+				RequestUri = uriBuilder.Build(),
+			};
+
 			return await
 				send(
 					request
@@ -47,7 +47,7 @@ public sealed partial class RqliteClient : IRqliteClient
 				.BindAsync(
 					x => x.SelectMany(y => y.Values ?? []).SelectMany(z => z).SingleOrNone().Match(
 						fNone: () => MultipleValuesReceived(),
-						fSome: R.Wrap
+						fSome: value => ConvertValue<TValue>(value, jsonOptions)
 					)
 				);
 		}
@@ -57,28 +57,64 @@ public sealed partial class RqliteClient : IRqliteClient
 		}
 	}
 
+	/// <summary>
+	/// Convert the value received to <typeparamref name="T"/>.
+	/// </summary>
+	/// <typeparam name="T">Return value type.</typeparam>
+	/// <param name="value">Value received.</param>
+	/// <param name="jsonOptions">JsonSerializerOptions.</param>
+	/// <returns>
+	/// The converted value, or a failure if it converts to <see langword="null"/>, or is NULL and
+	/// <typeparamref name="T"/> can't be read from it.
+	/// </returns>
+	/// <exception cref="JsonException">
+	/// <paramref name="value"/> is not NULL and can't be converted to <typeparamref name="T"/>.
+	/// </exception>
+	private static Result<T> ConvertValue<T>(JsonElement value, JsonSerializerOptions jsonOptions)
+	{
+		try
+		{
+			// converting a NULL, not rejecting it, lets types that can hold one, such as Maybe<T>, return it (#122)
+			return value.Deserialize<T>(jsonOptions) switch
+			{
+				T x =>
+					x,
+
+				_ =>
+					NullValueReceived()
+			};
+		}
+		catch (JsonException) when (value.ValueKind == JsonValueKind.Null)
+		{
+			return NullValueReceived();
+		}
+	}
+
 	[Failure("Zero or multiple values received - required exactly one.")]
 	private static partial Failure MultipleValuesReceived();
+
+	[Failure("The value received was NULL.")]
+	private static partial Failure NullValueReceived();
 
 	[Failure("Exception while getting scalar.")]
 	private static partial Failure ExceptionWhileGettingScalar(Exception ex);
 
 	/// <inheritdoc/>
 	public Task<Result<T>> GetScalarAsync<T>(string query) =>
-		GetScalarAsync(
-			query: new[] { query },
+		GetScalarAsync<string[], T>(
+			query: [query],
 			uriBuilder: QueryUri(),
 			jsonOptions: JsonOptions,
-			send: GetResultsAsync<ScalarResponseResult<T>>
+			send: GetResultsAsync<ScalarResponseResult>
 		);
 
 	/// <inheritdoc/>
 	public Task<Result<T>> GetScalarAsync<T>(string query, object param) =>
-		GetScalarAsync(
-			query: new[] { new[] { query, param } },
+		GetScalarAsync<object[][], T>(
+			query: [[query, param]],
 			uriBuilder: QueryUri(),
 			jsonOptions: JsonOptions,
-			send: GetResultsAsync<ScalarResponseResult<T>>
+			send: GetResultsAsync<ScalarResponseResult>
 		);
 
 }

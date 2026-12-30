@@ -101,6 +101,23 @@ public class with_parameterised_commands_as_tuple_params : RqliteClientTests
 	}
 }
 
+public class with_param_that_cannot_be_serialised : RqliteClientTests
+{
+	[Fact]
+	public async Task returns_failure_with_exception()
+	{
+		// Arrange
+		var (client, _) = Setup();
+
+		// Act
+		var result = await client.QueryAsync<int>(Rnd.Str, new { x = double.NaN });
+
+		// Assert
+		var failure = result.AssertFailure("Exception while executing queries.");
+		_ = Assert.IsType<ArgumentException>(failure.Exception);
+	}
+}
+
 public class when_JsonOptions_disallows_unmapped_members : RqliteClientTests
 {
 	private static JsonSerializerOptions Strict =>
