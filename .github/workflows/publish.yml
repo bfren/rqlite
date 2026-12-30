@@ -20,7 +20,7 @@ jobs:
   prepare:
     uses: bfren/dotnet/.github/workflows/prepare.yml@main
     with:
-      solution: "Rqlite.slnx"
+      solution: "Rqlite (v1).slnx"
   nuget:
     needs: prepare
     runs-on: ubuntu-latest
@@ -55,7 +55,7 @@ jobs:
   notify:
     needs: [prepare, nuget]
     if: always() && !inputs.dry_run # always(): otherwise this job is skipped when an earlier job fails, and the failure message is never sent
-    uses: bfren/dotnet/.github/workflows/notify.yml@main
+    uses: bfren/bfren/.github/workflows/notify.yml@021687c8226cd3feac439c60f41b62f1e569a701 # v1.0.0
     with:
       name: Rqlite
       results: ${{ toJSON(needs.*.result) }}
