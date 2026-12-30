@@ -2,6 +2,7 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text.Json;
 
 namespace Rqlite.Client;
@@ -67,5 +68,24 @@ public sealed record class RqliteOptions
 		/// Set the basic auth info for the client as user:password combination.
 		/// </summary>
 		public string? AuthString { get; set; }
+
+		// The generated ToString() would write the password in AuthString to any log these options are sent to (#113).
+		// Add any new property here too.
+		/// <summary>
+		/// Return the connection details as text, with the value of <see cref="AuthString"/> hidden.
+		/// </summary>
+		/// <returns>
+		/// The name and value of each property. The value of <see cref="AuthString"/> is <c>***</c> if it is set,
+		/// or blank if it is <see langword="null"/> or empty.
+		/// </returns>
+		public override string ToString()
+		{
+			var auth = string.IsNullOrEmpty(AuthString) ? string.Empty : "***";
+			return string.Create(
+				CultureInfo.InvariantCulture,
+				$"Client {{ BaseAddress = {BaseAddress}, IncludeTimings = {IncludeTimings}, "
+				+ $"TimeoutInSeconds = {TimeoutInSeconds}, AuthString = {auth} }}"
+			);
+		}
 	}
 }
