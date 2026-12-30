@@ -19,6 +19,8 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - Client factories no longer share one set of JSON options, so using one factory doesn't stop converters being added to another (#108).
 - `AuthString` now works: the `Authorization` header is sent with the `Basic` scheme, so clients can connect to a node that has basic auth turned on (#110).
 - `RqliteOptions.Client.ToString()` no longer shows the username and password in `AuthString`: a set value is written as `***`. Serialising the options, or logging them with a destructuring placeholder such as `{@Client}`, still does (#113).
+- `AddRqlite()` now registers `IHttpClientFactory` when there are no named clients, so `IRqliteClientFactory` can be resolved without calling `AddHttpClient()` first (#111).
+- `CreateClient()` now uses the global `BaseAddress`, `IncludeTimings` and `TimeoutInSeconds` when there are no named clients, instead of the built-in defaults. `CreateClientWithDefaults()` still ignores the configuration (#111).
 
 ## [2.0.0-beta.5] - 2026-12-29
 
