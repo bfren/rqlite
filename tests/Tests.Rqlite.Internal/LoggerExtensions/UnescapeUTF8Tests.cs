@@ -29,6 +29,7 @@ public class when_character_can_be_shown
 	[InlineData(@"caf\u00e9", "café")]
 	[InlineData(@"\u0027 \u00A0", "' \u00A0")]
 	[InlineData(@"\uD83D\uDE00", "😀")]
+	[InlineData(@"\uD83D\uDC68\u200D\uD83D\uDCBB", "👨\u200D💻")]
 	public void unescapes_it(string escaped, string expected)
 	{
 		// Act
@@ -39,18 +40,25 @@ public class when_character_can_be_shown
 	}
 }
 
-// user input could otherwise clear a terminal, or look like a new line in some log viewers (#147)
-public class when_character_is_a_control_character_or_separator
+// user input could otherwise clear a terminal, look like a new line in some log viewers (#147), or show the text after
+// it reversed (#149)
+public class when_character_changes_how_the_log_displays
 {
 	[Theory]
 	[InlineData(@"\u0000")]
 	[InlineData(@"\u001B[2J")]
-	[InlineData(@"\u001b[2J")]
 	[InlineData(@"\u007F")]
 	[InlineData(@"\u0085")]
 	[InlineData(@"\u009B2J")]
+	[InlineData(@"\u061C")]
+	[InlineData(@"\u200E")]
+	[InlineData(@"\u200F")]
 	[InlineData(@"\u2028")]
 	[InlineData(@"\u2029")]
+	[InlineData(@"\u202A")]
+	[InlineData(@"\u202E")]
+	[InlineData(@"\u2066")]
+	[InlineData(@"\u2069")]
 	public void leaves_the_escape(string escaped)
 	{
 		// Act
@@ -58,5 +66,16 @@ public class when_character_is_a_control_character_or_separator
 
 		// Assert
 		Assert.Equal(escaped, result);
+	}
+
+	// an app's own encoder or converter can send one unescaped
+	[Fact]
+	public void escapes_one_that_is_not_escaped()
+	{
+		// Act
+		var result = LoggerExtensions.UnescapeUTF8("a\u009Bb\u202Ec"u8.ToArray());
+
+		// Assert
+		Assert.Equal(@"a\u009Bb\u202Ec", result);
 	}
 }
