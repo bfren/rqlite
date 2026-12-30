@@ -24,6 +24,8 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - `CreateClient()` now uses the global `BaseAddress`, `IncludeTimings` and `TimeoutInSeconds` when there are no named clients, instead of the built-in defaults. `CreateClientWithDefaults()` still ignores the configuration (#111).
 - `AddRqlite()` no longer disposes the app's configuration, so `appsettings.json` still reloads when it changes, and more sources can be added to `builder.Configuration` (#116).
 - Clients added in code with `services.Configure<RqliteOptions>(...)` now have their base address and other settings, instead of every request failing (#116).
+- A request that fails as a whole, such as when leadership is lost during a write, now returns a failure with the error from rqlite, instead of OK with an empty list (#117).
+- When several results have the same error, the failure now shows every error from rqlite, instead of `Exception while executing request.` (#117).
 
 ## [2.0.0-beta.5] - 2026-12-29
 
