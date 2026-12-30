@@ -12,6 +12,37 @@ var items = await client.QueryAsync<Item>("SELECT * FROM item WHERE name = :name
 
 Don't pass a string on its own: `ExecuteAsync` and `QueryAsync` run each separate string as an SQL statement. Two separate strings don't compile, but **three or more do, and every one is run as SQL**. To run two statements, pass an array: `client.ExecuteAsync(["...", "..."])`.
 
+## Bytes
+
+A `byte[]` parameter is stored as a BLOB. Use a column declared `BLOB`, and it reads back as the same bytes:
+
+```csharp
+await client.ExecuteAsync("CREATE TABLE file (id INTEGER PRIMARY KEY, data BLOB)");
+
+var data = new byte[] { 1, 2, 3 };
+await client.ExecuteAsync("INSERT INTO file (data) VALUES (:data)", new { data });
+var saved = await client.GetScalarAsync<byte[]>("SELECT data FROM file WHERE id = 1");
+```
+
+From a `TEXT` or untyped column, or an expression such as `MAX(data)`, rqlite returns a BLOB in a form that can't be read as `byte[]`: it fails, **or gives the wrong bytes without an error**. Use `hex()` there, and read it as a string:
+
+```csharp
+var hex = await client.GetScalarAsync<string>("SELECT hex(MAX(data)) FROM file");
+var max = hex.Map(x => Convert.FromHexString(x));
+```
+
+Up to version 2.0.0-beta.7, `byte[]` was stored as base64 text. Those values still read as the same bytes (but not with `hex()`), and `WHERE data = :data` doesn't match them until you save them again.
+
+To keep storing base64 text, such as when your bytes are in a `TEXT` column, add .NET's own converter when you register Rqlite. Any converter you add for `byte[]` is used instead of the default one:
+
+```csharp
+using System.Text.Json;
+
+services.Configure<RqliteOptions>(opt =>
+    opt.JsonOptions.Converters.Add(JsonSerializerOptions.Default.GetConverter(typeof(byte[])))
+);
+```
+
 ## Cancelling
 
 Every method takes a `CancellationToken` as its last argument. To pass one with several statements, put them in an array: `client.ExecuteAsync(["...", "..."], cancellationToken)`. In `client.ExecuteAsync("...", text, cancellationToken)`, `text` is sent as a parameter, not run as SQL.
