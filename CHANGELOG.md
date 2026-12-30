@@ -13,6 +13,7 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 ### Changed
 
 - Rqlite now depends on [Wrap 3.0.0-rc.7](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.7) (was 3.0.0-rc.6) (#110).
+- **Behaviour:** `RqliteOptions` can no longer be configured using `IHttpClientFactory`, such as with `AddOptions<RqliteOptions>().Configure<IHttpClientFactory>(...)`, because it throws a circular dependency error. Use your own `HttpClient` there instead (#116).
 
 ### Fixed
 
