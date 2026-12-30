@@ -66,27 +66,48 @@ public sealed partial class RqliteClient : IRqliteClient
 	/// <typeparam name="T">Response type.</typeparam>
 	/// <param name="request">Request message</param>
 	/// <param name="cancellationToken">Cancels the request.</param>
-	/// <returns>Deserialised JSON response.</returns>
+	/// <returns>
+	/// Deserialised JSON response, or a failure if it is <see langword="null"/>, or if the status code is not a success
+	/// and the response says why.
+	/// </returns>
+	/// <exception cref="HttpRequestException">
+	/// The request could not be sent, or the status code is not a success and the response is empty.
+	/// </exception>
+	/// <exception cref="JsonException">The response can't be read as <typeparamref name="T"/>.</exception>
 	internal async Task<Result<T>> SendAsync<T>(HttpRequestMessage request, CancellationToken cancellationToken)
 	{
 		// Log the HTTP request
 		Logger.Request(request);
 
-		// Perform HTTP request and log HTTP response
+		// Perform HTTP request and log HTTP response, without the new line that ends rqlite's plain text errors
 		var httpResponse = await HttpClient.SendAsync(request, cancellationToken);
-		var json = await httpResponse.EnsureSuccessStatusCode().Content.ReadAsStringAsync(cancellationToken);
-		Logger.ResponseJson(json);
+		var body = (await httpResponse.Content.ReadAsStringAsync(cancellationToken)).Trim();
+		Logger.ResponseJson(body);
+
+		// If rqlite rejected the request, the response is not JSON but text that says why. It is empty for some errors,
+		// such as a wrong password, and then the exception is all there is - #153
+		try
+		{
+			_ = httpResponse.EnsureSuccessStatusCode();
+		}
+		catch (HttpRequestException ex) when (body.Length > 0)
+		{
+			return RequestFailed((int)httpResponse.StatusCode, body, ex);
+		}
 
 		// Attempt to parse response
-		var rqliteResponse = JsonSerializer.Deserialize<T>(json, JsonOptions);
+		var rqliteResponse = JsonSerializer.Deserialize<T>(body, JsonOptions);
 		if (rqliteResponse is null)
 		{
-			return JsonDeserialisedToNullValue(json);
+			return JsonDeserialisedToNullValue(body);
 		}
 
 		// Return response
 		return rqliteResponse;
 	}
+
+	[Failure("Request failed with status code {status}: {reason}")]
+	private static partial Failure RequestFailed(int status, string reason, HttpRequestException ex);
 
 	[Failure("'{Json}' deserialised to a null value.")]
 	private static partial Failure JsonDeserialisedToNullValue(string json);
