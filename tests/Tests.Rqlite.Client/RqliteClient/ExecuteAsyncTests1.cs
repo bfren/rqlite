@@ -102,8 +102,10 @@ public class with_parameterised_commands_as_tuple_params : RqliteClientTests
 		), Arg.Any<CancellationToken>());
 	}
 
+	// Adding parameters to a batch must not remove its all-or-nothing behaviour,
+	// so this has the same default as the string overload (#118).
 	[Fact]
-	public async Task does_not_add_transaction_to_QueryVars()
+	public async Task adds_transaction_to_QueryVars()
 	{
 		// Arrange
 		var (client, v) = Setup();
@@ -113,7 +115,7 @@ public class with_parameterised_commands_as_tuple_params : RqliteClientTests
 
 		// Assert
 		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
-			m => !m.RequestUri!.OriginalString.Contains("transaction")
+			m => m.RequestUri!.OriginalString.Contains("transaction")
 		), Arg.Any<CancellationToken>());
 	}
 
