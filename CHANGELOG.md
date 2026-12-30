@@ -40,6 +40,7 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - `GetVersionAsync()` now returns `None` when the response has no `build` section, instead of throwing a `NullReferenceException` (#147).
 - Setting `UnmappedMemberHandling.Disallow` in `RqliteOptions.JsonOptions` no longer makes calls fail on rqlite's own response. It still applies to your own types (#147).
 - A failed request no longer returns OK, and `QueryAsync` no longer returns no rows, when `JsonOptions` is case sensitive, such as `new()` or `JsonSerializerOptions.Strict`. The client now reads rqlite's response the same way whatever the options are (#151).
+- When rqlite rejects a whole request, the failure now gives the status code and rqlite's reason, such as `Request failed with status code 400: unsupported type 300.` (was `Exception while executing request.`), and the Debug log shows the reason. The failure still holds the `HttpRequestException`. If rqlite gives no reason, such as for a wrong password, nothing changes (#153).
 - Control characters, line and paragraph separators, and characters that change text direction are now written as `\uXXXX` in the Debug log, for requests and responses. A value can no longer clear a terminal, look like a new line, or show the text after it reversed (#147, #149).
 - Escaped quotes and backslashes in a request now stay escaped in the Debug log, so it always shows the same JSON values that were sent (#150).
 - The `Err` logging extension in Rqlite.Internal now logs the failure's exception (#147).
