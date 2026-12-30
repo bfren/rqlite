@@ -32,7 +32,8 @@ public class when_json_options_are_configured
 		using var client = provider.GetRequiredService<IRqliteClientFactory>().CreateClient();
 
 		// Assert
-		Assert.Equal<JsonConverter>([first, second], client.JsonOptions.Converters);
+		// the default options also have a converter for byte arrays - #123
+		Assert.Equal([first, second], client.JsonOptions.Converters.OfType<JsonStringEnumConverter>());
 		Assert.True(client.JsonOptions.PropertyNameCaseInsensitive);
 	}
 }
