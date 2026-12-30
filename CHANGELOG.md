@@ -33,6 +33,7 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - `GetScalarAsync` now fails with `The value received was NULL.` when the only value is NULL, instead of `Zero or multiple values received - required exactly one.` or a JSON error. `GetScalarAsync<Maybe<T>>` still returns `None` (#122).
 - Requests now keep any path in `BaseAddress`, with or without a trailing slash, so clients can reach a node behind a reverse proxy that uses a path, such as `http://proxy/rqlite` (#121).
 - Request bodies are no longer copied and decoded for logging when Debug logging is off, so large inserts use less memory (#125).
+- The README, which is also shown on NuGet, now has an example that compiles and logs the errors from rqlite, instead of `Errors: {errors}.`, and setup steps that work (#126).
 
 ## [2.0.0-beta.7] - 2026-12-30
 

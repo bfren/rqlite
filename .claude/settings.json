@@ -9,5 +9,10 @@
   },
   "enabledPlugins": {
     "dotnet@bfren-dotnet": true
+  },
+  "permissions": {
+    "deny": [
+      "Read(**/*secrets*.json)"
+    ]
   }
 }

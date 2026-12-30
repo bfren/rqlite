@@ -20,7 +20,7 @@ Console.WriteLine();
 log.Inf("0 - using client defaults");
 var createTableResult = await client0.ExecuteAsync("CREATE TABLE foo (id INTEGER NOT NULL PRIMARY KEY, name TEXT, age INTEGER)");
 createTableResult.Audit(
-	fFail: e => log.Err(e.Message),
+	fFail: e => log.Failure(e),
 	fOk: x => log.Dbg("Create table result: {@Result}", x)
 );
 
@@ -29,19 +29,19 @@ log.Inf("1 - using client defaults");
 var name = Rnd.Str;
 var insertRowResult0 = await client0.ExecuteAsync($"INSERT INTO foo(name, age) VALUES('{name}', {Rnd.Int})");
 insertRowResult0.Audit(
-	fFail: e => log.Err(e.Message),
+	fFail: e => log.Failure(e),
 	fOk: x => log.Dbg("Insert row result: {@Row}", x)
 );
 
 Console.WriteLine();
 log.Inf("2 - without specifiying client name");
 var insertRowCommand1 = "INSERT INTO foo(name, age) VALUES(:name, :age)";
-var insertRowResult1 = await client1.ExecuteAsync(true,
+var insertRowResult1 = await client1.ExecuteAsync(
 	(insertRowCommand1, new { name = Rnd.Str, age = Rnd.Int }),
 	(insertRowCommand1, new { name = Rnd.Str, age = Rnd.Int })
 );
 insertRowResult1.Audit(
-	fFail: e => log.Err(e.Message),
+	fFail: e => log.Failure(e),
 	fOk: x => log.Dbg("Insert row result: {@Row}", x)
 );
 
@@ -49,7 +49,7 @@ Console.WriteLine();
 log.Inf("3 - without specifiying client name");
 var queryResult0 = await client1.QueryAsync<Person>($"SELECT * FROM foo WHERE age > {Rnd.Int}");
 queryResult0.Audit(
-	fFail: e => log.Err(e.Message),
+	fFail: e => log.Failure(e),
 	fOk: x => log.Dbg("Query result: {@List}", x)
 );
 
@@ -57,7 +57,7 @@ Console.WriteLine();
 log.Inf("4 - without specifiying client name");
 var queryResult1 = await client1.QueryAsync<Person>($"SELECT * FROM foo WHERE age > {Rnd.Int}");
 queryResult1.Audit(
-	fFail: e => log.Err(e.Message),
+	fFail: e => log.Failure(e),
 	fOk: x => log.Dbg("Query result: {@List}", x)
 );
 
@@ -65,7 +65,7 @@ Console.WriteLine();
 log.Inf("5 - with client name");
 var queryResult2 = await client2.QueryAsync<Person>("SELECT * FROM foo WHERE age > :age", new { age = Rnd.Int });
 queryResult2.Audit(
-	fFail: e => log.Err(e.Message),
+	fFail: e => log.Failure(e),
 	fOk: x => log.Dbg("Query result: {@List}", x)
 );
 
@@ -77,12 +77,8 @@ var queryResult3 = await client2.QueryAsync<Person>(
 	(query3, new { age = Rnd.Int })
 );
 queryResult3.Audit(
-	fFail: e => log.Err(e.Message),
-	fOk: x =>
-	{
-		log.Dbg("Query 0 result: {@Row}", x[0]);
-		log.Dbg("Query 1 result: {@Row}", x[1]);
-	}
+	fFail: e => log.Failure(e),
+	fOk: x => log.Dbg("Rows from both queries: {@List}", x)
 );
 
 Console.WriteLine();
@@ -90,7 +86,7 @@ log.Inf("7 - with client name");
 var query4 = "SELECT * FROM foo WHERE name = :name";
 var queryResult4 = await client2.QueryAsync<Person>(query4, new { name });
 queryResult4.Audit(
-	fFail: e => log.Err(e.Message),
+	fFail: e => log.Failure(e),
 	fOk: x => log.Dbg($"{name} is {{Age}}", x[0].Age)
 );
 
@@ -98,7 +94,7 @@ Console.WriteLine();
 log.Inf("8 - with client name");
 var queryResult5 = await client2.QueryAsync<Person>(query4, new { name });
 queryResult5.Audit(
-	fFail: e => log.Err(e.Message),
+	fFail: e => log.Failure(e),
 	fOk: x => log.Dbg($"{name} is {{Age}}", x[0].Age)
 );
 
@@ -106,7 +102,7 @@ Console.WriteLine();
 log.Inf("9 - as scalar");
 var scalarResult0 = await client2.GetScalarAsync<int>("SELECT age FROM foo WHERE name = :name", new { name });
 scalarResult0.Audit(
-	fFail: e => log.Err(e.Message),
+	fFail: e => log.Failure(e),
 	fOk: x => log.Dbg($"{name} is {{Age}}", x)
 );
 
