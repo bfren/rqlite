@@ -27,8 +27,8 @@ public static partial class LoggerExtensions
 	[GeneratedRegex(@"[\p{Cc}\p{Zl}\p{Zp}\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]")]
 	private static partial Regex UnsafeCharacters();
 
-	private static readonly Action<ILogger, Failure, Exception?> LogErr =
-		LoggerMessage.Define<Failure>(LogLevel.Error, new(), "Error: {Failure}");
+	private static readonly Action<ILogger, string, Exception?> LogErr =
+		LoggerMessage.Define<string>(LogLevel.Error, new(), "Error: {Failure}");
 
 	private static readonly Action<ILogger, HttpMethod, Uri?, string?, Exception?> LogRequest =
 		LoggerMessage.Define<HttpMethod, Uri?, string?>(LogLevel.Debug, new(), "{Method} {Uri}: {Content}");
@@ -73,12 +73,14 @@ public static partial class LoggerExtensions
 		);
 
 	/// <summary>
-	/// Log a Failure.
+	/// Log a Failure. Characters in its message that change how a log displays, such as control characters, line
+	/// separators and those that change text direction, are written as <c>\uXXXX</c>.
 	/// </summary>
 	/// <param name="this">ILogger.</param>
 	/// <param name="value">Failure.</param>
 	public static void Err(this ILogger @this, Failure value) =>
-		LogErr(@this, value, value.Exception);
+		// The message can hold text from the server, such as the reason a request was rejected - #153
+		LogErr(@this, EscapeUnsafe(value.ToString()), value.Exception);
 
 	/// <summary>
 	/// Log a <see cref="HttpRequestMessage"/>.
