@@ -45,6 +45,16 @@ services.Configure<RqliteOptions>(opt =>
 );
 ```
 
+## Booleans
+
+SQLite has no boolean type.  rqlite sends `true` or `false` for a column declared `BOOLEAN`, but `1` or `0` for an expression.  Both read as a `bool`, on its own or as a property:
+
+```csharp
+var exists = await client.GetScalarAsync<bool>("SELECT EXISTS(SELECT 1 FROM file WHERE id = 1)");
+```
+
+Any other value, such as `2`, returns a failure.  A converter you add for `bool` is used instead of the default one.
+
 ## Cancelling
 
 Every method takes a `CancellationToken` as its last argument. To pass one with several statements, put them in an array: `client.ExecuteAsync(["...", "..."], cancellationToken)`. In `client.ExecuteAsync("...", text, cancellationToken)`, `text` is sent as a parameter, not run as SQL.

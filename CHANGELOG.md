@@ -10,10 +10,13 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 
 - Every method of `IRqliteClient` now takes a `CancellationToken`: to pass one with several commands or queries, put them in an array, such as `client.ExecuteAsync(["...", "..."], cancellationToken)`. Cancelling doesn't throw: it returns a failure whose `Kind` is `Cancelled`, or `None` from `GetStatusAsync` and `GetVersionAsync` (#124).
 
+- `1` and `0` from rqlite can now be read as a `bool`, so `GetScalarAsync<bool>("SELECT EXISTS(...)")` works, and so do `bool` properties in `QueryAsync`. Before, only a column declared `BOOLEAN` did. A converter you add for `bool` is still used instead (#147).
+
 ### Changed
 
 - Rqlite now depends on [Wrap 3.0.0-rc.8](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.8) (was 3.0.0-rc.7) (#128).
 - **Breaking:** Rqlite.Internal no longer has `IUriBuilder` (use `UriBuilder`), `QueryResponseResult<T>.Types`, or the `Response<T>` constructors that take an error message or an exception (#127).
+- **Breaking:** Rqlite.Internal no longer has the `Version` logging extension, which nothing used (#147).
 - **Breaking:** query vars in `UriBuilder` no longer have values: `AddQueryVar(string key, string value)` is removed, and `QueryVars` is a `List<string>` of keys (#127).
 - **Breaking:** `ExecuteAsync` (with or without `asSingleTransaction`) and `QueryAsync` no longer compile with exactly two separate strings, such as `client.QueryAsync<Foo>("SELECT * FROM foo WHERE name = ?", input)`, because the second string was run as SQL, not sent as a parameter. To pass a value, use `:name` in the SQL and pass `new { name }`, or the tuple `("...", new { name })` after `asSingleTransaction`. To run two statements, pass an array: `["...", "..."]` (#120).
 - **Breaking:** `RqliteStatusStore.SizeInBytes` is now a `long` (was an `int`), so the status of a node with over 2 GB of data can be read (#119).
@@ -33,6 +36,10 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - `GetScalarAsync` now fails with `The value received was NULL.` when the only value is NULL, instead of `Zero or multiple values received - required exactly one.` or a JSON error. `GetScalarAsync<Maybe<T>>` still returns `None` (#122).
 - Requests now keep any path in `BaseAddress`, with or without a trailing slash, so clients can reach a node behind a reverse proxy that uses a path, such as `http://proxy/rqlite` (#121).
 - Request bodies are no longer copied and decoded for logging when Debug logging is off, so large inserts use less memory (#125).
+- `GetVersionAsync()` now returns `None` when the response has no `build` section, instead of throwing a `NullReferenceException` (#147).
+- Setting `UnmappedMemberHandling.Disallow` in `RqliteOptions.JsonOptions` no longer makes calls fail on rqlite's own response. It still applies to your own types (#147).
+- Control characters, and line and paragraph separators, in a request now stay escaped in the Debug log, so a parameter can't clear a terminal or look like a new line (#147).
+- The `Err` logging extension in Rqlite.Internal now logs the failure's exception (#147).
 - The README, which is also shown on NuGet, now has an example that compiles and logs the errors from rqlite, instead of `Errors: {errors}.`, and setup steps that work (#126).
 
 ## [2.0.0-beta.7] - 2026-12-30
