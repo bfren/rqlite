@@ -109,6 +109,54 @@ public class when_rqlite_returns_base64 : RqliteClientTests
 	private sealed record class Row(byte[]? Data);
 }
 
+// An app's converter can store an object as JSON text using the options it is given, so the numbers they write have to
+// read back too (#123)
+public class when_json_was_written_with_the_same_options : RqliteClientTests
+{
+	[Theory]
+	[InlineData(new byte[] { 1, 2, 3 })]
+	[InlineData(new byte[] { 0, 255 })]
+	[InlineData(new byte[] { })]
+	public void reads_byte_array_and_the_property_after_it(byte[] data)
+	{
+		// Arrange
+		var name = Rnd.Str;
+		var json = Json(new Item(data, name));
+
+		// Act
+		var result = JsonSerializer.Deserialize<Item>(json, Helpers.JsonOptions);
+
+		// Assert
+		Assert.NotNull(result);
+		Assert.Equal(data, result.Data);
+		Assert.Equal(name, result.Name);
+	}
+
+	private sealed record class Item(byte[] Data, string Name);
+}
+
+public class when_json_is_not_a_byte_array : RqliteClientTests
+{
+	[Theory]
+	[InlineData("[1,256]")]
+	[InlineData("[1,-1]")]
+	[InlineData("[1,1.5]")]
+	[InlineData("""[1,"2"]""")]
+	[InlineData("[1,null]")]
+	[InlineData("[1,[2]]")]
+	[InlineData("1")]
+	[InlineData("true")]
+	[InlineData("{}")]
+	public void throws_JsonException(string json)
+	{
+		// Arrange
+		void Act() => JsonSerializer.Deserialize<byte[]>(json, Helpers.JsonOptions);
+
+		// Act & Assert
+		_ = Assert.Throws<JsonException>(Act);
+	}
+}
+
 // System.Text.Json uses the first converter in the list that fits. That is the default one, so it has to give way to
 // one the app adds, or an app that already had its own would start to store its bytes in another form (#123)
 public class when_app_adds_its_own_converter : RqliteClientTests

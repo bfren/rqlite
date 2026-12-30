@@ -39,7 +39,7 @@ public sealed record class RqliteOptions
 	/// </summary>
 	/// <remarks>
 	/// By default a <c>byte[]</c> is written as an array of numbers, which rqlite stores as a BLOB, and read from
-	/// base64. A converter you add for <c>byte[]</c> is used instead.
+	/// base64 or an array of numbers. A converter you add for <c>byte[]</c> is used instead.
 	/// </remarks>
 	public JsonSerializerOptions JsonOptions { get; } =
 		new() { PropertyNameCaseInsensitive = true, Converters = { new ByteArrayConverterFactory() } };
