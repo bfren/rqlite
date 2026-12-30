@@ -38,7 +38,7 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - Request bodies are no longer copied and decoded for logging when Debug logging is off, so large inserts use less memory (#125).
 - `GetVersionAsync()` now returns `None` when the response has no `build` section, instead of throwing a `NullReferenceException` (#147).
 - Setting `UnmappedMemberHandling.Disallow` in `RqliteOptions.JsonOptions` no longer makes calls fail on rqlite's own response. It still applies to your own types (#147).
-- Control characters, and line and paragraph separators, in a request now stay escaped in the Debug log, so a parameter can't clear a terminal or look like a new line (#147).
+- Control characters, line and paragraph separators, and characters that change text direction are now written as `\uXXXX` in the Debug log, for requests and responses. A value can no longer clear a terminal, look like a new line, or show the text after it reversed (#147, #149).
 - The `Err` logging extension in Rqlite.Internal now logs the failure's exception (#147).
 - The README, which is also shown on NuGet, now has an example that compiles and logs the errors from rqlite, instead of `Errors: {errors}.`, and setup steps that work (#126).
 
