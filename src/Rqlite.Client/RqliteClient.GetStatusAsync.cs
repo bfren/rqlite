@@ -31,6 +31,12 @@ public sealed partial class RqliteClient : IRqliteClient
 				fOk: M.Wrap
 			);
 		}
+		catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+		{
+			// Not logged, because the caller chose to stop: otherwise a health check that passes the web request's
+			// token logs an error for each visitor who disconnects (#124)
+			return M.None;
+		}
 		catch (Exception ex)
 		{
 			// Log, not Err, because Err leaves out the exception
