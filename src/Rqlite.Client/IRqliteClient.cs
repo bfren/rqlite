@@ -34,13 +34,15 @@ public interface IRqliteClient : IDisposable
 	/// <summary>
 	/// Use /status endpoint to check Rqlite is running and return the version of the connected instance.
 	/// </summary>
-	/// <returns>Rqlite version string.</returns>
+	/// <returns>Rqlite version string, or <c>None</c> if <see cref="GetStatusAsync"/> returns <c>None</c>.</returns>
 	Task<Maybe<string>> GetVersionAsync();
 
 	/// <summary>
 	/// Use /status endpoint to get the status of the connected Rqlite instance.
 	/// </summary>
-	/// <returns>RqliteStatus values.</returns>
+	/// <returns>
+	/// RqliteStatus values, or <c>None</c> if the request fails or its response can't be read (the error is logged).
+	/// </returns>
 	Task<Maybe<RqliteStatus>> GetStatusAsync();
 
 	/// <summary>
