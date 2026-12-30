@@ -31,9 +31,12 @@ public interface IRqliteClient : IDisposable
 	Task<Maybe<RqliteStatus>> GetStatusAsync();
 
 	/// <summary>
-	/// Execute commands and return results. (Does not use a transaction -
-	/// i.e. if one fails, the others will be executed.)
+	/// Execute commands and return results, using a single transaction
+	/// (i.e. if one fails, none will be executed).
 	/// </summary>
+	/// <remarks>
+	/// To execute commands without a transaction, pass <c>asSingleTransaction: false</c> as the first argument.
+	/// </remarks>
 	/// <param name="commands">Rqlite commands.</param>
 	/// <returns>Command results.</returns>
 	Task<Result<List<RqliteCommandResult>>> ExecuteAsync(params string[] commands);
@@ -56,9 +59,12 @@ public interface IRqliteClient : IDisposable
 	Task<Result<RqliteCommandResult>> ExecuteAsync(string command, object param);
 
 	/// <summary>
-	/// Execute parameterised commands and return results. (Does not use a transaction -
-	/// i.e. if one fails, the others will be executed.)
+	/// Execute parameterised commands and return results, using a single transaction
+	/// (i.e. if one fails, none will be executed).
 	/// </summary>
+	/// <remarks>
+	/// To execute commands without a transaction, pass <c>asSingleTransaction: false</c> as the first argument.
+	/// </remarks>
 	/// <param name="commands">Rqlite parameterised commands - property names must match parameter names.</param>
 	/// <returns>Command results.</returns>
 	Task<Result<List<RqliteCommandResult>>> ExecuteAsync(params (string command, object param)[] commands);

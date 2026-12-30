@@ -13,6 +13,7 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - **Breaking:** query vars in `UriBuilder` no longer have values: `AddQueryVar(string key, string value)` is removed, and `QueryVars` is a `List<string>` of keys (#127).
 - **Behaviour:** `ExecuteAsync` no longer sends `wait`, which rqlite ignores on writes that aren't queued. Writes still finish before it returns, as before (#127).
 - **Behaviour:** a client with an empty name in `RqliteOptions.Clients` now throws an `OptionsValidationException` when `IRqliteClientFactory` is first resolved, or any `HttpClient` is first created through `IHttpClientFactory`. .NET uses the empty name for the unnamed `HttpClient`, so every unnamed `HttpClient` in the app was given that client's address and login (#134).
+- **Behaviour:** `ExecuteAsync` now runs multiple parameterised commands in a single transaction by default, so if one fails, none are executed: to keep the old behaviour, pass `asSingleTransaction: false` as the first argument. Multiple commands without parameters already used a transaction, although the doc comment said they didn't (#118).
 
 ## [2.0.0-beta.7] - 2026-12-30
 
