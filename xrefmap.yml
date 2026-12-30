@@ -823,18 +823,6 @@ references:
   commentId: Overload:Rqlite.Client.RqliteOptions.IncludeTimings
   fullName: Rqlite.Client.RqliteOptions.IncludeTimings
   nameWithType: RqliteOptions.IncludeTimings
-- uid: Rqlite.Client.RqliteOptions.JsonOptions
-  name: JsonOptions
-  href: api/Rqlite.Client.RqliteOptions.JsonOptions.html#Rqlite_Client_RqliteOptions_JsonOptions
-  commentId: P:Rqlite.Client.RqliteOptions.JsonOptions
-  fullName: Rqlite.Client.RqliteOptions.JsonOptions
-  nameWithType: RqliteOptions.JsonOptions
-- uid: Rqlite.Client.RqliteOptions.JsonOptions*
-  name: JsonOptions
-  href: api/Rqlite.Client.RqliteOptions.JsonOptions.html
-  commentId: Overload:Rqlite.Client.RqliteOptions.JsonOptions
-  fullName: Rqlite.Client.RqliteOptions.JsonOptions
-  nameWithType: RqliteOptions.JsonOptions
 - uid: Rqlite.Client.RqliteOptions.TimeoutInSeconds
   name: TimeoutInSeconds
   href: api/Rqlite.Client.RqliteOptions.TimeoutInSeconds.html#Rqlite_Client_RqliteOptions_TimeoutInSeconds
@@ -1795,12 +1783,12 @@ references:
   commentId: T:Rqlite.Internal.LoggerExtensions
   fullName: Rqlite.Internal.LoggerExtensions
   nameWithType: LoggerExtensions
-- uid: Rqlite.Internal.LoggerExtensions.Err(Microsoft.Extensions.Logging.ILogger,Wrap.Failure)
-  name: Err(ILogger, Failure)
-  href: api/Rqlite.Internal.LoggerExtensions.Err.html#Rqlite_Internal_LoggerExtensions_Err_Microsoft_Extensions_Logging_ILogger_Wrap_Failure_
-  commentId: M:Rqlite.Internal.LoggerExtensions.Err(Microsoft.Extensions.Logging.ILogger,Wrap.Failure)
-  fullName: Rqlite.Internal.LoggerExtensions.Err(Microsoft.Extensions.Logging.ILogger, Wrap.Failure)
-  nameWithType: LoggerExtensions.Err(ILogger, Failure)
+- uid: Rqlite.Internal.LoggerExtensions.Err(Microsoft.Extensions.Logging.ILogger,Wrap.FailureValue)
+  name: Err(ILogger, FailureValue)
+  href: api/Rqlite.Internal.LoggerExtensions.Err.html#Rqlite_Internal_LoggerExtensions_Err_Microsoft_Extensions_Logging_ILogger_Wrap_FailureValue_
+  commentId: M:Rqlite.Internal.LoggerExtensions.Err(Microsoft.Extensions.Logging.ILogger,Wrap.FailureValue)
+  fullName: Rqlite.Internal.LoggerExtensions.Err(Microsoft.Extensions.Logging.ILogger, Wrap.FailureValue)
+  nameWithType: LoggerExtensions.Err(ILogger, FailureValue)
 - uid: Rqlite.Internal.LoggerExtensions.Err*
   name: Err
   href: api/Rqlite.Internal.LoggerExtensions.Err.html
@@ -2642,22 +2630,6 @@ references:
   fullName.vb: Rqlite.Internal.Response.Response(Of T).Equals
   nameWithType: Response<T>.Equals
   nameWithType.vb: Response(Of T).Equals
-- uid: Rqlite.Internal.Response.Response`1.Error
-  name: Error
-  href: api/Rqlite.Internal.Response.Response-1.Error.html#Rqlite_Internal_Response_Response_1_Error
-  commentId: P:Rqlite.Internal.Response.Response`1.Error
-  fullName: Rqlite.Internal.Response.Response<T>.Error
-  fullName.vb: Rqlite.Internal.Response.Response(Of T).Error
-  nameWithType: Response<T>.Error
-  nameWithType.vb: Response(Of T).Error
-- uid: Rqlite.Internal.Response.Response`1.Error*
-  name: Error
-  href: api/Rqlite.Internal.Response.Response-1.Error.html
-  commentId: Overload:Rqlite.Internal.Response.Response`1.Error
-  fullName: Rqlite.Internal.Response.Response<T>.Error
-  fullName.vb: Rqlite.Internal.Response.Response(Of T).Error
-  nameWithType: Response<T>.Error
-  nameWithType.vb: Response(Of T).Error
 - uid: Rqlite.Internal.Response.Response`1.Errors
   name: Errors
   href: api/Rqlite.Internal.Response.Response-1.Errors.html#Rqlite_Internal_Response_Response_1_Errors
