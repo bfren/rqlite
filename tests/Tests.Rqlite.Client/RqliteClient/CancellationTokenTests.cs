@@ -1,13 +1,17 @@
 // Rqlite: Unit Tests
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
+using Microsoft.Extensions.Logging;
+
 namespace Rqlite.Client.RqliteClientTests.CancellationTokenTests;
 
 public class when_cancelled : RqliteClientTests
 {
 	// HttpClient may link the token to its own, so the handler can't check that it has the same one. Instead, this
 	// cancels while the handler is running: if the token wasn't passed on, the request succeeds and the test fails.
-	private static async Task<T> CancelWhileSending<T>(Func<IRqliteClient, CancellationToken, Task<T>> call)
+	private static async Task<(T Result, LoggerMock Logger)> CancelWhileSending<T>(
+		Func<IRqliteClient, CancellationToken, Task<T>> call
+	)
 	{
 		var (client, v) = Setup();
 		using var cts = new CancellationTokenSource();
@@ -18,7 +22,7 @@ public class when_cancelled : RqliteClientTests
 			return new HttpResponseMessage { Content = Helpers.GetStatusHttpContent() };
 		});
 
-		return await call(client, cts.Token);
+		return (await call(client, cts.Token), v.Logger);
 	}
 
 	// Errors at request time are failures, so cancelling returns one instead of throwing (#124)
@@ -27,7 +31,7 @@ public class when_cancelled : RqliteClientTests
 		// Arrange
 
 		// Act
-		var result = await CancelWhileSending(call);
+		var (result, _) = await CancelWhileSending(call);
 
 		// Assert
 		Assert.Equal(FailureKind.Cancelled, result.AssertFailure().Kind);
@@ -38,10 +42,24 @@ public class when_cancelled : RqliteClientTests
 		// Arrange
 
 		// Act
-		var result = await CancelWhileSending(call);
+		var (result, _) = await CancelWhileSending(call);
 
 		// Assert
 		result.AssertNone();
+	}
+
+	// A health check that passes the web request's token would log an error for each visitor who disconnects (#124)
+	private static async Task LogsNoError<T>(Func<IRqliteClient, CancellationToken, Task<Maybe<T>>> call)
+	{
+		// Arrange
+
+		// Act
+		var (_, logger) = await CancelWhileSending(call);
+
+		// Assert
+		logger.DidNotReceive().Log(
+			Arg.Is<LogLevel>(x => x > LogLevel.Debug), Arg.Any<string>(), Arg.Any<Exception?>()
+		);
 	}
 
 	[Fact]
@@ -99,16 +117,23 @@ public class when_cancelled : RqliteClientTests
 		ReturnsNone((client, token) => client.GetStatusAsync(token));
 
 	[Fact]
+	public Task GetStatusAsync_logs_no_error() =>
+		LogsNoError((client, token) => client.GetStatusAsync(token));
+
+	[Fact]
 	public Task GetVersionAsync_returns_none() =>
 		ReturnsNone((client, token) => client.GetVersionAsync(token));
+
+	[Fact]
+	public Task GetVersionAsync_logs_no_error() =>
+		LogsNoError((client, token) => client.GetVersionAsync(token));
 }
 
 public class when_request_times_out : RqliteClientTests
 {
-	// HttpClient reports a timeout as a cancellation, so this checks that it isn't mistaken for the caller's (#124)
-	private static async Task ReturnsTimeout<T>(Func<IRqliteClient, CancellationToken, Task<Result<T>>> call)
+	// HttpClient reports a timeout as a cancellation, so these check that it isn't mistaken for the caller's (#124)
+	private static (IRqliteClient, Vars) SetupTimeout()
 	{
-		// Arrange
 		var (client, v) = Setup();
 		v.HttpClient.Timeout = TimeSpan.FromMilliseconds(50);
 		v.HttpMessageHandler.HandleAsync(default!, default).ReturnsForAnyArgs(async x =>
@@ -117,11 +142,37 @@ public class when_request_times_out : RqliteClientTests
 			return new HttpResponseMessage();
 		});
 
+		return (client, v);
+	}
+
+	private static async Task ReturnsTimeout<T>(Func<IRqliteClient, CancellationToken, Task<Result<T>>> call)
+	{
+		// Arrange
+		var (client, _) = SetupTimeout();
+
 		// Act
 		var result = await call(client, TestContext.Current.CancellationToken);
 
 		// Assert
 		Assert.Equal(FailureKind.Timeout, result.AssertFailure().Kind);
+	}
+
+	private static async Task LogsErrorOnce<T>(Func<IRqliteClient, CancellationToken, Task<Maybe<T>>> call)
+	{
+		// Arrange
+		var (client, v) = SetupTimeout();
+
+		// Act
+		var result = await call(client, TestContext.Current.CancellationToken);
+
+		// Assert
+		result.AssertNone();
+		v.Logger.Received(1).Log(LogLevel.Error, Arg.Any<string>(), Arg.Any<Exception?>());
+		v.Logger.Received(1).Log(
+			LogLevel.Error,
+			"Exception while executing request.",
+			Arg.Is<Exception?>(x => x is OperationCanceledException && x.InnerException is TimeoutException)
+		);
 	}
 
 	[Fact]
@@ -135,6 +186,14 @@ public class when_request_times_out : RqliteClientTests
 	[Fact]
 	public Task GetScalarAsync_returns_failure() =>
 		ReturnsTimeout((client, token) => client.GetScalarAsync<int>(Rnd.Str, token));
+
+	[Fact]
+	public Task GetStatusAsync_logs_error_once() =>
+		LogsErrorOnce((client, token) => client.GetStatusAsync(token));
+
+	[Fact]
+	public Task GetVersionAsync_logs_error_once() =>
+		LogsErrorOnce((client, token) => client.GetVersionAsync(token));
 }
 
 public class when_token_follows_sql : RqliteClientTests
@@ -190,4 +249,22 @@ public class when_token_follows_sql : RqliteClientTests
 	[Fact]
 	public Task QueryAsync_sends_second_string_as_parameter() =>
 		SendsParameter((client, sql, text, token) => client.QueryAsync<int>(sql, text, token));
+
+	// 'default' can also be a string, so without the (string, string, CancellationToken) overloads these calls pick
+	// 'params string[]', and the text is sent as SQL (#124). The interface and the class each need the overloads.
+	[Fact]
+	public Task ExecuteAsync_with_default_token_sends_second_string_as_parameter() =>
+		SendsParameter((client, sql, text, _) => client.ExecuteAsync(sql, text, default));
+
+	[Fact]
+	public Task ExecuteAsync_with_default_token_on_class_sends_second_string_as_parameter() =>
+		SendsParameter((client, sql, text, _) => ((RqliteClient)client).ExecuteAsync(sql, text, default));
+
+	[Fact]
+	public Task QueryAsync_with_default_token_sends_second_string_as_parameter() =>
+		SendsParameter((client, sql, text, _) => client.QueryAsync<int>(sql, text, default));
+
+	[Fact]
+	public Task QueryAsync_with_default_token_on_class_sends_second_string_as_parameter() =>
+		SendsParameter((client, sql, text, _) => ((RqliteClient)client).QueryAsync<int>(sql, text, default));
 }
