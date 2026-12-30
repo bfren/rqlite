@@ -51,7 +51,8 @@ public sealed class UriBuilder(string path)
 		// If there are query vars we need to add them
 		var query = QueryVars.Count > 0 ? "?" + string.Join('&', QueryVars) : string.Empty;
 
-		// Return as relative URI - the base address is defined in the named HttpClient instances
-		return new("/" + Path + query, UriKind.Relative);
+		// Return as relative URI - the base address is defined in the named HttpClient instances.
+		// Don't add a slash at the start: it would replace any path in the base address - #121
+		return new(Path + query, UriKind.Relative);
 	}
 }

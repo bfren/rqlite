@@ -52,7 +52,7 @@ public class when_called
 			var key = Rnd.Str;
 			var builder = new UriBuilder(path);
 			builder.AddQueryVar(key);
-			var expected = $"/{path}?{key}";
+			var expected = $"{path}?{key}";
 			var send = Helpers.GetScalarSubstitute();
 
 			// Act
