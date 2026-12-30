@@ -15,13 +15,14 @@ namespace Rqlite.Client;
 /// <param name="Node">Node values.</param>
 /// <param name="Store">Store values.</param>
 // rqlite sends many more values than these, and an app may set Disallow in RqliteOptions.JsonOptions, so every type
-// here has to skip the ones it doesn't have (#147)
+// here has to skip the ones it doesn't have (#147). Each value is named, because an app can also make those options
+// case sensitive (#151)
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 public sealed record class RqliteStatus(
-	RqliteStatusBuild Build,
-	RqliteStatusHttp Http,
-	RqliteStatusNode Node,
-	RqliteStatusStore Store
+	[property: JsonPropertyName("build")] RqliteStatusBuild Build,
+	[property: JsonPropertyName("http")] RqliteStatusHttp Http,
+	[property: JsonPropertyName("node")] RqliteStatusNode Node,
+	[property: JsonPropertyName("store")] RqliteStatusStore Store
 )
 {
 	/// <summary>
@@ -30,7 +31,7 @@ public sealed record class RqliteStatus(
 	/// <param name="Version">Rqlite version.</param>
 	[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 	public sealed record class RqliteStatusBuild(
-		string Version
+		[property: JsonPropertyName("version")] string Version
 	);
 
 	/// <summary>
@@ -41,9 +42,9 @@ public sealed record class RqliteStatus(
 	/// <param name="Tls">Whether TLS is enabled or disabled.</param>
 	[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 	public sealed record class RqliteStatusHttp(
-		string Auth,
+		[property: JsonPropertyName("auth")] string Auth,
 		[property: JsonPropertyName("bind_addr")] string BindAddr,
-		RqliteStatusHttpTls Tls
+		[property: JsonPropertyName("tls")] RqliteStatusHttpTls Tls
 	)
 	{
 		/// <summary>
@@ -52,7 +53,7 @@ public sealed record class RqliteStatus(
 		/// <param name="Enabled">Whether TLS is enabled or disabled.</param>
 		[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 		public sealed record class RqliteStatusHttpTls(
-			string Enabled
+			[property: JsonPropertyName("enabled")] string Enabled
 		);
 	}
 
@@ -62,7 +63,7 @@ public sealed record class RqliteStatus(
 	/// <param name="Uptime">The length of time this node has been up.</param>
 	[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 	public sealed record RqliteStatusNode(
-		string Uptime
+		[property: JsonPropertyName("uptime")] string Uptime
 	);
 
 	/// <summary>
