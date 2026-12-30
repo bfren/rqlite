@@ -40,12 +40,13 @@ public class with_commands_as_string_params : RqliteClientTests
 
 	public class and_asSingleTransaction
 	{
-		[Fact]
-		public async Task passes_asSingleTransaction_value()
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public async Task passes_asSingleTransaction_value(bool asTransaction)
 		{
 			// Arrange
 			var (client, v) = Setup();
-			var asTransaction = Rnd.Flip;
 			var commands = new[] { Rnd.Str, Rnd.Str };
 
 			// Act
@@ -121,12 +122,13 @@ public class with_parameterised_commands_as_tuple_params : RqliteClientTests
 
 	public class and_asSingleTransaction
 	{
-		[Fact]
-		public async Task passes_asSingleTransaction_value()
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public async Task passes_asSingleTransaction_value(bool asTransaction)
 		{
 			// Arrange
 			var (client, v) = Setup();
-			var asTransaction = Rnd.Flip;
 
 			// Act
 			_ = await WithoutToken(() =>

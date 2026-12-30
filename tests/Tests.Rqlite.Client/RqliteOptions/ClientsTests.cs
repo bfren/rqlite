@@ -7,6 +7,7 @@ namespace Rqlite.Client.RqliteOptionsTests.ClientsTests;
 
 public class default_value
 {
+	[Fact]
 	public void is_empty()
 	{
 		// Arrange
