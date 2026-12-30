@@ -8,6 +8,8 @@ namespace Rqlite.Internal.Response;
 /// <summary>
 /// Result properties.
 /// </summary>
+// rqlite can send 'time', which isn't read, and an app may set Disallow in RqliteOptions.JsonOptions (#147)
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 public sealed record class ExecuteResponseResult : ResponseResult
 {
 	/// <summary>

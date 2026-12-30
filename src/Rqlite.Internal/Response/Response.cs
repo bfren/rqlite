@@ -3,6 +3,7 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json.Serialization;
 
 namespace Rqlite.Internal.Response;
 
@@ -10,6 +11,8 @@ namespace Rqlite.Internal.Response;
 /// Common fields in Rqlite responses.
 /// </summary>
 /// <typeparam name="T">Result class type.</typeparam>
+// a new rqlite version can send members not read here, and an app may set Disallow in RqliteOptions.JsonOptions (#147)
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Skip)]
 public sealed record class Response<T>
 	where T : ResponseResult
 {
