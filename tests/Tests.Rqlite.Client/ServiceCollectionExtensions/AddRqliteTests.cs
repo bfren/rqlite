@@ -212,6 +212,56 @@ public class when_there_are_named_clients
 	}
 
 	[Fact]
+	public void client_settings_override_app_defaults_added_after_AddRqlite()
+	{
+		// Arrange
+		// .NET puts defaults before the first named client it knows about, so AddRqlite() must register its settings
+		// as a named client's: otherwise defaults added later run last and overwrite them - #116
+		var services = GetServices().AddRqlite();
+		_ = services.ConfigureHttpClientDefaults(b => b.ConfigureHttpClient(c => c.Timeout = TimeSpan.FromSeconds(100)));
+		using var provider = services.BuildServiceProvider();
+
+		// Act
+		using var result = GetRqliteHttpClient(provider);
+
+		// Assert
+		Assert.Equal(TimeSpan.FromSeconds(5), result.Timeout);
+	}
+
+	[Fact]
+	public void client_settings_override_app_defaults_added_before_AddRqlite()
+	{
+		// Arrange
+		var services = GetServices();
+		_ = services.ConfigureHttpClientDefaults(b => b.ConfigureHttpClient(c => c.Timeout = TimeSpan.FromSeconds(100)));
+		using var provider = services.AddRqlite().BuildServiceProvider();
+
+		// Act
+		using var result = GetRqliteHttpClient(provider);
+
+		// Assert
+		Assert.Equal(TimeSpan.FromSeconds(5), result.Timeout);
+	}
+
+	[Fact]
+	public void client_with_empty_name_has_its_settings()
+	{
+		// Arrange
+		// "" is also the name of the unnamed HttpClient, but it is a valid key in Clients - #116
+		var services = GetServices().AddRqlite();
+		_ = services.Configure<RqliteOptions>(opt => opt.Clients.Add("", new() { BaseAddress = "http://empty:4001" }));
+		using var provider = services.BuildServiceProvider();
+
+		// Act
+		using var result = provider.GetRequiredService<IRqliteClientFactory>().CreateClient("");
+
+		// Assert
+		var client = Assert.IsType<RqliteClient>(result);
+		Assert.Equal("http://empty:4001/", client.HttpClient.BaseAddress?.AbsoluteUri);
+		Assert.Equal(TimeSpan.FromSeconds(5), client.HttpClient.Timeout);
+	}
+
+	[Fact]
 	public void HttpClient_from_IHttpClientFactory_has_client_settings()
 	{
 		// Arrange
@@ -231,7 +281,7 @@ public class when_there_are_named_clients
 	public void other_HttpClients_are_left_alone(string name)
 	{
 		// Arrange
-		// "" is the unnamed client
+		// "" is the unnamed client, which is only an Rqlite client if Clients has that key
 		using var expected = new HttpClient();
 		using var provider = GetServices().AddRqlite().BuildServiceProvider();
 
