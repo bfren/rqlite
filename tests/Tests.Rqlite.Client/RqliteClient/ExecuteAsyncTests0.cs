@@ -1,8 +1,8 @@
 // Rqlite: Unit Tests
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
-using Rqlite.Internal.Request;
 using Rqlite.Internal.Response;
+using UriBuilder = Rqlite.Internal.Request.UriBuilder;
 
 namespace Rqlite.Client.RqliteClientTests.ExecuteAsyncTests;
 
@@ -13,7 +13,7 @@ public class when_commands_is_empty
 	{
 		// Arrange
 		var commands = Array.Empty<string>();
-		var builder = Substitute.For<IUriBuilder>();
+		var builder = new UriBuilder(Rnd.Str);
 		var send = Helpers.GetExecuteSubstitute();
 		var expected = "You must pass at least one command.";
 
@@ -27,36 +27,6 @@ public class when_commands_is_empty
 
 public class when_commands_is_not_empty
 {
-	[Fact]
-	public async Task builds_uri()
-	{
-		// Arrange
-		var commands = new[] { Rnd.Str, Rnd.Str };
-		var builder = Substitute.For<IUriBuilder>();
-		var send = Helpers.GetExecuteSubstitute(Rnd.Int, Rnd.Int);
-
-		// Act
-		_ = await RqliteClient.ExecuteAsync(commands, Rnd.Flip, builder, Helpers.JsonOptions, send);
-
-		// Assert
-		builder.Received().Build();
-	}
-
-	[Fact]
-	public async Task adds_wait_to_QueryVars()
-	{
-		// Arrange
-		var commands = new[] { Rnd.Str, Rnd.Str };
-		var builder = Substitute.For<IUriBuilder>();
-		var send = Helpers.GetExecuteSubstitute(Rnd.Int, Rnd.Int);
-
-		// Act
-		_ = await RqliteClient.ExecuteAsync(commands, true, builder, Helpers.JsonOptions, send);
-
-		// Assert
-		builder.Received().AddQueryVar("wait");
-	}
-
 	public class sends_request : RqliteClientTests
 	{
 		[Fact]
@@ -64,7 +34,7 @@ public class when_commands_is_not_empty
 		{
 			// Arrange
 			var commands = new[] { Rnd.Str, Rnd.Str };
-			var builder = Substitute.For<IUriBuilder>();
+			var builder = new UriBuilder(Rnd.Str);
 			var send = Helpers.GetExecuteSubstitute(Rnd.Int, Rnd.Int);
 			var expected = Json(commands);
 
@@ -82,7 +52,7 @@ public class when_commands_is_not_empty
 		{
 			// Arrange
 			var commands = new[] { Rnd.Str, Rnd.Str };
-			var builder = Substitute.For<IUriBuilder>();
+			var builder = new UriBuilder(Rnd.Str);
 			var send = Helpers.GetExecuteSubstitute();
 			send.Invoke(default!).ReturnsForAnyArgs(new List<ExecuteResponseResult>());
 
@@ -100,17 +70,20 @@ public class when_commands_is_not_empty
 		{
 			// Arrange
 			var commands = new[] { Rnd.Str, Rnd.Str };
-			var uri = $"https://{Rnd.Str}.com/{Rnd.Str}".ToLowerInvariant();
-			var builder = Substitute.For<IUriBuilder>();
-			builder.Build().Returns(new Uri(uri));
+			var path = Rnd.Str;
+			var key = Rnd.Str;
+			var value = Rnd.Str;
+			var builder = new UriBuilder(path);
+			builder.AddQueryVar(key, value);
+			var expected = $"/{path}?{key}={value}";
 			var send = Helpers.GetExecuteSubstitute(Rnd.Int, Rnd.Int);
 
 			// Act
-			_ = await RqliteClient.ExecuteAsync(commands, Rnd.Flip, builder, Helpers.JsonOptions, send);
+			_ = await RqliteClient.ExecuteAsync(commands, false, builder, Helpers.JsonOptions, send);
 
 			// Assert
 			await send.Received().Invoke(Arg.Is<HttpRequestMessage>(m =>
-				uri == m.RequestUri!.AbsoluteUri
+				expected == m.RequestUri!.OriginalString
 			));
 		}
 
@@ -119,7 +92,7 @@ public class when_commands_is_not_empty
 		{
 			// Arrange
 			var commands = new[] { Rnd.Str, Rnd.Str };
-			var builder = Substitute.For<IUriBuilder>();
+			var builder = new UriBuilder(Rnd.Str);
 			var lastInsertId = Rnd.Int;
 			var rowsAffected = Rnd.Int;
 			var send = Helpers.GetExecuteSubstitute(lastInsertId, rowsAffected);
@@ -142,7 +115,7 @@ public class when_commands_is_not_empty
 		{
 			// Arrange
 			var commands = new[] { Rnd.Str, Rnd.Str };
-			var builder = Substitute.For<IUriBuilder>();
+			var builder = new UriBuilder(Rnd.Str);
 			var expected = new ArgumentNullException(Rnd.Str);
 			var send = Helpers.GetExecuteSubstitute();
 			send.Invoke(default!).ReturnsForAnyArgs(R.Fail(expected));
@@ -164,14 +137,18 @@ public class when_asSingleTransaction_is_true
 	{
 		// Arrange
 		var commands = new[] { Rnd.Str, Rnd.Str };
-		var builder = Substitute.For<IUriBuilder>();
+		var path = Rnd.Str;
+		var builder = new UriBuilder(path);
 		var send = Helpers.GetExecuteSubstitute(Rnd.Int, Rnd.Int);
+		var expected = $"/{path}?transaction";
 
 		// Act
 		_ = await RqliteClient.ExecuteAsync(commands, true, builder, Helpers.JsonOptions, send);
 
 		// Assert
-		builder.Received().AddQueryVar("transaction");
+		await send.Received().Invoke(Arg.Is<HttpRequestMessage>(m =>
+			expected == m.RequestUri!.OriginalString
+		));
 	}
 }
 
@@ -182,13 +159,18 @@ public class when_asSingleTransaction_is_false
 	{
 		// Arrange
 		var commands = new[] { Rnd.Str, Rnd.Str };
-		var builder = Substitute.For<IUriBuilder>();
+		var path = Rnd.Str;
+		var builder = new UriBuilder(path);
 		var send = Helpers.GetExecuteSubstitute(Rnd.Int, Rnd.Int);
+		// checks the whole URI, so 'wait' can't come back: rqlite ignores it unless 'queue' is sent too (#127)
+		var expected = $"/{path}";
 
 		// Act
 		_ = await RqliteClient.ExecuteAsync(commands, false, builder, Helpers.JsonOptions, send);
 
 		// Assert
-		builder.DidNotReceive().AddQueryVar("transaction");
+		await send.Received().Invoke(Arg.Is<HttpRequestMessage>(m =>
+			expected == m.RequestUri!.OriginalString
+		));
 	}
 }

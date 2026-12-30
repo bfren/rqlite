@@ -9,6 +9,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Rqlite.Internal.Request;
 using Rqlite.Internal.Response;
+using UriBuilder = Rqlite.Internal.Request.UriBuilder;
 
 namespace Rqlite.Client;
 
@@ -27,7 +28,7 @@ public sealed partial class RqliteClient : IRqliteClient
 	internal static async Task<Result<List<RqliteCommandResult>>> ExecuteAsync<TCommand>(
 		TCommand[] commands,
 		bool asSingleTransaction,
-		IUriBuilder uriBuilder,
+		UriBuilder uriBuilder,
 		JsonSerializerOptions jsonOptions,
 		Func<HttpRequestMessage, Task<Result<List<ExecuteResponseResult>>>> send
 	)
@@ -36,9 +37,6 @@ public sealed partial class RqliteClient : IRqliteClient
 		{
 			return NoCommandsPassed();
 		}
-
-		// See https://rqlite.io/docs/api/queued-writes/#waiting-for-a-queue-to-flush
-		uriBuilder.AddQueryVar("wait");
 
 		// See https://rqlite.io/docs/api/bulk-api/#transaction-support
 		if (asSingleTransaction)

@@ -7,7 +7,6 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Rqlite.Internal;
-using IUriBuilder = Rqlite.Internal.Request.IUriBuilder;
 using UriBuilder = Rqlite.Internal.Request.UriBuilder;
 
 namespace Rqlite.Client;
@@ -18,7 +17,7 @@ public sealed partial class RqliteClient : IRqliteClient
 	/// <summary>
 	/// Gets the URI path for execute requests, optionally including timings.
 	/// </summary>
-	internal Func<IUriBuilder> ExecuteUri { get; private init; }
+	internal Func<UriBuilder> ExecuteUri { get; private init; }
 
 	/// <summary>
 	/// Used to execute requests on Rqlite server.
@@ -33,7 +32,7 @@ public sealed partial class RqliteClient : IRqliteClient
 	/// <summary>
 	/// Gets the URI path for query requests, optionally including timings.
 	/// </summary>
-	internal Func<IUriBuilder> QueryUri { get; private init; }
+	internal Func<UriBuilder> QueryUri { get; private init; }
 
 	/// <inheritdoc/>
 	public JsonSerializerOptions JsonOptions { get; private init; }

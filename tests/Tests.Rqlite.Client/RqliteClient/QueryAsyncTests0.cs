@@ -2,8 +2,8 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
 using NSubstitute.ExceptionExtensions;
-using Rqlite.Internal.Request;
 using Rqlite.Internal.Response;
+using UriBuilder = Rqlite.Internal.Request.UriBuilder;
 
 namespace Rqlite.Client.RqliteClientTests.QueryAsyncTests;
 
@@ -14,7 +14,7 @@ public class when_queries_is_empty
 	{
 		// Arrange
 		var queries = Array.Empty<string>();
-		var builder = Substitute.For<IUriBuilder>();
+		var builder = new UriBuilder(Rnd.Str);
 		var send = Substitute.For<Func<HttpRequestMessage, Task<Result<List<QueryResponseResult<int>>>>>>();
 		var expected = "You must pass at least one query.";
 
@@ -29,18 +29,22 @@ public class when_queries_is_empty
 public class when_queries_is_not_empty
 {
 	[Fact]
-	public async Task builds_uri()
+	public async Task adds_associative_to_QueryVars()
 	{
 		// Arrange
 		var queries = new[] { Rnd.Str, Rnd.Str };
-		var builder = Substitute.For<IUriBuilder>();
-		var send = Substitute.For<Func<HttpRequestMessage, Task<Result<List<QueryResponseResult<int>>>>>>();
+		var path = Rnd.Str;
+		var builder = new UriBuilder(path);
+		var send = Helpers.GetQuerySubstitute<int>();
+		var expected = $"/{path}?associative";
 
 		// Act
 		_ = await RqliteClient.QueryAsync(queries, builder, Helpers.JsonOptions, send);
 
 		// Assert
-		builder.Received().Build();
+		await send.Received().Invoke(Arg.Is<HttpRequestMessage>(m =>
+			expected == m.RequestUri!.OriginalString
+		));
 	}
 
 	public class sends_request : RqliteClientTests
@@ -50,7 +54,7 @@ public class when_queries_is_not_empty
 		{
 			// Arrange
 			var queries = new[] { Rnd.Str, Rnd.Str };
-			var builder = Substitute.For<IUriBuilder>();
+			var builder = new UriBuilder(Rnd.Str);
 			var send = Helpers.GetQuerySubstitute<int>();
 			var expected = Json(queries);
 
@@ -68,7 +72,7 @@ public class when_queries_is_not_empty
 		{
 			// Arrange
 			var queries = new[] { Rnd.Str, Rnd.Str };
-			var builder = Substitute.For<IUriBuilder>();
+			var builder = new UriBuilder(Rnd.Str);
 			var send = Helpers.GetQuerySubstitute<int>();
 
 			// Act
@@ -85,9 +89,12 @@ public class when_queries_is_not_empty
 		{
 			// Arrange
 			var queries = new[] { Rnd.Str, Rnd.Str };
-			var uri = $"https://{Rnd.Str}.com/{Rnd.Str}".ToLowerInvariant();
-			var builder = Substitute.For<IUriBuilder>();
-			builder.Build().Returns(new Uri(uri));
+			var path = Rnd.Str;
+			var key = Rnd.Str;
+			var value = Rnd.Str;
+			var builder = new UriBuilder(path);
+			builder.AddQueryVar(key, value);
+			var expected = $"/{path}?{key}={value}&associative";
 			var send = Helpers.GetQuerySubstitute<int>();
 
 			// Act
@@ -95,7 +102,7 @@ public class when_queries_is_not_empty
 
 			// Assert
 			await send.Received().Invoke(Arg.Is<HttpRequestMessage>(m =>
-				uri == m.RequestUri!.AbsoluteUri
+				expected == m.RequestUri!.OriginalString
 			));
 		}
 
@@ -104,7 +111,7 @@ public class when_queries_is_not_empty
 		{
 			// Arrange
 			var queries = new[] { Rnd.Str, Rnd.Str };
-			var builder = Substitute.For<IUriBuilder>();
+			var builder = new UriBuilder(Rnd.Str);
 			var expected = new[] { Rnd.Int, Rnd.Int };
 			var send = Helpers.GetQuerySubstitute(expected);
 
@@ -124,7 +131,7 @@ public class when_queries_is_not_empty
 		{
 			// Arrange
 			var queries = new[] { Rnd.Str, Rnd.Str };
-			var builder = Substitute.For<IUriBuilder>();
+			var builder = new UriBuilder(Rnd.Str);
 			var expected = new ArgumentNullException(Rnd.Str);
 			var send = Helpers.GetQuerySubstitute<int>();
 			send.Invoke(default!).ThrowsAsyncForAnyArgs(expected);

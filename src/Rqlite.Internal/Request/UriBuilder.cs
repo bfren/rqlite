@@ -7,17 +7,20 @@ using System.Text;
 
 namespace Rqlite.Internal.Request;
 
-/// <inheritdoc cref="IUriBuilder"/>
 /// <summary>
-/// Create builder with a URI path.
+/// Enables building relative URIs with expandable query vars.
 /// </summary>
 /// <param name="path">URI path.</param>
-public sealed class UriBuilder(string path) : IUriBuilder
+public sealed class UriBuilder(string path)
 {
-	/// <inheritdoc/>
+	/// <summary>
+	/// Gets the URI path, without a slash at the start.
+	/// </summary>
 	public string Path { get; } = path.TrimStart('/');
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Gets the query vars collection.
+	/// </summary>
 	public NameValueCollection QueryVars { get; } = [];
 
 	/// <summary>
@@ -33,15 +36,25 @@ public sealed class UriBuilder(string path) : IUriBuilder
 		}
 	}
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Add a query var without a value.
+	/// </summary>
+	/// <param name="key">Query var key.</param>
 	public void AddQueryVar(string key) =>
 		QueryVars.Add(key, null);
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Add a query var with a value.
+	/// </summary>
+	/// <param name="key">Query var key.</param>
+	/// <param name="value">Query var value.</param>
 	public void AddQueryVar(string key, string value) =>
 		QueryVars.Add(key, value);
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Build relative URI.
+	/// </summary>
+	/// <returns>Relative URI built with <see cref="Path"/> and query from <see cref="QueryVars"/>.</returns>
 	public Uri Build()
 	{
 		// Start URI with path

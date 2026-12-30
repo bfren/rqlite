@@ -9,6 +9,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Rqlite.Internal.Request;
 using Rqlite.Internal.Response;
+using UriBuilder = Rqlite.Internal.Request.UriBuilder;
 
 namespace Rqlite.Client;
 
@@ -26,7 +27,7 @@ public sealed partial class RqliteClient : IRqliteClient
 	/// <returns>Query results.</returns>
 	internal static async Task<Result<TValue>> GetScalarAsync<TQuery, TValue>(
 		TQuery query,
-		IUriBuilder uriBuilder,
+		UriBuilder uriBuilder,
 		JsonSerializerOptions jsonOptions,
 		Func<HttpRequestMessage, Task<Result<List<ScalarResponseResult<TValue>>>>> send)
 	{
