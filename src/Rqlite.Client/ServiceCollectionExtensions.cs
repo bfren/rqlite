@@ -27,8 +27,10 @@ public static class ServiceCollectionExtensions
 		// RqliteClientFactory needs IHttpClientFactory even when there are no named clients - #111
 		_ = @this.AddHttpClient();
 
-		// Configure named HttpClients, only once so a second call can't overwrite the app's own settings - #116
-		@this.TryAddEnumerable(
+		// Configure named HttpClients, only once so a second call can't overwrite the app's own settings.
+		// It is added through a client builder, whichever client that is for, because .NET then runs the app's
+		// ConfigureHttpClientDefaults() before it, even when that is called after AddRqlite() - #116
+		@this.AddHttpClient(Options.DefaultName).Services.TryAddEnumerable(
 			ServiceDescriptor.Singleton<IConfigureOptions<HttpClientFactoryOptions>, ConfigureNamedHttpClients>()
 		);
 

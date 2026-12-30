@@ -10,7 +10,10 @@ using Microsoft.Extensions.Options;
 namespace Rqlite.Client;
 
 // This runs when an HttpClient is first created, so AddRqlite() doesn't need to build a provider to read the clients,
-// which would dispose the host's configuration, and an app can still override these settings - #116
+// which would dispose the host's configuration, and an app can still override these settings.
+// It means RqliteOptions can't be configured using IHttpClientFactory (a circular dependency), which is accepted:
+// reading the options lazily isn't expected to help, because creating any HttpClient while the options are being built
+// would read them again - #116
 /// <summary>
 /// Apply the settings of each client in <see cref="RqliteOptions.Clients"/> to the HttpClient with the same name.
 /// </summary>
@@ -19,10 +22,11 @@ internal sealed class ConfigureNamedHttpClients(IOptions<RqliteOptions> rqliteOp
 	: IConfigureNamedOptions<HttpClientFactoryOptions>
 {
 	/// <summary>
-	/// Do nothing, because the unnamed HttpClient is not an Rqlite client.
+	/// Add the settings for the Rqlite client with an empty name, or do nothing if there isn't one.
 	/// </summary>
-	/// <param name="options">HttpClientFactoryOptions instance.</param>
-	public void Configure(HttpClientFactoryOptions options) { }
+	/// <param name="options">The options of the unnamed HttpClient.</param>
+	public void Configure(HttpClientFactoryOptions options) =>
+		Configure(Options.DefaultName, options);
 
 	/// <summary>
 	/// Add the settings for the Rqlite client called <paramref name="name"/>, or do nothing if there isn't one.
@@ -31,13 +35,8 @@ internal sealed class ConfigureNamedHttpClients(IOptions<RqliteOptions> rqliteOp
 	/// <param name="options">The options of the HttpClient called <paramref name="name"/>.</param>
 	public void Configure(string? name, HttpClientFactoryOptions options)
 	{
-		if (string.IsNullOrEmpty(name))
-		{
-			return;
-		}
-
 		var global = rqliteOptions.Value;
-		if (global.Clients.GetValueOrNone(name) is not Some<RqliteOptions.Client>(var client))
+		if (global.Clients.GetValueOrNone(name ?? Options.DefaultName) is not Some<RqliteOptions.Client>(var client))
 		{
 			return;
 		}
