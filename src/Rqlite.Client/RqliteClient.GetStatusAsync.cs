@@ -3,6 +3,7 @@
 
 using System;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 using Rqlite.Internal;
 
@@ -11,7 +12,7 @@ namespace Rqlite.Client;
 public sealed partial class RqliteClient : IRqliteClient
 {
 	/// <inheritdoc/>
-	public async Task<Maybe<RqliteStatus>> GetStatusAsync()
+	public async Task<Maybe<RqliteStatus>> GetStatusAsync(CancellationToken cancellationToken = default)
 	{
 		var request = new HttpRequestMessage
 		{
@@ -21,7 +22,7 @@ public sealed partial class RqliteClient : IRqliteClient
 
 		try
 		{
-			return await SendAsync<RqliteStatus>(request).MatchAsync(
+			return await SendAsync<RqliteStatus>(request, cancellationToken).MatchAsync(
 				fFail: e =>
 				{
 					Logger.Err(e);
@@ -29,6 +30,12 @@ public sealed partial class RqliteClient : IRqliteClient
 				},
 				fOk: M.Wrap
 			);
+		}
+		catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+		{
+			// Not logged, because the caller chose to stop: otherwise a health check that passes the web request's
+			// token logs an error for each visitor who disconnects (#124)
+			return M.None;
 		}
 		catch (Exception ex)
 		{

@@ -25,7 +25,7 @@ public class when_called : RqliteClientTests
 		var message = $"{method} {uri}: {content}";
 
 		// Act
-		_ = await client.SendAsync<Response>(request);
+		_ = await client.SendAsync<Response>(request, TestContext.Current.CancellationToken);
 
 		// Assert
 		v.Logger.Received().Log(LogLevel.Debug, message);
@@ -39,7 +39,7 @@ public class when_called : RqliteClientTests
 		var request = new HttpRequestMessage();
 
 		// Act
-		_ = await client.SendAsync<Response>(request);
+		_ = await client.SendAsync<Response>(request, TestContext.Current.CancellationToken);
 
 		// Assert
 		await v.HttpMessageHandler.Received().HandleAsync(request, Arg.Any<CancellationToken>());
@@ -53,7 +53,7 @@ public class when_called : RqliteClientTests
 		var message = $"Response JSON: {JsonSerializer.Serialize(v.HttpMessageHandler.Value)}";
 
 		// Act
-		_ = await client.SendAsync<Response>(new());
+		_ = await client.SendAsync<Response>(new(), TestContext.Current.CancellationToken);
 
 		// Assert
 		v.Logger.Received().Log(LogLevel.Debug, message);
@@ -66,7 +66,7 @@ public class when_called : RqliteClientTests
 		var (client, v) = Setup();
 
 		// Act
-		var result = await client.SendAsync<Response>(new());
+		var result = await client.SendAsync<Response>(new(), TestContext.Current.CancellationToken);
 
 		// Assert
 		var ok = result.AssertOk();
@@ -84,7 +84,7 @@ public class when_request_is_not_successful : RqliteClientTests
 		var (client, v) = Setup(status: System.Net.HttpStatusCode.InternalServerError);
 
 		// Act
-		async Task act() => await client.SendAsync<Response>(new());
+		async Task act() => await client.SendAsync<Response>(new(), TestContext.Current.CancellationToken);
 
 		// Assert
 		await Assert.ThrowsAsync<HttpRequestException>(act);
@@ -100,7 +100,7 @@ public class when_request_returns_invalid_json : RqliteClientTests
 		var (client, v) = Setup(content: new StringContent("{This is invalid JSON.}"));
 
 		// Act
-		async Task act() => await client.SendAsync<Response>(new());
+		async Task act() => await client.SendAsync<Response>(new(), TestContext.Current.CancellationToken);
 
 		// Assert
 		await Assert.ThrowsAsync<JsonException>(act);
@@ -116,7 +116,7 @@ public class when_request_returns_null_json : RqliteClientTests
 		var (client, v) = Setup(content: new StringContent(string.Empty));
 
 		// Act
-		async Task act() => await client.SendAsync<Response>(new());
+		async Task act() => await client.SendAsync<Response>(new(), TestContext.Current.CancellationToken);
 
 		// Assert
 		await Assert.ThrowsAsync<JsonException>(act);

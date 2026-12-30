@@ -17,7 +17,7 @@ public class with_query : RqliteClientTests
 		var expected = Json(new[] { query });
 
 		// Act
-		_ = await client.GetScalarAsync<int>(query);
+		_ = await client.GetScalarAsync<int>(query, TestContext.Current.CancellationToken);
 
 		// Assert
 		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
@@ -38,7 +38,7 @@ public class with_parameterised_query : RqliteClientTests
 		var expected = Json(new[] { new object[] { query, param } });
 
 		// Act
-		_ = await client.GetScalarAsync<int>(query, param);
+		_ = await client.GetScalarAsync<int>(query, param, TestContext.Current.CancellationToken);
 
 		// Assert
 		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
@@ -56,7 +56,9 @@ public class with_param_that_cannot_be_serialised : RqliteClientTests
 		var (client, _) = Setup();
 
 		// Act
-		var result = await client.GetScalarAsync<int>(Rnd.Str, new { x = double.NaN });
+		var result = await client.GetScalarAsync<int>(
+			Rnd.Str, new { x = double.NaN }, TestContext.Current.CancellationToken
+		);
 
 		// Assert
 		var failure = result.AssertFailure("Exception while getting scalar.");
@@ -89,7 +91,7 @@ public class when_single_value_is_null : RqliteClientTests
 		var (client, _) = Setup(content: new StringContent(OneNull));
 
 		// Act
-		var result = await client.GetScalarAsync<T>(Rnd.Str);
+		var result = await client.GetScalarAsync<T>(Rnd.Str, TestContext.Current.CancellationToken);
 
 		// Assert
 		_ = result.AssertFailure("The value received was NULL.");
@@ -110,7 +112,7 @@ public class when_single_value_is_null : RqliteClientTests
 		var (client, _) = Setup(content: new StringContent(OneNull));
 
 		// Act
-		var result = await client.GetScalarAsync<Maybe<T>>(Rnd.Str);
+		var result = await client.GetScalarAsync<Maybe<T>>(Rnd.Str, TestContext.Current.CancellationToken);
 
 		// Assert
 		result.AssertOk().AssertNone();
@@ -124,7 +126,7 @@ public class when_single_value_is_null : RqliteClientTests
 		var (client, _) = Setup(content: new StringContent(OneNull), jsonOptions: options);
 
 		// Act
-		var result = await client.GetScalarAsync<int>(Rnd.Str);
+		var result = await client.GetScalarAsync<int>(Rnd.Str, TestContext.Current.CancellationToken);
 
 		// Assert
 		Assert.Equal(-1, result.AssertOk());
@@ -168,7 +170,7 @@ public class when_there_is_not_exactly_one_value : RqliteClientTests
 		var (client, _) = Setup(content: new StringContent(json));
 
 		// Act
-		var result = await client.GetScalarAsync<T>(Rnd.Str);
+		var result = await client.GetScalarAsync<T>(Rnd.Str, TestContext.Current.CancellationToken);
 
 		// Assert
 		_ = result.AssertFailure("Zero or multiple values received - required exactly one.");
@@ -185,7 +187,7 @@ public class when_value_cannot_be_converted : RqliteClientTests
 		var (client, _) = Setup(content: new StringContent(json));
 
 		// Act
-		var result = await client.GetScalarAsync<int>(Rnd.Str);
+		var result = await client.GetScalarAsync<int>(Rnd.Str, TestContext.Current.CancellationToken);
 
 		// Assert
 		var failure = result.AssertFailure("Exception while getting scalar.");

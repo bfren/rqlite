@@ -5,7 +5,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using Rqlite.Internal.Request;
 using Rqlite.Internal.Response;
@@ -74,8 +76,17 @@ public sealed partial class RqliteClient : IRqliteClient
 	private static partial Failure ExceptionWhileExecutingCommands(Exception ex);
 
 	/// <inheritdoc/>
-	public Task<Result<RqliteCommandResult>> ExecuteAsync(string command, object param) =>
-		ExecuteAsync(true, (command, param)).GetSingleAsync(x => x.Value<RqliteCommandResult>());
+	public Task<Result<RqliteCommandResult>> ExecuteAsync(
+		string command, object param, CancellationToken cancellationToken = default
+	) =>
+		ExecuteAsync(true, [(command, param)], cancellationToken).GetSingleAsync(x => x.Value<RqliteCommandResult>());
+
+	/// <inheritdoc/>
+	[OverloadResolutionPriority(1)]
+	public Task<Result<RqliteCommandResult>> ExecuteAsync(
+		string command, string value, CancellationToken cancellationToken
+	) =>
+		ExecuteAsync(command, param: value, cancellationToken);
 
 	/// <inheritdoc/>
 	[Obsolete(IRqliteClient.TwoStrings, error: true)]
@@ -84,16 +95,32 @@ public sealed partial class RqliteClient : IRqliteClient
 
 	/// <inheritdoc/>
 	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(params string[] commands) =>
-		ExecuteAsync(true, commands);
+		ExecuteAsync(commands, CancellationToken.None);
+
+	/// <inheritdoc/>
+	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(
+		string[] commands, CancellationToken cancellationToken
+	) =>
+		ExecuteAsync(true, commands, cancellationToken);
+
+	/// <inheritdoc/>
+	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(string command, CancellationToken cancellationToken) =>
+		ExecuteAsync([command], cancellationToken);
 
 	/// <inheritdoc/>
 	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(bool asSingleTransaction, params string[] commands) =>
+		ExecuteAsync(asSingleTransaction, commands, CancellationToken.None);
+
+	/// <inheritdoc/>
+	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(
+		bool asSingleTransaction, string[] commands, CancellationToken cancellationToken
+	) =>
 		ExecuteAsync(
 			commands: commands,
 			asSingleTransaction: asSingleTransaction,
 			uriBuilder: ExecuteUri(),
 			jsonOptions: JsonOptions,
-			send: GetResultsAsync<ExecuteResponseResult>
+			send: request => GetResultsAsync<ExecuteResponseResult>(request, cancellationToken)
 		);
 
 	/// <inheritdoc/>
@@ -104,16 +131,36 @@ public sealed partial class RqliteClient : IRqliteClient
 		throw new NotSupportedException(IRqliteClient.TwoStringsAfterBool);
 
 	/// <inheritdoc/>
+	[Obsolete(IRqliteClient.TwoStringsAfterBool, error: true)]
+	[OverloadResolutionPriority(1)]
+	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(
+		bool asSingleTransaction, string command, string value, CancellationToken cancellationToken
+	) =>
+		throw new NotSupportedException(IRqliteClient.TwoStringsAfterBool);
+
+	/// <inheritdoc/>
 	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(params (string command, object param)[] commands) =>
-		ExecuteAsync(true, commands);
+		ExecuteAsync(commands, CancellationToken.None);
+
+	/// <inheritdoc/>
+	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(
+		(string command, object param)[] commands, CancellationToken cancellationToken
+	) =>
+		ExecuteAsync(true, commands, cancellationToken);
 
 	/// <inheritdoc/>
 	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(bool asSingleTransaction, params (string command, object param)[] commands) =>
+		ExecuteAsync(asSingleTransaction, commands, CancellationToken.None);
+
+	/// <inheritdoc/>
+	public Task<Result<List<RqliteCommandResult>>> ExecuteAsync(
+		bool asSingleTransaction, (string command, object param)[] commands, CancellationToken cancellationToken
+	) =>
 		ExecuteAsync(
 			commands: (from c in commands select new[] { c.command, c.param }).ToArray(),
 			asSingleTransaction: asSingleTransaction,
 			uriBuilder: ExecuteUri(),
 			jsonOptions: JsonOptions,
-			send: GetResultsAsync<ExecuteResponseResult>
+			send: request => GetResultsAsync<ExecuteResponseResult>(request, cancellationToken)
 		);
 }

@@ -6,6 +6,10 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 
 ## [Unreleased]
 
+### Added
+
+- Every method of `IRqliteClient` now takes a `CancellationToken`: to pass one with several commands or queries, put them in an array, such as `client.ExecuteAsync(["...", "..."], cancellationToken)`. Cancelling doesn't throw: it returns a failure whose `Kind` is `Cancelled`, or `None` from `GetStatusAsync` and `GetVersionAsync` (#124).
+
 ### Changed
 
 - Rqlite now depends on [Wrap 3.0.0-rc.8](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.8) (was 3.0.0-rc.7) (#128).
@@ -13,6 +17,7 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 - **Breaking:** query vars in `UriBuilder` no longer have values: `AddQueryVar(string key, string value)` is removed, and `QueryVars` is a `List<string>` of keys (#127).
 - **Breaking:** `ExecuteAsync` (with or without `asSingleTransaction`) and `QueryAsync` no longer compile with exactly two separate strings, such as `client.QueryAsync<Foo>("SELECT * FROM foo WHERE name = ?", input)`, because the second string was run as SQL, not sent as a parameter. To pass a value, use `:name` in the SQL and pass `new { name }`, or the tuple `("...", new { name })` after `asSingleTransaction`. To run two statements, pass an array: `["...", "..."]` (#120).
 - **Breaking:** `RqliteStatusStore.SizeInBytes` is now a `long` (was an `int`), so the status of a node with over 2 GB of data can be read (#119).
+- **Breaking:** classes that implement `IRqliteClient` need the new `CancellationToken` parameters and overloads. Passing `GetStatusAsync`, `GetVersionAsync`, `GetScalarAsync`, or `ExecuteAsync` or `QueryAsync` with `param`, as a delegate now needs a lambda, such as `() => client.GetVersionAsync()` (#124).
 - **Breaking:** in Rqlite.Internal, `ScalarResponseResult<T>` is now `ScalarResponseResult`, and its `Values` are `JsonElement` values (#122).
 - **Behaviour:** `ExecuteAsync` no longer sends `wait`, which rqlite ignores on writes that aren't queued. Writes still finish before it returns, as before (#127).
 - **Behaviour:** a client with an empty name in `RqliteOptions.Clients` now throws an `OptionsValidationException` when `IRqliteClientFactory` is first resolved, or any `HttpClient` is first created through `IHttpClientFactory`. .NET uses the empty name for the unnamed `HttpClient`, so every unnamed `HttpClient` in the app was given that client's address and login (#134).

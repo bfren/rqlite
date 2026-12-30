@@ -14,7 +14,7 @@ public class when_called : RqliteClientTests
 		var (client, v) = Setup(content: Helpers.GetStatusHttpContent());
 
 		// Act
-		_ = await client.GetVersionAsync();
+		_ = await client.GetVersionAsync(TestContext.Current.CancellationToken);
 
 		// Assert
 		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(m =>
@@ -34,7 +34,7 @@ public class when_status_returns_build_version : RqliteClientTests
 		var (client, _) = Setup(content: Helpers.GetStatusHttpContent(version));
 
 		// Act
-		var result = await client.GetVersionAsync();
+		var result = await client.GetVersionAsync(TestContext.Current.CancellationToken);
 
 		// Assert
 		Assert.Equal(version, result);
@@ -50,7 +50,7 @@ public class when_response_is_not_successful : RqliteClientTests
 		var (client, _) = Setup(status: HttpStatusCode.ServiceUnavailable);
 
 		// Act
-		var result = await client.GetVersionAsync();
+		var result = await client.GetVersionAsync(TestContext.Current.CancellationToken);
 
 		// Assert
 		result.AssertNone();
