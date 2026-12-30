@@ -9,7 +9,12 @@ namespace Rqlite.Client.RqliteClientTests;
 
 public abstract class RqliteClientTests
 {
-	protected static (RqliteClient, Vars) Setup(bool? withTimings = null, HttpStatusCode? status = null, HttpContent? content = null)
+	protected static (RqliteClient, Vars) Setup(
+		bool? withTimings = null,
+		HttpStatusCode? status = null,
+		HttpContent? content = null,
+		JsonSerializerOptions? jsonOptions = null
+	)
 	{
 		var handler = Substitute.ForPartsOf<HttpMessageHandlerMock>(status);
 		handler.HandleAsync(default!, default).ReturnsForAnyArgs(x =>
@@ -25,7 +30,10 @@ public abstract class RqliteClientTests
 
 		var logger = Substitute.ForPartsOf<LoggerMock>();
 
-		return (new(httpClient, Helpers.JsonOptions, includeTimings, logger), new(httpClient, handler, includeTimings, logger));
+		return (
+			new(httpClient, jsonOptions ?? Helpers.JsonOptions, includeTimings, logger),
+			new(httpClient, handler, includeTimings, logger)
+		);
 	}
 
 	protected static string Json<T>(T obj) =>

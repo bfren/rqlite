@@ -1,6 +1,9 @@
 // Rqlite: Unit Tests
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
 namespace Rqlite.Client.RqliteClientTests.QueryAsyncTests;
 
 public class with_commands_as_string_params : RqliteClientTests
@@ -95,5 +98,44 @@ public class with_parameterised_commands_as_tuple_params : RqliteClientTests
 		await v.HttpMessageHandler.Received().HandleAsync(Arg.Is<HttpRequestMessage>(
 			m => !m.RequestUri!.OriginalString.Contains("transaction")
 		), Arg.Any<CancellationToken>());
+	}
+}
+
+public class when_JsonOptions_disallows_unmapped_members : RqliteClientTests
+{
+	private static JsonSerializerOptions Strict =>
+		new(Helpers.JsonOptions) { UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow };
+
+	// rqlite sends 'types' with every associative result, and the client doesn't read it (#127)
+	[Fact]
+	public async Task ignores_types_sent_by_rqlite()
+	{
+		// Arrange
+		var expected = new Response(Rnd.Guid, Rnd.Int);
+		var json = $$"""{"results":[{"types":{"foo":"text","bar":"integer"},"rows":[{{Json(expected)}}]}]}""";
+		var (client, _) = Setup(content: new StringContent(json), jsonOptions: Strict);
+
+		// Act
+		var result = await client.QueryAsync<Response>(Rnd.Str);
+
+		// Assert
+		var single = Assert.Single(result.AssertOk());
+		Assert.Equal(expected, single);
+	}
+
+	// only rqlite's own wrapper ignores them, so the app's setting still applies to its models
+	[Fact]
+	public async Task returns_failure_when_row_has_unmapped_column()
+	{
+		// Arrange
+		var json = $$"""{"results":[{"rows":[{"foo":"{{Rnd.Guid}}","bar":1,"baz":2}]}]}""";
+		var (client, _) = Setup(content: new StringContent(json), jsonOptions: Strict);
+
+		// Act
+		var result = await client.QueryAsync<Response>(Rnd.Str);
+
+		// Assert
+		var ex = Assert.IsType<JsonException>(result.AssertFailure().Exception);
+		Assert.Contains("'baz'", ex.Message);
 	}
 }
