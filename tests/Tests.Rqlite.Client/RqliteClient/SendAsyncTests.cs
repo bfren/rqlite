@@ -75,13 +75,16 @@ public class when_called : RqliteClientTests
 	}
 }
 
-public class when_request_is_not_successful : RqliteClientTests
+public class when_request_is_not_successful_and_response_is_empty : RqliteClientTests
 {
 	[Fact]
 	public async Task throws_HttpRequestException()
 	{
 		// Arrange
-		var (client, v) = Setup(status: System.Net.HttpStatusCode.InternalServerError);
+		var (client, v) = Setup(
+			status: System.Net.HttpStatusCode.InternalServerError,
+			content: new StringContent(string.Empty)
+		);
 
 		// Act
 		async Task act() => await client.SendAsync<Response>(new(), TestContext.Current.CancellationToken);
