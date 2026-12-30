@@ -2,6 +2,7 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2023
 
 using System.Text;
+using System.Text.Json;
 
 namespace Rqlite.Internal.LoggerExtensionsTests.UnescapeUTF8Tests;
 
@@ -77,5 +78,55 @@ public class when_character_changes_how_the_log_displays
 
 		// Assert
 		Assert.Equal(@"a\u009Bb\u202Ec", result);
+	}
+}
+
+// a quote would end the string early, so user input could look like more JSON than was sent, and the second backslash
+// of a pair isn't the start of an escape (#150)
+public class when_character_is_part_of_the_json
+{
+	[Theory]
+	[InlineData(@"\u0022")]
+	[InlineData(@"\u005C")]
+	[InlineData(@"\u005c")]
+	[InlineData(@"\""")]
+	[InlineData(@"\n")]
+	[InlineData(@"\\")]
+	[InlineData(@"\\u0041")]
+	[InlineData(@"\\\\u0041")]
+	public void leaves_the_escape(string escaped)
+	{
+		// Act
+		var result = LoggerExtensions.UnescapeUTF8(Encoding.UTF8.GetBytes(escaped));
+
+		// Assert
+		Assert.Equal(escaped, result);
+	}
+
+	[Fact]
+	public void unescapes_a_character_after_an_escaped_backslash()
+	{
+		// Act
+		var result = LoggerExtensions.UnescapeUTF8(@"\\\u00E9"u8.ToArray());
+
+		// Assert
+		Assert.Equal(@"\\é", result);
+	}
+
+	[Theory]
+	[InlineData("x\",\"admin\":\"1")]
+	[InlineData(@"C:\u0041")]
+	[InlineData(@"C:\u0022\")]
+	[InlineData("café 'a' <b>\r\n\t")]
+	public void logged_json_has_the_value_that_was_sent(string value)
+	{
+		// Arrange
+		var json = JsonSerializer.SerializeToUtf8Bytes(value);
+
+		// Act
+		var result = LoggerExtensions.UnescapeUTF8(json);
+
+		// Assert
+		Assert.Equal(value, JsonSerializer.Deserialize<string>(result));
 	}
 }
