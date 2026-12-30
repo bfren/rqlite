@@ -16,7 +16,7 @@
       
       
       
-      <meta name="docfx:docurl" content="https://github.com/bfren/rqlite/blob/v2.0.0-beta.5/docs/docs/configuration.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/bfren/rqlite/blob/v2.0.0-beta.6/docs/docs/configuration.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -162,11 +162,24 @@ using var clientAuth = factory.CreateClient(&quot;short_timeout&quot;);
 // IncludeTimings: false
 // TimeoutInSeconds: 5
 </code></pre>
+<h2 id="json-options">JSON Options</h2>
+<p>To change how values are read and written as JSON, such as by adding a custom converter, configure <code>RqliteOptions.JsonOptions</code> when you register Rqlite:</p>
+<pre><code class="lang-csharp">using System.Text.Json.Serialization;
+using Microsoft.Extensions.DependencyInjection;
+using Rqlite.Client;
+
+services.AddRqlite();
+services.Configure&lt;RqliteOptions&gt;(opt =&gt;
+    opt.JsonOptions.Converters.Add(new JsonStringEnumConverter())
+);
+</code></pre>
+<p>These options are used by every client. You can call <code>Configure</code> more than once, and each call adds to the same options.</p>
+<p>Add converters here and not through <code>IRqliteClientFactory.JsonOptions</code>: the options become read-only once a client has made a request, so adding a converter after that throws an <code>InvalidOperationException</code>.</p>
 
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/bfren/rqlite/blob/v2.0.0-beta.5/docs/docs/configuration.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/bfren/rqlite/blob/v2.0.0-beta.6/docs/docs/configuration.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

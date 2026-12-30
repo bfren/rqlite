@@ -823,6 +823,18 @@ references:
   commentId: Overload:Rqlite.Client.RqliteOptions.IncludeTimings
   fullName: Rqlite.Client.RqliteOptions.IncludeTimings
   nameWithType: RqliteOptions.IncludeTimings
+- uid: Rqlite.Client.RqliteOptions.JsonOptions
+  name: JsonOptions
+  href: api/Rqlite.Client.RqliteOptions.JsonOptions.html#Rqlite_Client_RqliteOptions_JsonOptions
+  commentId: P:Rqlite.Client.RqliteOptions.JsonOptions
+  fullName: Rqlite.Client.RqliteOptions.JsonOptions
+  nameWithType: RqliteOptions.JsonOptions
+- uid: Rqlite.Client.RqliteOptions.JsonOptions*
+  name: JsonOptions
+  href: api/Rqlite.Client.RqliteOptions.JsonOptions.html
+  commentId: Overload:Rqlite.Client.RqliteOptions.JsonOptions
+  fullName: Rqlite.Client.RqliteOptions.JsonOptions
+  nameWithType: RqliteOptions.JsonOptions
 - uid: Rqlite.Client.RqliteOptions.TimeoutInSeconds
   name: TimeoutInSeconds
   href: api/Rqlite.Client.RqliteOptions.TimeoutInSeconds.html#Rqlite_Client_RqliteOptions_TimeoutInSeconds

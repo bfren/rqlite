@@ -127,7 +127,8 @@ Interface IRqliteClientFactory
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClientFactory.CreateClient.html#Rqlite_Client_IRqliteClientFactory_CreateClient">CreateClient()</a></dt>
     <dd><p>Create a new <a class="xref" href="Rqlite.Client.IRqliteClient.html">IRqliteClient</a> using the default named HttpClient
-(see <a class="xref" href="Rqlite.Client.RqliteOptions.DefaultClientName.html#Rqlite_Client_RqliteOptions_DefaultClientName">DefaultClientName</a>.</p>
+(see <a class="xref" href="Rqlite.Client.RqliteOptions.DefaultClientName.html#Rqlite_Client_RqliteOptions_DefaultClientName">DefaultClientName</a>), or the global values in <a class="xref" href="Rqlite.Client.RqliteOptions.html">RqliteOptions</a>
+if there are no named clients.</p>
 </dd>
   </dl>
   <dl class="jumplist">
@@ -137,7 +138,8 @@ Interface IRqliteClientFactory
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.IRqliteClientFactory.CreateClientWithDefaults.html#Rqlite_Client_IRqliteClientFactory_CreateClientWithDefaults">CreateClientWithDefaults()</a></dt>
-    <dd><p>Create a client using default values in <a class="xref" href="Rqlite.Client.RqliteOptions.html">RqliteOptions</a>.</p>
+    <dd><p>Create a client using the built-in default base address, timeout and timings setting of
+<a class="xref" href="Rqlite.Client.RqliteOptions.html">RqliteOptions</a>, ignoring any configured values.</p>
 </dd>
   </dl>
 
