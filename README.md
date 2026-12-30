@@ -31,7 +31,7 @@ $ ./run.sh
 $ dotnet run --project apps/ReadmeApp
 ```
 
-This will execute the code below (taken from ReadmeApp's `Program.cs` file).  You can see additional options and code in the ConsoleApp project.  To use it in your own project, add the `Rqlite` and `Jeebs.Apps` packages.
+This will execute the code below (taken from ReadmeApp's `Program.cs` file).  You can see additional options and code in the ConsoleApp project.  To use this code in your own project, add the `Rqlite` and `Jeebs.Apps` packages, both with `--prerelease` so you get versions that work together.
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
