@@ -13,6 +13,19 @@ namespace Rqlite.Client;
 /// </summary>
 public interface IRqliteClient : IDisposable
 {
+	// A string is a better match for 'params string[]' than for 'object param', so without the overloads that use these
+	// messages a string passed as a parameter is run as its own SQL statement (#120). Their last argument isn't called
+	// 'param', so that 'param: text' still picks 'object param', which sends the text as a parameter.
+	// They have bodies here so that other classes that implement this interface don't need to change.
+	internal const string TwoStrings =
+		"The second string would be run as SQL. To pass a value, use :name in the SQL and pass new { name }. "
+		+ "To run two statements, pass an array: [\"...\", \"...\"].";
+
+	// There is no (bool, string, object) overload, so a value has to go in a tuple.
+	internal const string TwoStringsAfterBool =
+		"The second string would be run as SQL. To pass a value, use :name in the SQL and pass "
+		+ "(\"...\", new { name }). To run two statements, pass an array: [\"...\", \"...\"].";
+
 	/// <summary>
 	/// Set by RqliteClientFactory to customise JSON serialisation (e.g. type mapping, property naming).
 	/// </summary>
@@ -37,7 +50,7 @@ public interface IRqliteClient : IDisposable
 	/// <remarks>
 	/// To execute commands without a transaction, pass <c>asSingleTransaction: false</c> as the first argument.
 	/// </remarks>
-	/// <param name="commands">Rqlite commands.</param>
+	/// <param name="commands">Rqlite commands - each string is run as SQL, so don't pass parameter values here.</param>
 	/// <returns>Command results.</returns>
 	Task<Result<List<RqliteCommandResult>>> ExecuteAsync(params string[] commands);
 
@@ -46,9 +59,21 @@ public interface IRqliteClient : IDisposable
 	/// (i.e. if one fails, none will be executed).
 	/// </summary>
 	/// <param name="asSingleTransaction">If true, commands will be executed together as a single transaction.</param>
-	/// <param name="commands">Rqlite commands.</param>
+	/// <param name="commands">Rqlite commands - each string is run as SQL, so don't pass parameter values here.</param>
 	/// <returns>Command results.</returns>
 	Task<Result<List<RqliteCommandResult>>> ExecuteAsync(bool asSingleTransaction, params string[] commands);
+
+	/// <summary>
+	/// Not supported: calls with two separate strings don't compile, because the second would be run as SQL.
+	/// </summary>
+	/// <param name="asSingleTransaction">Not used.</param>
+	/// <param name="command">Not used.</param>
+	/// <param name="value">Not used.</param>
+	/// <returns>Nothing, because it always throws.</returns>
+	/// <exception cref="NotSupportedException">Always thrown.</exception>
+	[Obsolete(TwoStringsAfterBool, error: true)]
+	Task<Result<List<RqliteCommandResult>>> ExecuteAsync(bool asSingleTransaction, string command, string value) =>
+		throw new NotSupportedException(TwoStringsAfterBool);
 
 	/// <summary>
 	/// Execute parameterised command and return results.
@@ -57,6 +82,17 @@ public interface IRqliteClient : IDisposable
 	/// <param name="param">Command parameters - property names must match parameter names.</param>
 	/// <returns>Command results.</returns>
 	Task<Result<RqliteCommandResult>> ExecuteAsync(string command, object param);
+
+	/// <summary>
+	/// Not supported: calls with two separate strings don't compile, because the second would be run as SQL.
+	/// </summary>
+	/// <param name="command">Not used.</param>
+	/// <param name="value">Not used.</param>
+	/// <returns>Nothing, because it always throws.</returns>
+	/// <exception cref="NotSupportedException">Always thrown.</exception>
+	[Obsolete(TwoStrings, error: true)]
+	Task<Result<List<RqliteCommandResult>>> ExecuteAsync(string command, string value) =>
+		throw new NotSupportedException(TwoStrings);
 
 	/// <summary>
 	/// Execute parameterised commands and return results, using a single transaction
@@ -83,7 +119,7 @@ public interface IRqliteClient : IDisposable
 	/// or the deserialisation to <typeparamref name="T"/> will fail.
 	/// </summary>
 	/// <typeparam name="T">Return model type.</typeparam>
-	/// <param name="queries">Rqlite queries.</param>
+	/// <param name="queries">Rqlite queries - each string is run as SQL, so don't pass parameter values here.</param>
 	/// <returns>Query results.</returns>
 	Task<Result<List<T>>> QueryAsync<T>(params string[] queries);
 
@@ -95,6 +131,18 @@ public interface IRqliteClient : IDisposable
 	/// <param name="param">Query parameters - property names must match parameter names.</param>
 	/// <returns>Query results.</returns>
 	Task<Result<List<T>>> QueryAsync<T>(string query, object param);
+
+	/// <summary>
+	/// Not supported: calls with two separate strings don't compile, because the second would be run as SQL.
+	/// </summary>
+	/// <typeparam name="T">Not used.</typeparam>
+	/// <param name="query">Not used.</param>
+	/// <param name="value">Not used.</param>
+	/// <returns>Nothing, because it always throws.</returns>
+	/// <exception cref="NotSupportedException">Always thrown.</exception>
+	[Obsolete(TwoStrings, error: true)]
+	Task<Result<List<T>>> QueryAsync<T>(string query, string value) =>
+		throw new NotSupportedException(TwoStrings);
 
 	/// <summary>
 	/// Execute parameterised queries and return results. Warning: each query MUST have the same return value or columns,

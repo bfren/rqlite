@@ -82,6 +82,11 @@ public sealed partial class RqliteClient : IRqliteClient
 		QueryAsync<T>((query, param));
 
 	/// <inheritdoc/>
+	[Obsolete(IRqliteClient.TwoStrings, error: true)]
+	public Task<Result<List<T>>> QueryAsync<T>(string query, string value) =>
+		throw new NotSupportedException(IRqliteClient.TwoStrings);
+
+	/// <inheritdoc/>
 	public Task<Result<List<T>>> QueryAsync<T>(params (string query, object param)[] queries) =>
 		QueryAsync(
 			queries: (from q in queries select new[] { q.query, q.param }).ToArray(),
