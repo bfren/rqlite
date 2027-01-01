@@ -13,9 +13,9 @@
     <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="NSubstitute.Analyzers.CSharp" Version="1.0.17" />
-    <PackageVersion Include="Rnd" Version="11.0.3" />
-    <PackageVersion Include="Wrap" Version="3.0.0-rc.8" />
-    <PackageVersion Include="Wrap.Testing" Version="3.0.0-rc.8" />
+    <PackageVersion Include="Rnd" Version="11.0.5" />
+    <PackageVersion Include="Wrap" Version="3.0.0" />
+    <PackageVersion Include="Wrap.Testing" Version="3.0.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 </Project>
