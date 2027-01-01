@@ -73,4 +73,4 @@ $ dotnet run --project apps/ReadmeApp
 
 ## Copyright
 
-> Copyright (c) 2023-2026 [bfren](https://bfren.dev) (unless otherwise stated)
+> Copyright (c) 2023-2027 [bfren](https://bfren.dev) (unless otherwise stated)
