@@ -1,5 +1,7 @@
 # Rqlite .NET Client
 
+![Rqlite: unofficial rqlite client for .NET](https://raw.githubusercontent.com/bfren/rqlite/main/artwork/banner.png)
+
 ![GitHub release (latest SemVer including pre-releases)](https://img.shields.io/github/v/release/bfren/rqlite?include_prereleases&label=Version) ![Nuget](https://img.shields.io/nuget/dt/rqlite?label=Downloads) ![GitHub](https://img.shields.io/github/license/bfren/rqlite?label=Licence)
 
 [![Test](https://github.com/bfren/rqlite/actions/workflows/test.yml/badge.svg)](https://github.com/bfren/rqlite/actions/workflows/test.yml) ![Publish](https://github.com/bfren/rqlite/workflows/Publish/badge.svg)

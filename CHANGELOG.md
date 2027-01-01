@@ -12,6 +12,8 @@ Changes up to 1.1.11 are in the [GitHub release notes](https://github.com/bfren/
 
 - `1` and `0` from rqlite can now be read as a `bool`, so `GetScalarAsync<bool>("SELECT EXISTS(...)")` works, and so do `bool` properties in `QueryAsync`. Before, only a column declared `BOOLEAN` did. A converter you add for `bool` is still used instead (#147).
 
+- The NuGet packages now have an icon, which is Rqlite's new logo (#159).
+
 ### Changed
 
 - Rqlite now depends on [Wrap 3.0.0-rc.8](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.8) (was 3.0.0-rc.7) (#128).
