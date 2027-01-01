@@ -12,7 +12,7 @@ Rqlite 1.x is maintained on the `v1` branch: releases after 1.1.11 are listed in
 
 ### Added
 
-- Every method of `IRqliteClient` now takes a `CancellationToken`, which returns a failure whose `Kind` is `Cancelled`, or `None` from `GetStatusAsync` and `GetVersionAsync`, and doesn't throw. To pass one with several commands or queries, put them in an array: see [Cancelling](https://bfren.github.io/rqlite/docs/querying.html#cancelling) (#124).
+- Every method of `IRqliteClient` now takes a `CancellationToken`. Cancelling doesn't throw: it returns a failure whose `Kind` is `Cancelled`, or `None` from `GetStatusAsync` and `GetVersionAsync`: see [Cancelling](https://bfren.github.io/rqlite/docs/querying.html#cancelling) (#124).
 - `RqliteOptions.JsonOptions` sets the JSON options for every client, so custom converters can be added when registering services: see [JSON Options](https://bfren.github.io/rqlite/docs/configuration.html#json-options) (#108).
 - `1` and `0` from rqlite can now be read as a `bool`, so `GetScalarAsync<bool>("SELECT EXISTS(...)")` works, and so do `bool` properties in `QueryAsync`. Before, only a column declared `BOOLEAN` did (#147).
 - The NuGet packages now have an icon, which is Rqlite's new logo (#159).
