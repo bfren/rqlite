@@ -1,6 +1,6 @@
 # Rqlite .NET Client
 
-This is a community client for accessing [Rqlite](https://rqlite.io) from .NET applications, **currently in pre-release**.
+This is a community client for accessing [Rqlite](https://rqlite.io) from .NET applications.
 
 ## Contents
 
