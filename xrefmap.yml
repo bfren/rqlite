@@ -103,6 +103,24 @@ references:
   commentId: T:Rqlite.Client.IRqliteClient
   fullName: Rqlite.Client.IRqliteClient
   nameWithType: IRqliteClient
+- uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.Boolean,System.String,System.String)
+  name: ExecuteAsync(bool, string, string)
+  href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_Boolean_System_String_System_String_
+  commentId: M:Rqlite.Client.IRqliteClient.ExecuteAsync(System.Boolean,System.String,System.String)
+  name.vb: ExecuteAsync(Boolean, String, String)
+  fullName: Rqlite.Client.IRqliteClient.ExecuteAsync(bool, string, string)
+  fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(Boolean, String, String)
+  nameWithType: IRqliteClient.ExecuteAsync(bool, string, string)
+  nameWithType.vb: IRqliteClient.ExecuteAsync(Boolean, String, String)
+- uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.Boolean,System.String,System.String,System.Threading.CancellationToken)
+  name: ExecuteAsync(bool, string, string, CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_Boolean_System_String_System_String_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.ExecuteAsync(System.Boolean,System.String,System.String,System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(Boolean, String, String, CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.ExecuteAsync(bool, string, string, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(Boolean, String, String, System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.ExecuteAsync(bool, string, string, CancellationToken)
+  nameWithType.vb: IRqliteClient.ExecuteAsync(Boolean, String, String, CancellationToken)
 - uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.Boolean,System.String[])
   name: ExecuteAsync(bool, params string[])
   href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_Boolean_System_String___
@@ -112,6 +130,15 @@ references:
   fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(Boolean, ParamArray String())
   nameWithType: IRqliteClient.ExecuteAsync(bool, params string[])
   nameWithType.vb: IRqliteClient.ExecuteAsync(Boolean, ParamArray String())
+- uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.Boolean,System.String[],System.Threading.CancellationToken)
+  name: ExecuteAsync(bool, string[], CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_Boolean_System_String___System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.ExecuteAsync(System.Boolean,System.String[],System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(Boolean, String(), CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.ExecuteAsync(bool, string[], System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(Boolean, String(), System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.ExecuteAsync(bool, string[], CancellationToken)
+  nameWithType.vb: IRqliteClient.ExecuteAsync(Boolean, String(), CancellationToken)
 - uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.Boolean,System.ValueTuple{System.String,System.Object}[])
   name: ExecuteAsync(bool, params (string command, object param)[])
   href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_Boolean_System_ValueTuple_System_String_System_Object____
@@ -121,15 +148,51 @@ references:
   fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(Boolean, ParamArray (command As String, param As Object)())
   nameWithType: IRqliteClient.ExecuteAsync(bool, params (string command, object param)[])
   nameWithType.vb: IRqliteClient.ExecuteAsync(Boolean, ParamArray (command As String, param As Object)())
-- uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.String,System.Object)
-  name: ExecuteAsync(string, object)
-  href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_String_System_Object_
-  commentId: M:Rqlite.Client.IRqliteClient.ExecuteAsync(System.String,System.Object)
-  name.vb: ExecuteAsync(String, Object)
-  fullName: Rqlite.Client.IRqliteClient.ExecuteAsync(string, object)
-  fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(String, Object)
-  nameWithType: IRqliteClient.ExecuteAsync(string, object)
-  nameWithType.vb: IRqliteClient.ExecuteAsync(String, Object)
+- uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.Boolean,System.ValueTuple{System.String,System.Object}[],System.Threading.CancellationToken)
+  name: ExecuteAsync(bool, (string command, object param)[], CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_Boolean_System_ValueTuple_System_String_System_Object____System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.ExecuteAsync(System.Boolean,System.ValueTuple{System.String,System.Object}[],System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(Boolean, (command As String, param As Object)(), CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.ExecuteAsync(bool, (string command, object param)[], System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(Boolean, (command As String, param As Object)(), System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.ExecuteAsync(bool, (string command, object param)[], CancellationToken)
+  nameWithType.vb: IRqliteClient.ExecuteAsync(Boolean, (command As String, param As Object)(), CancellationToken)
+- uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.String,System.Object,System.Threading.CancellationToken)
+  name: ExecuteAsync(string, object, CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_String_System_Object_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.ExecuteAsync(System.String,System.Object,System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(String, Object, CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.ExecuteAsync(string, object, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(String, Object, System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.ExecuteAsync(string, object, CancellationToken)
+  nameWithType.vb: IRqliteClient.ExecuteAsync(String, Object, CancellationToken)
+- uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.String,System.String)
+  name: ExecuteAsync(string, string)
+  href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_String_System_String_
+  commentId: M:Rqlite.Client.IRqliteClient.ExecuteAsync(System.String,System.String)
+  name.vb: ExecuteAsync(String, String)
+  fullName: Rqlite.Client.IRqliteClient.ExecuteAsync(string, string)
+  fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(String, String)
+  nameWithType: IRqliteClient.ExecuteAsync(string, string)
+  nameWithType.vb: IRqliteClient.ExecuteAsync(String, String)
+- uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.String,System.String,System.Threading.CancellationToken)
+  name: ExecuteAsync(string, string, CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_String_System_String_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.ExecuteAsync(System.String,System.String,System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(String, String, CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.ExecuteAsync(string, string, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(String, String, System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.ExecuteAsync(string, string, CancellationToken)
+  nameWithType.vb: IRqliteClient.ExecuteAsync(String, String, CancellationToken)
+- uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.String,System.Threading.CancellationToken)
+  name: ExecuteAsync(string, CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_String_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.ExecuteAsync(System.String,System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(String, CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.ExecuteAsync(string, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(String, System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.ExecuteAsync(string, CancellationToken)
+  nameWithType.vb: IRqliteClient.ExecuteAsync(String, CancellationToken)
 - uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.String[])
   name: ExecuteAsync(params string[])
   href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_String___
@@ -139,6 +202,15 @@ references:
   fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(ParamArray String())
   nameWithType: IRqliteClient.ExecuteAsync(params string[])
   nameWithType.vb: IRqliteClient.ExecuteAsync(ParamArray String())
+- uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.String[],System.Threading.CancellationToken)
+  name: ExecuteAsync(string[], CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_String___System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.ExecuteAsync(System.String[],System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(String(), CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.ExecuteAsync(string[], System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(String(), System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.ExecuteAsync(string[], CancellationToken)
+  nameWithType.vb: IRqliteClient.ExecuteAsync(String(), CancellationToken)
 - uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.ValueTuple{System.String,System.Object}[])
   name: ExecuteAsync(params (string command, object param)[])
   href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_ValueTuple_System_String_System_Object____
@@ -148,6 +220,15 @@ references:
   fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync(ParamArray (command As String, param As Object)())
   nameWithType: IRqliteClient.ExecuteAsync(params (string command, object param)[])
   nameWithType.vb: IRqliteClient.ExecuteAsync(ParamArray (command As String, param As Object)())
+- uid: Rqlite.Client.IRqliteClient.ExecuteAsync(System.ValueTuple{System.String,System.Object}[],System.Threading.CancellationToken)
+  name: ExecuteAsync((string command, object param)[], CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html#Rqlite_Client_IRqliteClient_ExecuteAsync_System_ValueTuple_System_String_System_Object____System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.ExecuteAsync(System.ValueTuple{System.String,System.Object}[],System.Threading.CancellationToken)
+  name.vb: ExecuteAsync((command As String, param As Object)(), CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.ExecuteAsync((string command, object param)[], System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.ExecuteAsync((command As String, param As Object)(), System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.ExecuteAsync((string command, object param)[], CancellationToken)
+  nameWithType.vb: IRqliteClient.ExecuteAsync((command As String, param As Object)(), CancellationToken)
 - uid: Rqlite.Client.IRqliteClient.ExecuteAsync*
   name: ExecuteAsync
   href: api/Rqlite.Client.IRqliteClient.ExecuteAsync.html
@@ -160,42 +241,42 @@ references:
   commentId: Overload:Rqlite.Client.IRqliteClient.GetScalarAsync
   fullName: Rqlite.Client.IRqliteClient.GetScalarAsync
   nameWithType: IRqliteClient.GetScalarAsync
-- uid: Rqlite.Client.IRqliteClient.GetScalarAsync``1(System.String)
-  name: GetScalarAsync<T>(string)
-  href: api/Rqlite.Client.IRqliteClient.GetScalarAsync.html#Rqlite_Client_IRqliteClient_GetScalarAsync__1_System_String_
-  commentId: M:Rqlite.Client.IRqliteClient.GetScalarAsync``1(System.String)
-  name.vb: GetScalarAsync(Of T)(String)
-  fullName: Rqlite.Client.IRqliteClient.GetScalarAsync<T>(string)
-  fullName.vb: Rqlite.Client.IRqliteClient.GetScalarAsync(Of T)(String)
-  nameWithType: IRqliteClient.GetScalarAsync<T>(string)
-  nameWithType.vb: IRqliteClient.GetScalarAsync(Of T)(String)
-- uid: Rqlite.Client.IRqliteClient.GetScalarAsync``1(System.String,System.Object)
-  name: GetScalarAsync<T>(string, object)
-  href: api/Rqlite.Client.IRqliteClient.GetScalarAsync.html#Rqlite_Client_IRqliteClient_GetScalarAsync__1_System_String_System_Object_
-  commentId: M:Rqlite.Client.IRqliteClient.GetScalarAsync``1(System.String,System.Object)
-  name.vb: GetScalarAsync(Of T)(String, Object)
-  fullName: Rqlite.Client.IRqliteClient.GetScalarAsync<T>(string, object)
-  fullName.vb: Rqlite.Client.IRqliteClient.GetScalarAsync(Of T)(String, Object)
-  nameWithType: IRqliteClient.GetScalarAsync<T>(string, object)
-  nameWithType.vb: IRqliteClient.GetScalarAsync(Of T)(String, Object)
-- uid: Rqlite.Client.IRqliteClient.GetStatusAsync
-  name: GetStatusAsync()
-  href: api/Rqlite.Client.IRqliteClient.GetStatusAsync.html#Rqlite_Client_IRqliteClient_GetStatusAsync
-  commentId: M:Rqlite.Client.IRqliteClient.GetStatusAsync
-  fullName: Rqlite.Client.IRqliteClient.GetStatusAsync()
-  nameWithType: IRqliteClient.GetStatusAsync()
+- uid: Rqlite.Client.IRqliteClient.GetScalarAsync``1(System.String,System.Object,System.Threading.CancellationToken)
+  name: GetScalarAsync<T>(string, object, CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.GetScalarAsync.html#Rqlite_Client_IRqliteClient_GetScalarAsync__1_System_String_System_Object_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.GetScalarAsync``1(System.String,System.Object,System.Threading.CancellationToken)
+  name.vb: GetScalarAsync(Of T)(String, Object, CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.GetScalarAsync<T>(string, object, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.GetScalarAsync(Of T)(String, Object, System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.GetScalarAsync<T>(string, object, CancellationToken)
+  nameWithType.vb: IRqliteClient.GetScalarAsync(Of T)(String, Object, CancellationToken)
+- uid: Rqlite.Client.IRqliteClient.GetScalarAsync``1(System.String,System.Threading.CancellationToken)
+  name: GetScalarAsync<T>(string, CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.GetScalarAsync.html#Rqlite_Client_IRqliteClient_GetScalarAsync__1_System_String_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.GetScalarAsync``1(System.String,System.Threading.CancellationToken)
+  name.vb: GetScalarAsync(Of T)(String, CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.GetScalarAsync<T>(string, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.GetScalarAsync(Of T)(String, System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.GetScalarAsync<T>(string, CancellationToken)
+  nameWithType.vb: IRqliteClient.GetScalarAsync(Of T)(String, CancellationToken)
+- uid: Rqlite.Client.IRqliteClient.GetStatusAsync(System.Threading.CancellationToken)
+  name: GetStatusAsync(CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.GetStatusAsync.html#Rqlite_Client_IRqliteClient_GetStatusAsync_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.GetStatusAsync(System.Threading.CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.GetStatusAsync(System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.GetStatusAsync(CancellationToken)
 - uid: Rqlite.Client.IRqliteClient.GetStatusAsync*
   name: GetStatusAsync
   href: api/Rqlite.Client.IRqliteClient.GetStatusAsync.html
   commentId: Overload:Rqlite.Client.IRqliteClient.GetStatusAsync
   fullName: Rqlite.Client.IRqliteClient.GetStatusAsync
   nameWithType: IRqliteClient.GetStatusAsync
-- uid: Rqlite.Client.IRqliteClient.GetVersionAsync
-  name: GetVersionAsync()
-  href: api/Rqlite.Client.IRqliteClient.GetVersionAsync.html#Rqlite_Client_IRqliteClient_GetVersionAsync
-  commentId: M:Rqlite.Client.IRqliteClient.GetVersionAsync
-  fullName: Rqlite.Client.IRqliteClient.GetVersionAsync()
-  nameWithType: IRqliteClient.GetVersionAsync()
+- uid: Rqlite.Client.IRqliteClient.GetVersionAsync(System.Threading.CancellationToken)
+  name: GetVersionAsync(CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.GetVersionAsync.html#Rqlite_Client_IRqliteClient_GetVersionAsync_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.GetVersionAsync(System.Threading.CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.GetVersionAsync(System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.GetVersionAsync(CancellationToken)
 - uid: Rqlite.Client.IRqliteClient.GetVersionAsync*
   name: GetVersionAsync
   href: api/Rqlite.Client.IRqliteClient.GetVersionAsync.html
@@ -220,15 +301,42 @@ references:
   commentId: Overload:Rqlite.Client.IRqliteClient.QueryAsync
   fullName: Rqlite.Client.IRqliteClient.QueryAsync
   nameWithType: IRqliteClient.QueryAsync
-- uid: Rqlite.Client.IRqliteClient.QueryAsync``1(System.String,System.Object)
-  name: QueryAsync<T>(string, object)
-  href: api/Rqlite.Client.IRqliteClient.QueryAsync.html#Rqlite_Client_IRqliteClient_QueryAsync__1_System_String_System_Object_
-  commentId: M:Rqlite.Client.IRqliteClient.QueryAsync``1(System.String,System.Object)
-  name.vb: QueryAsync(Of T)(String, Object)
-  fullName: Rqlite.Client.IRqliteClient.QueryAsync<T>(string, object)
-  fullName.vb: Rqlite.Client.IRqliteClient.QueryAsync(Of T)(String, Object)
-  nameWithType: IRqliteClient.QueryAsync<T>(string, object)
-  nameWithType.vb: IRqliteClient.QueryAsync(Of T)(String, Object)
+- uid: Rqlite.Client.IRqliteClient.QueryAsync``1(System.String,System.Object,System.Threading.CancellationToken)
+  name: QueryAsync<T>(string, object, CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.QueryAsync.html#Rqlite_Client_IRqliteClient_QueryAsync__1_System_String_System_Object_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.QueryAsync``1(System.String,System.Object,System.Threading.CancellationToken)
+  name.vb: QueryAsync(Of T)(String, Object, CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.QueryAsync<T>(string, object, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.QueryAsync(Of T)(String, Object, System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.QueryAsync<T>(string, object, CancellationToken)
+  nameWithType.vb: IRqliteClient.QueryAsync(Of T)(String, Object, CancellationToken)
+- uid: Rqlite.Client.IRqliteClient.QueryAsync``1(System.String,System.String)
+  name: QueryAsync<T>(string, string)
+  href: api/Rqlite.Client.IRqliteClient.QueryAsync.html#Rqlite_Client_IRqliteClient_QueryAsync__1_System_String_System_String_
+  commentId: M:Rqlite.Client.IRqliteClient.QueryAsync``1(System.String,System.String)
+  name.vb: QueryAsync(Of T)(String, String)
+  fullName: Rqlite.Client.IRqliteClient.QueryAsync<T>(string, string)
+  fullName.vb: Rqlite.Client.IRqliteClient.QueryAsync(Of T)(String, String)
+  nameWithType: IRqliteClient.QueryAsync<T>(string, string)
+  nameWithType.vb: IRqliteClient.QueryAsync(Of T)(String, String)
+- uid: Rqlite.Client.IRqliteClient.QueryAsync``1(System.String,System.String,System.Threading.CancellationToken)
+  name: QueryAsync<T>(string, string, CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.QueryAsync.html#Rqlite_Client_IRqliteClient_QueryAsync__1_System_String_System_String_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.QueryAsync``1(System.String,System.String,System.Threading.CancellationToken)
+  name.vb: QueryAsync(Of T)(String, String, CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.QueryAsync<T>(string, string, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.QueryAsync(Of T)(String, String, System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.QueryAsync<T>(string, string, CancellationToken)
+  nameWithType.vb: IRqliteClient.QueryAsync(Of T)(String, String, CancellationToken)
+- uid: Rqlite.Client.IRqliteClient.QueryAsync``1(System.String,System.Threading.CancellationToken)
+  name: QueryAsync<T>(string, CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.QueryAsync.html#Rqlite_Client_IRqliteClient_QueryAsync__1_System_String_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.QueryAsync``1(System.String,System.Threading.CancellationToken)
+  name.vb: QueryAsync(Of T)(String, CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.QueryAsync<T>(string, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.QueryAsync(Of T)(String, System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.QueryAsync<T>(string, CancellationToken)
+  nameWithType.vb: IRqliteClient.QueryAsync(Of T)(String, CancellationToken)
 - uid: Rqlite.Client.IRqliteClient.QueryAsync``1(System.String[])
   name: QueryAsync<T>(params string[])
   href: api/Rqlite.Client.IRqliteClient.QueryAsync.html#Rqlite_Client_IRqliteClient_QueryAsync__1_System_String___
@@ -238,6 +346,15 @@ references:
   fullName.vb: Rqlite.Client.IRqliteClient.QueryAsync(Of T)(ParamArray String())
   nameWithType: IRqliteClient.QueryAsync<T>(params string[])
   nameWithType.vb: IRqliteClient.QueryAsync(Of T)(ParamArray String())
+- uid: Rqlite.Client.IRqliteClient.QueryAsync``1(System.String[],System.Threading.CancellationToken)
+  name: QueryAsync<T>(string[], CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.QueryAsync.html#Rqlite_Client_IRqliteClient_QueryAsync__1_System_String___System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.QueryAsync``1(System.String[],System.Threading.CancellationToken)
+  name.vb: QueryAsync(Of T)(String(), CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.QueryAsync<T>(string[], System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.QueryAsync(Of T)(String(), System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.QueryAsync<T>(string[], CancellationToken)
+  nameWithType.vb: IRqliteClient.QueryAsync(Of T)(String(), CancellationToken)
 - uid: Rqlite.Client.IRqliteClient.QueryAsync``1(System.ValueTuple{System.String,System.Object}[])
   name: QueryAsync<T>(params (string query, object param)[])
   href: api/Rqlite.Client.IRqliteClient.QueryAsync.html#Rqlite_Client_IRqliteClient_QueryAsync__1_System_ValueTuple_System_String_System_Object____
@@ -247,6 +364,15 @@ references:
   fullName.vb: Rqlite.Client.IRqliteClient.QueryAsync(Of T)(ParamArray (query As String, param As Object)())
   nameWithType: IRqliteClient.QueryAsync<T>(params (string query, object param)[])
   nameWithType.vb: IRqliteClient.QueryAsync(Of T)(ParamArray (query As String, param As Object)())
+- uid: Rqlite.Client.IRqliteClient.QueryAsync``1(System.ValueTuple{System.String,System.Object}[],System.Threading.CancellationToken)
+  name: QueryAsync<T>((string query, object param)[], CancellationToken)
+  href: api/Rqlite.Client.IRqliteClient.QueryAsync.html#Rqlite_Client_IRqliteClient_QueryAsync__1_System_ValueTuple_System_String_System_Object____System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.IRqliteClient.QueryAsync``1(System.ValueTuple{System.String,System.Object}[],System.Threading.CancellationToken)
+  name.vb: QueryAsync(Of T)((query As String, param As Object)(), CancellationToken)
+  fullName: Rqlite.Client.IRqliteClient.QueryAsync<T>((string query, object param)[], System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.IRqliteClient.QueryAsync(Of T)((query As String, param As Object)(), System.Threading.CancellationToken)
+  nameWithType: IRqliteClient.QueryAsync<T>((string query, object param)[], CancellationToken)
+  nameWithType.vb: IRqliteClient.QueryAsync(Of T)((query As String, param As Object)(), CancellationToken)
 - uid: Rqlite.Client.IRqliteClientFactory
   name: IRqliteClientFactory
   href: api/Rqlite.Client.IRqliteClientFactory.html
@@ -316,6 +442,24 @@ references:
   commentId: Overload:Rqlite.Client.RqliteClient.Dispose
   fullName: Rqlite.Client.RqliteClient.Dispose
   nameWithType: RqliteClient.Dispose
+- uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.Boolean,System.String,System.String)
+  name: ExecuteAsync(bool, string, string)
+  href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_Boolean_System_String_System_String_
+  commentId: M:Rqlite.Client.RqliteClient.ExecuteAsync(System.Boolean,System.String,System.String)
+  name.vb: ExecuteAsync(Boolean, String, String)
+  fullName: Rqlite.Client.RqliteClient.ExecuteAsync(bool, string, string)
+  fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(Boolean, String, String)
+  nameWithType: RqliteClient.ExecuteAsync(bool, string, string)
+  nameWithType.vb: RqliteClient.ExecuteAsync(Boolean, String, String)
+- uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.Boolean,System.String,System.String,System.Threading.CancellationToken)
+  name: ExecuteAsync(bool, string, string, CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_Boolean_System_String_System_String_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.ExecuteAsync(System.Boolean,System.String,System.String,System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(Boolean, String, String, CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.ExecuteAsync(bool, string, string, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(Boolean, String, String, System.Threading.CancellationToken)
+  nameWithType: RqliteClient.ExecuteAsync(bool, string, string, CancellationToken)
+  nameWithType.vb: RqliteClient.ExecuteAsync(Boolean, String, String, CancellationToken)
 - uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.Boolean,System.String[])
   name: ExecuteAsync(bool, params string[])
   href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_Boolean_System_String___
@@ -325,6 +469,15 @@ references:
   fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(Boolean, ParamArray String())
   nameWithType: RqliteClient.ExecuteAsync(bool, params string[])
   nameWithType.vb: RqliteClient.ExecuteAsync(Boolean, ParamArray String())
+- uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.Boolean,System.String[],System.Threading.CancellationToken)
+  name: ExecuteAsync(bool, string[], CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_Boolean_System_String___System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.ExecuteAsync(System.Boolean,System.String[],System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(Boolean, String(), CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.ExecuteAsync(bool, string[], System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(Boolean, String(), System.Threading.CancellationToken)
+  nameWithType: RqliteClient.ExecuteAsync(bool, string[], CancellationToken)
+  nameWithType.vb: RqliteClient.ExecuteAsync(Boolean, String(), CancellationToken)
 - uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.Boolean,System.ValueTuple{System.String,System.Object}[])
   name: ExecuteAsync(bool, params (string command, object param)[])
   href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_Boolean_System_ValueTuple_System_String_System_Object____
@@ -334,15 +487,51 @@ references:
   fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(Boolean, ParamArray (command As String, param As Object)())
   nameWithType: RqliteClient.ExecuteAsync(bool, params (string command, object param)[])
   nameWithType.vb: RqliteClient.ExecuteAsync(Boolean, ParamArray (command As String, param As Object)())
-- uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.String,System.Object)
-  name: ExecuteAsync(string, object)
-  href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String_System_Object_
-  commentId: M:Rqlite.Client.RqliteClient.ExecuteAsync(System.String,System.Object)
-  name.vb: ExecuteAsync(String, Object)
-  fullName: Rqlite.Client.RqliteClient.ExecuteAsync(string, object)
-  fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(String, Object)
-  nameWithType: RqliteClient.ExecuteAsync(string, object)
-  nameWithType.vb: RqliteClient.ExecuteAsync(String, Object)
+- uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.Boolean,System.ValueTuple{System.String,System.Object}[],System.Threading.CancellationToken)
+  name: ExecuteAsync(bool, (string command, object param)[], CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_Boolean_System_ValueTuple_System_String_System_Object____System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.ExecuteAsync(System.Boolean,System.ValueTuple{System.String,System.Object}[],System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(Boolean, (command As String, param As Object)(), CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.ExecuteAsync(bool, (string command, object param)[], System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(Boolean, (command As String, param As Object)(), System.Threading.CancellationToken)
+  nameWithType: RqliteClient.ExecuteAsync(bool, (string command, object param)[], CancellationToken)
+  nameWithType.vb: RqliteClient.ExecuteAsync(Boolean, (command As String, param As Object)(), CancellationToken)
+- uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.String,System.Object,System.Threading.CancellationToken)
+  name: ExecuteAsync(string, object, CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String_System_Object_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.ExecuteAsync(System.String,System.Object,System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(String, Object, CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.ExecuteAsync(string, object, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(String, Object, System.Threading.CancellationToken)
+  nameWithType: RqliteClient.ExecuteAsync(string, object, CancellationToken)
+  nameWithType.vb: RqliteClient.ExecuteAsync(String, Object, CancellationToken)
+- uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.String,System.String)
+  name: ExecuteAsync(string, string)
+  href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String_System_String_
+  commentId: M:Rqlite.Client.RqliteClient.ExecuteAsync(System.String,System.String)
+  name.vb: ExecuteAsync(String, String)
+  fullName: Rqlite.Client.RqliteClient.ExecuteAsync(string, string)
+  fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(String, String)
+  nameWithType: RqliteClient.ExecuteAsync(string, string)
+  nameWithType.vb: RqliteClient.ExecuteAsync(String, String)
+- uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.String,System.String,System.Threading.CancellationToken)
+  name: ExecuteAsync(string, string, CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String_System_String_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.ExecuteAsync(System.String,System.String,System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(String, String, CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.ExecuteAsync(string, string, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(String, String, System.Threading.CancellationToken)
+  nameWithType: RqliteClient.ExecuteAsync(string, string, CancellationToken)
+  nameWithType.vb: RqliteClient.ExecuteAsync(String, String, CancellationToken)
+- uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.String,System.Threading.CancellationToken)
+  name: ExecuteAsync(string, CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.ExecuteAsync(System.String,System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(String, CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.ExecuteAsync(string, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(String, System.Threading.CancellationToken)
+  nameWithType: RqliteClient.ExecuteAsync(string, CancellationToken)
+  nameWithType.vb: RqliteClient.ExecuteAsync(String, CancellationToken)
 - uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.String[])
   name: ExecuteAsync(params string[])
   href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String___
@@ -352,6 +541,15 @@ references:
   fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(ParamArray String())
   nameWithType: RqliteClient.ExecuteAsync(params string[])
   nameWithType.vb: RqliteClient.ExecuteAsync(ParamArray String())
+- uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.String[],System.Threading.CancellationToken)
+  name: ExecuteAsync(string[], CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String___System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.ExecuteAsync(System.String[],System.Threading.CancellationToken)
+  name.vb: ExecuteAsync(String(), CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.ExecuteAsync(string[], System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(String(), System.Threading.CancellationToken)
+  nameWithType: RqliteClient.ExecuteAsync(string[], CancellationToken)
+  nameWithType.vb: RqliteClient.ExecuteAsync(String(), CancellationToken)
 - uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.ValueTuple{System.String,System.Object}[])
   name: ExecuteAsync(params (string command, object param)[])
   href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_ValueTuple_System_String_System_Object____
@@ -361,6 +559,15 @@ references:
   fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync(ParamArray (command As String, param As Object)())
   nameWithType: RqliteClient.ExecuteAsync(params (string command, object param)[])
   nameWithType.vb: RqliteClient.ExecuteAsync(ParamArray (command As String, param As Object)())
+- uid: Rqlite.Client.RqliteClient.ExecuteAsync(System.ValueTuple{System.String,System.Object}[],System.Threading.CancellationToken)
+  name: ExecuteAsync((string command, object param)[], CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_ValueTuple_System_String_System_Object____System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.ExecuteAsync(System.ValueTuple{System.String,System.Object}[],System.Threading.CancellationToken)
+  name.vb: ExecuteAsync((command As String, param As Object)(), CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.ExecuteAsync((string command, object param)[], System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.ExecuteAsync((command As String, param As Object)(), System.Threading.CancellationToken)
+  nameWithType: RqliteClient.ExecuteAsync((string command, object param)[], CancellationToken)
+  nameWithType.vb: RqliteClient.ExecuteAsync((command As String, param As Object)(), CancellationToken)
 - uid: Rqlite.Client.RqliteClient.ExecuteAsync*
   name: ExecuteAsync
   href: api/Rqlite.Client.RqliteClient.ExecuteAsync.html
@@ -373,42 +580,42 @@ references:
   commentId: Overload:Rqlite.Client.RqliteClient.GetScalarAsync
   fullName: Rqlite.Client.RqliteClient.GetScalarAsync
   nameWithType: RqliteClient.GetScalarAsync
-- uid: Rqlite.Client.RqliteClient.GetScalarAsync``1(System.String)
-  name: GetScalarAsync<T>(string)
-  href: api/Rqlite.Client.RqliteClient.GetScalarAsync.html#Rqlite_Client_RqliteClient_GetScalarAsync__1_System_String_
-  commentId: M:Rqlite.Client.RqliteClient.GetScalarAsync``1(System.String)
-  name.vb: GetScalarAsync(Of T)(String)
-  fullName: Rqlite.Client.RqliteClient.GetScalarAsync<T>(string)
-  fullName.vb: Rqlite.Client.RqliteClient.GetScalarAsync(Of T)(String)
-  nameWithType: RqliteClient.GetScalarAsync<T>(string)
-  nameWithType.vb: RqliteClient.GetScalarAsync(Of T)(String)
-- uid: Rqlite.Client.RqliteClient.GetScalarAsync``1(System.String,System.Object)
-  name: GetScalarAsync<T>(string, object)
-  href: api/Rqlite.Client.RqliteClient.GetScalarAsync.html#Rqlite_Client_RqliteClient_GetScalarAsync__1_System_String_System_Object_
-  commentId: M:Rqlite.Client.RqliteClient.GetScalarAsync``1(System.String,System.Object)
-  name.vb: GetScalarAsync(Of T)(String, Object)
-  fullName: Rqlite.Client.RqliteClient.GetScalarAsync<T>(string, object)
-  fullName.vb: Rqlite.Client.RqliteClient.GetScalarAsync(Of T)(String, Object)
-  nameWithType: RqliteClient.GetScalarAsync<T>(string, object)
-  nameWithType.vb: RqliteClient.GetScalarAsync(Of T)(String, Object)
-- uid: Rqlite.Client.RqliteClient.GetStatusAsync
-  name: GetStatusAsync()
-  href: api/Rqlite.Client.RqliteClient.GetStatusAsync.html#Rqlite_Client_RqliteClient_GetStatusAsync
-  commentId: M:Rqlite.Client.RqliteClient.GetStatusAsync
-  fullName: Rqlite.Client.RqliteClient.GetStatusAsync()
-  nameWithType: RqliteClient.GetStatusAsync()
+- uid: Rqlite.Client.RqliteClient.GetScalarAsync``1(System.String,System.Object,System.Threading.CancellationToken)
+  name: GetScalarAsync<T>(string, object, CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.GetScalarAsync.html#Rqlite_Client_RqliteClient_GetScalarAsync__1_System_String_System_Object_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.GetScalarAsync``1(System.String,System.Object,System.Threading.CancellationToken)
+  name.vb: GetScalarAsync(Of T)(String, Object, CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.GetScalarAsync<T>(string, object, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.GetScalarAsync(Of T)(String, Object, System.Threading.CancellationToken)
+  nameWithType: RqliteClient.GetScalarAsync<T>(string, object, CancellationToken)
+  nameWithType.vb: RqliteClient.GetScalarAsync(Of T)(String, Object, CancellationToken)
+- uid: Rqlite.Client.RqliteClient.GetScalarAsync``1(System.String,System.Threading.CancellationToken)
+  name: GetScalarAsync<T>(string, CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.GetScalarAsync.html#Rqlite_Client_RqliteClient_GetScalarAsync__1_System_String_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.GetScalarAsync``1(System.String,System.Threading.CancellationToken)
+  name.vb: GetScalarAsync(Of T)(String, CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.GetScalarAsync<T>(string, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.GetScalarAsync(Of T)(String, System.Threading.CancellationToken)
+  nameWithType: RqliteClient.GetScalarAsync<T>(string, CancellationToken)
+  nameWithType.vb: RqliteClient.GetScalarAsync(Of T)(String, CancellationToken)
+- uid: Rqlite.Client.RqliteClient.GetStatusAsync(System.Threading.CancellationToken)
+  name: GetStatusAsync(CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.GetStatusAsync.html#Rqlite_Client_RqliteClient_GetStatusAsync_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.GetStatusAsync(System.Threading.CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.GetStatusAsync(System.Threading.CancellationToken)
+  nameWithType: RqliteClient.GetStatusAsync(CancellationToken)
 - uid: Rqlite.Client.RqliteClient.GetStatusAsync*
   name: GetStatusAsync
   href: api/Rqlite.Client.RqliteClient.GetStatusAsync.html
   commentId: Overload:Rqlite.Client.RqliteClient.GetStatusAsync
   fullName: Rqlite.Client.RqliteClient.GetStatusAsync
   nameWithType: RqliteClient.GetStatusAsync
-- uid: Rqlite.Client.RqliteClient.GetVersionAsync
-  name: GetVersionAsync()
-  href: api/Rqlite.Client.RqliteClient.GetVersionAsync.html#Rqlite_Client_RqliteClient_GetVersionAsync
-  commentId: M:Rqlite.Client.RqliteClient.GetVersionAsync
-  fullName: Rqlite.Client.RqliteClient.GetVersionAsync()
-  nameWithType: RqliteClient.GetVersionAsync()
+- uid: Rqlite.Client.RqliteClient.GetVersionAsync(System.Threading.CancellationToken)
+  name: GetVersionAsync(CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.GetVersionAsync.html#Rqlite_Client_RqliteClient_GetVersionAsync_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.GetVersionAsync(System.Threading.CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.GetVersionAsync(System.Threading.CancellationToken)
+  nameWithType: RqliteClient.GetVersionAsync(CancellationToken)
 - uid: Rqlite.Client.RqliteClient.GetVersionAsync*
   name: GetVersionAsync
   href: api/Rqlite.Client.RqliteClient.GetVersionAsync.html
@@ -433,15 +640,42 @@ references:
   commentId: Overload:Rqlite.Client.RqliteClient.QueryAsync
   fullName: Rqlite.Client.RqliteClient.QueryAsync
   nameWithType: RqliteClient.QueryAsync
-- uid: Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.Object)
-  name: QueryAsync<T>(string, object)
-  href: api/Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_Object_
-  commentId: M:Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.Object)
-  name.vb: QueryAsync(Of T)(String, Object)
-  fullName: Rqlite.Client.RqliteClient.QueryAsync<T>(string, object)
-  fullName.vb: Rqlite.Client.RqliteClient.QueryAsync(Of T)(String, Object)
-  nameWithType: RqliteClient.QueryAsync<T>(string, object)
-  nameWithType.vb: RqliteClient.QueryAsync(Of T)(String, Object)
+- uid: Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.Object,System.Threading.CancellationToken)
+  name: QueryAsync<T>(string, object, CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_Object_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.Object,System.Threading.CancellationToken)
+  name.vb: QueryAsync(Of T)(String, Object, CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.QueryAsync<T>(string, object, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.QueryAsync(Of T)(String, Object, System.Threading.CancellationToken)
+  nameWithType: RqliteClient.QueryAsync<T>(string, object, CancellationToken)
+  nameWithType.vb: RqliteClient.QueryAsync(Of T)(String, Object, CancellationToken)
+- uid: Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.String)
+  name: QueryAsync<T>(string, string)
+  href: api/Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_String_
+  commentId: M:Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.String)
+  name.vb: QueryAsync(Of T)(String, String)
+  fullName: Rqlite.Client.RqliteClient.QueryAsync<T>(string, string)
+  fullName.vb: Rqlite.Client.RqliteClient.QueryAsync(Of T)(String, String)
+  nameWithType: RqliteClient.QueryAsync<T>(string, string)
+  nameWithType.vb: RqliteClient.QueryAsync(Of T)(String, String)
+- uid: Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.String,System.Threading.CancellationToken)
+  name: QueryAsync<T>(string, string, CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_String_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.String,System.Threading.CancellationToken)
+  name.vb: QueryAsync(Of T)(String, String, CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.QueryAsync<T>(string, string, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.QueryAsync(Of T)(String, String, System.Threading.CancellationToken)
+  nameWithType: RqliteClient.QueryAsync<T>(string, string, CancellationToken)
+  nameWithType.vb: RqliteClient.QueryAsync(Of T)(String, String, CancellationToken)
+- uid: Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.Threading.CancellationToken)
+  name: QueryAsync<T>(string, CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.Threading.CancellationToken)
+  name.vb: QueryAsync(Of T)(String, CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.QueryAsync<T>(string, System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.QueryAsync(Of T)(String, System.Threading.CancellationToken)
+  nameWithType: RqliteClient.QueryAsync<T>(string, CancellationToken)
+  nameWithType.vb: RqliteClient.QueryAsync(Of T)(String, CancellationToken)
 - uid: Rqlite.Client.RqliteClient.QueryAsync``1(System.String[])
   name: QueryAsync<T>(params string[])
   href: api/Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String___
@@ -451,6 +685,15 @@ references:
   fullName.vb: Rqlite.Client.RqliteClient.QueryAsync(Of T)(ParamArray String())
   nameWithType: RqliteClient.QueryAsync<T>(params string[])
   nameWithType.vb: RqliteClient.QueryAsync(Of T)(ParamArray String())
+- uid: Rqlite.Client.RqliteClient.QueryAsync``1(System.String[],System.Threading.CancellationToken)
+  name: QueryAsync<T>(string[], CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String___System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.QueryAsync``1(System.String[],System.Threading.CancellationToken)
+  name.vb: QueryAsync(Of T)(String(), CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.QueryAsync<T>(string[], System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.QueryAsync(Of T)(String(), System.Threading.CancellationToken)
+  nameWithType: RqliteClient.QueryAsync<T>(string[], CancellationToken)
+  nameWithType.vb: RqliteClient.QueryAsync(Of T)(String(), CancellationToken)
 - uid: Rqlite.Client.RqliteClient.QueryAsync``1(System.ValueTuple{System.String,System.Object}[])
   name: QueryAsync<T>(params (string query, object param)[])
   href: api/Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_ValueTuple_System_String_System_Object____
@@ -460,6 +703,15 @@ references:
   fullName.vb: Rqlite.Client.RqliteClient.QueryAsync(Of T)(ParamArray (query As String, param As Object)())
   nameWithType: RqliteClient.QueryAsync<T>(params (string query, object param)[])
   nameWithType.vb: RqliteClient.QueryAsync(Of T)(ParamArray (query As String, param As Object)())
+- uid: Rqlite.Client.RqliteClient.QueryAsync``1(System.ValueTuple{System.String,System.Object}[],System.Threading.CancellationToken)
+  name: QueryAsync<T>((string query, object param)[], CancellationToken)
+  href: api/Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_ValueTuple_System_String_System_Object____System_Threading_CancellationToken_
+  commentId: M:Rqlite.Client.RqliteClient.QueryAsync``1(System.ValueTuple{System.String,System.Object}[],System.Threading.CancellationToken)
+  name.vb: QueryAsync(Of T)((query As String, param As Object)(), CancellationToken)
+  fullName: Rqlite.Client.RqliteClient.QueryAsync<T>((string query, object param)[], System.Threading.CancellationToken)
+  fullName.vb: Rqlite.Client.RqliteClient.QueryAsync(Of T)((query As String, param As Object)(), System.Threading.CancellationToken)
+  nameWithType: RqliteClient.QueryAsync<T>((string query, object param)[], CancellationToken)
+  nameWithType.vb: RqliteClient.QueryAsync(Of T)((query As String, param As Object)(), CancellationToken)
 - uid: Rqlite.Client.RqliteClientFactory
   name: RqliteClientFactory
   href: api/Rqlite.Client.RqliteClientFactory.html
@@ -823,6 +1075,18 @@ references:
   commentId: Overload:Rqlite.Client.RqliteOptions.IncludeTimings
   fullName: Rqlite.Client.RqliteOptions.IncludeTimings
   nameWithType: RqliteOptions.IncludeTimings
+- uid: Rqlite.Client.RqliteOptions.JsonOptions
+  name: JsonOptions
+  href: api/Rqlite.Client.RqliteOptions.JsonOptions.html#Rqlite_Client_RqliteOptions_JsonOptions
+  commentId: P:Rqlite.Client.RqliteOptions.JsonOptions
+  fullName: Rqlite.Client.RqliteOptions.JsonOptions
+  nameWithType: RqliteOptions.JsonOptions
+- uid: Rqlite.Client.RqliteOptions.JsonOptions*
+  name: JsonOptions
+  href: api/Rqlite.Client.RqliteOptions.JsonOptions.html
+  commentId: Overload:Rqlite.Client.RqliteOptions.JsonOptions
+  fullName: Rqlite.Client.RqliteOptions.JsonOptions
+  nameWithType: RqliteOptions.JsonOptions
 - uid: Rqlite.Client.RqliteOptions.TimeoutInSeconds
   name: TimeoutInSeconds
   href: api/Rqlite.Client.RqliteOptions.TimeoutInSeconds.html#Rqlite_Client_RqliteOptions_TimeoutInSeconds
@@ -1564,15 +1828,15 @@ references:
   commentId: T:Rqlite.Client.RqliteStatus.RqliteStatusStore
   fullName: Rqlite.Client.RqliteStatus.RqliteStatusStore
   nameWithType: RqliteStatus.RqliteStatusStore
-- uid: Rqlite.Client.RqliteStatus.RqliteStatusStore.#ctor(System.Int32)
-  name: RqliteStatusStore(int)
-  href: api/Rqlite.Client.RqliteStatus.RqliteStatusStore.-ctor.html#Rqlite_Client_RqliteStatus_RqliteStatusStore__ctor_System_Int32_
-  commentId: M:Rqlite.Client.RqliteStatus.RqliteStatusStore.#ctor(System.Int32)
-  name.vb: New(Integer)
-  fullName: Rqlite.Client.RqliteStatus.RqliteStatusStore.RqliteStatusStore(int)
-  fullName.vb: Rqlite.Client.RqliteStatus.RqliteStatusStore.New(Integer)
-  nameWithType: RqliteStatus.RqliteStatusStore.RqliteStatusStore(int)
-  nameWithType.vb: RqliteStatus.RqliteStatusStore.New(Integer)
+- uid: Rqlite.Client.RqliteStatus.RqliteStatusStore.#ctor(System.Int64)
+  name: RqliteStatusStore(long)
+  href: api/Rqlite.Client.RqliteStatus.RqliteStatusStore.-ctor.html#Rqlite_Client_RqliteStatus_RqliteStatusStore__ctor_System_Int64_
+  commentId: M:Rqlite.Client.RqliteStatus.RqliteStatusStore.#ctor(System.Int64)
+  name.vb: New(Long)
+  fullName: Rqlite.Client.RqliteStatus.RqliteStatusStore.RqliteStatusStore(long)
+  fullName.vb: Rqlite.Client.RqliteStatus.RqliteStatusStore.New(Long)
+  nameWithType: RqliteStatus.RqliteStatusStore.RqliteStatusStore(long)
+  nameWithType.vb: RqliteStatus.RqliteStatusStore.New(Long)
 - uid: Rqlite.Client.RqliteStatus.RqliteStatusStore.#ctor*
   name: RqliteStatusStore
   href: api/Rqlite.Client.RqliteStatus.RqliteStatusStore.-ctor.html
@@ -1582,15 +1846,15 @@ references:
   fullName.vb: Rqlite.Client.RqliteStatus.RqliteStatusStore.New
   nameWithType: RqliteStatus.RqliteStatusStore.RqliteStatusStore
   nameWithType.vb: RqliteStatus.RqliteStatusStore.New
-- uid: Rqlite.Client.RqliteStatus.RqliteStatusStore.Deconstruct(System.Int32@)
-  name: Deconstruct(out int)
-  href: api/Rqlite.Client.RqliteStatus.RqliteStatusStore.Deconstruct.html#Rqlite_Client_RqliteStatus_RqliteStatusStore_Deconstruct_System_Int32__
-  commentId: M:Rqlite.Client.RqliteStatus.RqliteStatusStore.Deconstruct(System.Int32@)
-  name.vb: Deconstruct(Integer)
-  fullName: Rqlite.Client.RqliteStatus.RqliteStatusStore.Deconstruct(out int)
-  fullName.vb: Rqlite.Client.RqliteStatus.RqliteStatusStore.Deconstruct(Integer)
-  nameWithType: RqliteStatus.RqliteStatusStore.Deconstruct(out int)
-  nameWithType.vb: RqliteStatus.RqliteStatusStore.Deconstruct(Integer)
+- uid: Rqlite.Client.RqliteStatus.RqliteStatusStore.Deconstruct(System.Int64@)
+  name: Deconstruct(out long)
+  href: api/Rqlite.Client.RqliteStatus.RqliteStatusStore.Deconstruct.html#Rqlite_Client_RqliteStatus_RqliteStatusStore_Deconstruct_System_Int64__
+  commentId: M:Rqlite.Client.RqliteStatus.RqliteStatusStore.Deconstruct(System.Int64@)
+  name.vb: Deconstruct(Long)
+  fullName: Rqlite.Client.RqliteStatus.RqliteStatusStore.Deconstruct(out long)
+  fullName.vb: Rqlite.Client.RqliteStatus.RqliteStatusStore.Deconstruct(Long)
+  nameWithType: RqliteStatus.RqliteStatusStore.Deconstruct(out long)
+  nameWithType.vb: RqliteStatus.RqliteStatusStore.Deconstruct(Long)
 - uid: Rqlite.Client.RqliteStatus.RqliteStatusStore.Deconstruct*
   name: Deconstruct
   href: api/Rqlite.Client.RqliteStatus.RqliteStatusStore.Deconstruct.html
@@ -1783,12 +2047,12 @@ references:
   commentId: T:Rqlite.Internal.LoggerExtensions
   fullName: Rqlite.Internal.LoggerExtensions
   nameWithType: LoggerExtensions
-- uid: Rqlite.Internal.LoggerExtensions.Err(Microsoft.Extensions.Logging.ILogger,Wrap.FailureValue)
-  name: Err(ILogger, FailureValue)
-  href: api/Rqlite.Internal.LoggerExtensions.Err.html#Rqlite_Internal_LoggerExtensions_Err_Microsoft_Extensions_Logging_ILogger_Wrap_FailureValue_
-  commentId: M:Rqlite.Internal.LoggerExtensions.Err(Microsoft.Extensions.Logging.ILogger,Wrap.FailureValue)
-  fullName: Rqlite.Internal.LoggerExtensions.Err(Microsoft.Extensions.Logging.ILogger, Wrap.FailureValue)
-  nameWithType: LoggerExtensions.Err(ILogger, FailureValue)
+- uid: Rqlite.Internal.LoggerExtensions.Err(Microsoft.Extensions.Logging.ILogger,Wrap.Failure)
+  name: Err(ILogger, Failure)
+  href: api/Rqlite.Internal.LoggerExtensions.Err.html#Rqlite_Internal_LoggerExtensions_Err_Microsoft_Extensions_Logging_ILogger_Wrap_Failure_
+  commentId: M:Rqlite.Internal.LoggerExtensions.Err(Microsoft.Extensions.Logging.ILogger,Wrap.Failure)
+  fullName: Rqlite.Internal.LoggerExtensions.Err(Microsoft.Extensions.Logging.ILogger, Wrap.Failure)
+  nameWithType: LoggerExtensions.Err(ILogger, Failure)
 - uid: Rqlite.Internal.LoggerExtensions.Err*
   name: Err
   href: api/Rqlite.Internal.LoggerExtensions.Err.html
@@ -1837,93 +2101,12 @@ references:
   commentId: Overload:Rqlite.Internal.LoggerExtensions.UnescapeUTF8
   fullName: Rqlite.Internal.LoggerExtensions.UnescapeUTF8
   nameWithType: LoggerExtensions.UnescapeUTF8
-- uid: Rqlite.Internal.LoggerExtensions.Version(Microsoft.Extensions.Logging.ILogger,System.String)
-  name: Version(ILogger, string)
-  href: api/Rqlite.Internal.LoggerExtensions.Version.html#Rqlite_Internal_LoggerExtensions_Version_Microsoft_Extensions_Logging_ILogger_System_String_
-  commentId: M:Rqlite.Internal.LoggerExtensions.Version(Microsoft.Extensions.Logging.ILogger,System.String)
-  name.vb: Version(ILogger, String)
-  fullName: Rqlite.Internal.LoggerExtensions.Version(Microsoft.Extensions.Logging.ILogger, string)
-  fullName.vb: Rqlite.Internal.LoggerExtensions.Version(Microsoft.Extensions.Logging.ILogger, String)
-  nameWithType: LoggerExtensions.Version(ILogger, string)
-  nameWithType.vb: LoggerExtensions.Version(ILogger, String)
-- uid: Rqlite.Internal.LoggerExtensions.Version*
-  name: Version
-  href: api/Rqlite.Internal.LoggerExtensions.Version.html
-  commentId: Overload:Rqlite.Internal.LoggerExtensions.Version
-  fullName: Rqlite.Internal.LoggerExtensions.Version
-  nameWithType: LoggerExtensions.Version
 - uid: Rqlite.Internal.Request
   name: Rqlite.Internal.Request
   href: api/Rqlite.Internal.Request.html
   commentId: N:Rqlite.Internal.Request
   fullName: Rqlite.Internal.Request
   nameWithType: Rqlite.Internal.Request
-- uid: Rqlite.Internal.Request.IUriBuilder
-  name: IUriBuilder
-  href: api/Rqlite.Internal.Request.IUriBuilder.html
-  commentId: T:Rqlite.Internal.Request.IUriBuilder
-  fullName: Rqlite.Internal.Request.IUriBuilder
-  nameWithType: IUriBuilder
-- uid: Rqlite.Internal.Request.IUriBuilder.AddQueryVar(System.String)
-  name: AddQueryVar(string)
-  href: api/Rqlite.Internal.Request.IUriBuilder.AddQueryVar.html#Rqlite_Internal_Request_IUriBuilder_AddQueryVar_System_String_
-  commentId: M:Rqlite.Internal.Request.IUriBuilder.AddQueryVar(System.String)
-  name.vb: AddQueryVar(String)
-  fullName: Rqlite.Internal.Request.IUriBuilder.AddQueryVar(string)
-  fullName.vb: Rqlite.Internal.Request.IUriBuilder.AddQueryVar(String)
-  nameWithType: IUriBuilder.AddQueryVar(string)
-  nameWithType.vb: IUriBuilder.AddQueryVar(String)
-- uid: Rqlite.Internal.Request.IUriBuilder.AddQueryVar(System.String,System.String)
-  name: AddQueryVar(string, string)
-  href: api/Rqlite.Internal.Request.IUriBuilder.AddQueryVar.html#Rqlite_Internal_Request_IUriBuilder_AddQueryVar_System_String_System_String_
-  commentId: M:Rqlite.Internal.Request.IUriBuilder.AddQueryVar(System.String,System.String)
-  name.vb: AddQueryVar(String, String)
-  fullName: Rqlite.Internal.Request.IUriBuilder.AddQueryVar(string, string)
-  fullName.vb: Rqlite.Internal.Request.IUriBuilder.AddQueryVar(String, String)
-  nameWithType: IUriBuilder.AddQueryVar(string, string)
-  nameWithType.vb: IUriBuilder.AddQueryVar(String, String)
-- uid: Rqlite.Internal.Request.IUriBuilder.AddQueryVar*
-  name: AddQueryVar
-  href: api/Rqlite.Internal.Request.IUriBuilder.AddQueryVar.html
-  commentId: Overload:Rqlite.Internal.Request.IUriBuilder.AddQueryVar
-  fullName: Rqlite.Internal.Request.IUriBuilder.AddQueryVar
-  nameWithType: IUriBuilder.AddQueryVar
-- uid: Rqlite.Internal.Request.IUriBuilder.Build
-  name: Build()
-  href: api/Rqlite.Internal.Request.IUriBuilder.Build.html#Rqlite_Internal_Request_IUriBuilder_Build
-  commentId: M:Rqlite.Internal.Request.IUriBuilder.Build
-  fullName: Rqlite.Internal.Request.IUriBuilder.Build()
-  nameWithType: IUriBuilder.Build()
-- uid: Rqlite.Internal.Request.IUriBuilder.Build*
-  name: Build
-  href: api/Rqlite.Internal.Request.IUriBuilder.Build.html
-  commentId: Overload:Rqlite.Internal.Request.IUriBuilder.Build
-  fullName: Rqlite.Internal.Request.IUriBuilder.Build
-  nameWithType: IUriBuilder.Build
-- uid: Rqlite.Internal.Request.IUriBuilder.Path
-  name: Path
-  href: api/Rqlite.Internal.Request.IUriBuilder.Path.html#Rqlite_Internal_Request_IUriBuilder_Path
-  commentId: P:Rqlite.Internal.Request.IUriBuilder.Path
-  fullName: Rqlite.Internal.Request.IUriBuilder.Path
-  nameWithType: IUriBuilder.Path
-- uid: Rqlite.Internal.Request.IUriBuilder.Path*
-  name: Path
-  href: api/Rqlite.Internal.Request.IUriBuilder.Path.html
-  commentId: Overload:Rqlite.Internal.Request.IUriBuilder.Path
-  fullName: Rqlite.Internal.Request.IUriBuilder.Path
-  nameWithType: IUriBuilder.Path
-- uid: Rqlite.Internal.Request.IUriBuilder.QueryVars
-  name: QueryVars
-  href: api/Rqlite.Internal.Request.IUriBuilder.QueryVars.html#Rqlite_Internal_Request_IUriBuilder_QueryVars
-  commentId: P:Rqlite.Internal.Request.IUriBuilder.QueryVars
-  fullName: Rqlite.Internal.Request.IUriBuilder.QueryVars
-  nameWithType: IUriBuilder.QueryVars
-- uid: Rqlite.Internal.Request.IUriBuilder.QueryVars*
-  name: QueryVars
-  href: api/Rqlite.Internal.Request.IUriBuilder.QueryVars.html
-  commentId: Overload:Rqlite.Internal.Request.IUriBuilder.QueryVars
-  fullName: Rqlite.Internal.Request.IUriBuilder.QueryVars
-  nameWithType: IUriBuilder.QueryVars
 - uid: Rqlite.Internal.Request.JsonContent
   name: JsonContent
   href: api/Rqlite.Internal.Request.JsonContent.html
@@ -1990,15 +2173,6 @@ references:
   fullName.vb: Rqlite.Internal.Request.UriBuilder.AddQueryVar(String)
   nameWithType: UriBuilder.AddQueryVar(string)
   nameWithType.vb: UriBuilder.AddQueryVar(String)
-- uid: Rqlite.Internal.Request.UriBuilder.AddQueryVar(System.String,System.String)
-  name: AddQueryVar(string, string)
-  href: api/Rqlite.Internal.Request.UriBuilder.AddQueryVar.html#Rqlite_Internal_Request_UriBuilder_AddQueryVar_System_String_System_String_
-  commentId: M:Rqlite.Internal.Request.UriBuilder.AddQueryVar(System.String,System.String)
-  name.vb: AddQueryVar(String, String)
-  fullName: Rqlite.Internal.Request.UriBuilder.AddQueryVar(string, string)
-  fullName.vb: Rqlite.Internal.Request.UriBuilder.AddQueryVar(String, String)
-  nameWithType: UriBuilder.AddQueryVar(string, string)
-  nameWithType.vb: UriBuilder.AddQueryVar(String, String)
 - uid: Rqlite.Internal.Request.UriBuilder.AddQueryVar*
   name: AddQueryVar
   href: api/Rqlite.Internal.Request.UriBuilder.AddQueryVar.html
@@ -2354,22 +2528,6 @@ references:
   fullName.vb: Rqlite.Internal.Response.QueryResponseResult(Of T).ToString
   nameWithType: QueryResponseResult<T>.ToString
   nameWithType.vb: QueryResponseResult(Of T).ToString
-- uid: Rqlite.Internal.Response.QueryResponseResult`1.Types
-  name: Types
-  href: api/Rqlite.Internal.Response.QueryResponseResult-1.Types.html#Rqlite_Internal_Response_QueryResponseResult_1_Types
-  commentId: P:Rqlite.Internal.Response.QueryResponseResult`1.Types
-  fullName: Rqlite.Internal.Response.QueryResponseResult<T>.Types
-  fullName.vb: Rqlite.Internal.Response.QueryResponseResult(Of T).Types
-  nameWithType: QueryResponseResult<T>.Types
-  nameWithType.vb: QueryResponseResult(Of T).Types
-- uid: Rqlite.Internal.Response.QueryResponseResult`1.Types*
-  name: Types
-  href: api/Rqlite.Internal.Response.QueryResponseResult-1.Types.html
-  commentId: Overload:Rqlite.Internal.Response.QueryResponseResult`1.Types
-  fullName: Rqlite.Internal.Response.QueryResponseResult<T>.Types
-  fullName.vb: Rqlite.Internal.Response.QueryResponseResult(Of T).Types
-  nameWithType: QueryResponseResult<T>.Types
-  nameWithType.vb: QueryResponseResult(Of T).Types
 - uid: Rqlite.Internal.Response.QueryResponseResult`1.op_Equality(Rqlite.Internal.Response.QueryResponseResult{`0},Rqlite.Internal.Response.QueryResponseResult{`0})
   name: operator ==(QueryResponseResult<T>?, QueryResponseResult<T>?)
   href: api/Rqlite.Internal.Response.QueryResponseResult-1.op_Equality.html#Rqlite_Internal_Response_QueryResponseResult_1_op_Equality_Rqlite_Internal_Response_QueryResponseResult__0__Rqlite_Internal_Response_QueryResponseResult__0__
@@ -2577,24 +2735,6 @@ references:
   fullName.vb: Rqlite.Internal.Response.Response(Of T).New()
   nameWithType: Response<T>.Response()
   nameWithType.vb: Response(Of T).New()
-- uid: Rqlite.Internal.Response.Response`1.#ctor(System.Exception)
-  name: Response(Exception)
-  href: api/Rqlite.Internal.Response.Response-1.-ctor.html#Rqlite_Internal_Response_Response_1__ctor_System_Exception_
-  commentId: M:Rqlite.Internal.Response.Response`1.#ctor(System.Exception)
-  name.vb: New(Exception)
-  fullName: Rqlite.Internal.Response.Response<T>.Response(System.Exception)
-  fullName.vb: Rqlite.Internal.Response.Response(Of T).New(System.Exception)
-  nameWithType: Response<T>.Response(Exception)
-  nameWithType.vb: Response(Of T).New(Exception)
-- uid: Rqlite.Internal.Response.Response`1.#ctor(System.String)
-  name: Response(string)
-  href: api/Rqlite.Internal.Response.Response-1.-ctor.html#Rqlite_Internal_Response_Response_1__ctor_System_String_
-  commentId: M:Rqlite.Internal.Response.Response`1.#ctor(System.String)
-  name.vb: New(String)
-  fullName: Rqlite.Internal.Response.Response<T>.Response(string)
-  fullName.vb: Rqlite.Internal.Response.Response(Of T).New(String)
-  nameWithType: Response<T>.Response(string)
-  nameWithType.vb: Response(Of T).New(String)
 - uid: Rqlite.Internal.Response.Response`1.#ctor*
   name: Response
   href: api/Rqlite.Internal.Response.Response-1.-ctor.html
@@ -2630,6 +2770,22 @@ references:
   fullName.vb: Rqlite.Internal.Response.Response(Of T).Equals
   nameWithType: Response<T>.Equals
   nameWithType.vb: Response(Of T).Equals
+- uid: Rqlite.Internal.Response.Response`1.Error
+  name: Error
+  href: api/Rqlite.Internal.Response.Response-1.Error.html#Rqlite_Internal_Response_Response_1_Error
+  commentId: P:Rqlite.Internal.Response.Response`1.Error
+  fullName: Rqlite.Internal.Response.Response<T>.Error
+  fullName.vb: Rqlite.Internal.Response.Response(Of T).Error
+  nameWithType: Response<T>.Error
+  nameWithType.vb: Response(Of T).Error
+- uid: Rqlite.Internal.Response.Response`1.Error*
+  name: Error
+  href: api/Rqlite.Internal.Response.Response-1.Error.html
+  commentId: Overload:Rqlite.Internal.Response.Response`1.Error
+  fullName: Rqlite.Internal.Response.Response<T>.Error
+  fullName.vb: Rqlite.Internal.Response.Response(Of T).Error
+  nameWithType: Response<T>.Error
+  nameWithType.vb: Response(Of T).Error
 - uid: Rqlite.Internal.Response.Response`1.Errors
   name: Errors
   href: api/Rqlite.Internal.Response.Response-1.Errors.html#Rqlite_Internal_Response_Response_1_Errors
@@ -2746,181 +2902,156 @@ references:
   fullName.vb: Rqlite.Internal.Response.Response(Of T).<>
   nameWithType: Response<T>.operator !=
   nameWithType.vb: Response(Of T).<>
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1
-  name: ScalarResponseResult<T>
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.html
-  commentId: T:Rqlite.Internal.Response.ScalarResponseResult`1
-  name.vb: ScalarResponseResult(Of T)
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T)
-  nameWithType: ScalarResponseResult<T>
-  nameWithType.vb: ScalarResponseResult(Of T)
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.#ctor
-  name: ScalarResponseResult()
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.-ctor.html#Rqlite_Internal_Response_ScalarResponseResult_1__ctor
-  commentId: M:Rqlite.Internal.Response.ScalarResponseResult`1.#ctor
-  name.vb: New()
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.ScalarResponseResult()
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).New()
-  nameWithType: ScalarResponseResult<T>.ScalarResponseResult()
-  nameWithType.vb: ScalarResponseResult(Of T).New()
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.#ctor*
+- uid: Rqlite.Internal.Response.ScalarResponseResult
   name: ScalarResponseResult
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.-ctor.html
-  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult`1.#ctor
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.html
+  commentId: T:Rqlite.Internal.Response.ScalarResponseResult
+  fullName: Rqlite.Internal.Response.ScalarResponseResult
+  nameWithType: ScalarResponseResult
+- uid: Rqlite.Internal.Response.ScalarResponseResult.#ctor
+  name: ScalarResponseResult()
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.-ctor.html#Rqlite_Internal_Response_ScalarResponseResult__ctor
+  commentId: M:Rqlite.Internal.Response.ScalarResponseResult.#ctor
+  name.vb: New()
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.ScalarResponseResult()
+  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult.New()
+  nameWithType: ScalarResponseResult.ScalarResponseResult()
+  nameWithType.vb: ScalarResponseResult.New()
+- uid: Rqlite.Internal.Response.ScalarResponseResult.#ctor*
+  name: ScalarResponseResult
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.-ctor.html
+  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult.#ctor
   name.vb: New
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.ScalarResponseResult
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).New
-  nameWithType: ScalarResponseResult<T>.ScalarResponseResult
-  nameWithType.vb: ScalarResponseResult(Of T).New
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.EqualityContract
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.ScalarResponseResult
+  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult.New
+  nameWithType: ScalarResponseResult.ScalarResponseResult
+  nameWithType.vb: ScalarResponseResult.New
+- uid: Rqlite.Internal.Response.ScalarResponseResult.EqualityContract
   name: EqualityContract
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.EqualityContract.html#Rqlite_Internal_Response_ScalarResponseResult_1_EqualityContract
-  commentId: P:Rqlite.Internal.Response.ScalarResponseResult`1.EqualityContract
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.EqualityContract
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).EqualityContract
-  nameWithType: ScalarResponseResult<T>.EqualityContract
-  nameWithType.vb: ScalarResponseResult(Of T).EqualityContract
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.EqualityContract*
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.EqualityContract.html#Rqlite_Internal_Response_ScalarResponseResult_EqualityContract
+  commentId: P:Rqlite.Internal.Response.ScalarResponseResult.EqualityContract
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.EqualityContract
+  nameWithType: ScalarResponseResult.EqualityContract
+- uid: Rqlite.Internal.Response.ScalarResponseResult.EqualityContract*
   name: EqualityContract
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.EqualityContract.html
-  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult`1.EqualityContract
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.EqualityContract
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).EqualityContract
-  nameWithType: ScalarResponseResult<T>.EqualityContract
-  nameWithType.vb: ScalarResponseResult(Of T).EqualityContract
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.Equals(Rqlite.Internal.Response.ResponseResult)
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.EqualityContract.html
+  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult.EqualityContract
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.EqualityContract
+  nameWithType: ScalarResponseResult.EqualityContract
+- uid: Rqlite.Internal.Response.ScalarResponseResult.Equals(Rqlite.Internal.Response.ResponseResult)
   name: Equals(ResponseResult?)
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.Equals.html#Rqlite_Internal_Response_ScalarResponseResult_1_Equals_Rqlite_Internal_Response_ResponseResult_
-  commentId: M:Rqlite.Internal.Response.ScalarResponseResult`1.Equals(Rqlite.Internal.Response.ResponseResult)
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.Equals.html#Rqlite_Internal_Response_ScalarResponseResult_Equals_Rqlite_Internal_Response_ResponseResult_
+  commentId: M:Rqlite.Internal.Response.ScalarResponseResult.Equals(Rqlite.Internal.Response.ResponseResult)
   name.vb: Equals(ResponseResult)
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.Equals(Rqlite.Internal.Response.ResponseResult?)
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).Equals(Rqlite.Internal.Response.ResponseResult)
-  nameWithType: ScalarResponseResult<T>.Equals(ResponseResult?)
-  nameWithType.vb: ScalarResponseResult(Of T).Equals(ResponseResult)
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.Equals(Rqlite.Internal.Response.ScalarResponseResult{`0})
-  name: Equals(ScalarResponseResult<T>?)
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.Equals.html#Rqlite_Internal_Response_ScalarResponseResult_1_Equals_Rqlite_Internal_Response_ScalarResponseResult__0__
-  commentId: M:Rqlite.Internal.Response.ScalarResponseResult`1.Equals(Rqlite.Internal.Response.ScalarResponseResult{`0})
-  name.vb: Equals(ScalarResponseResult(Of T))
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.Equals(Rqlite.Internal.Response.ScalarResponseResult<T>?)
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).Equals(Rqlite.Internal.Response.ScalarResponseResult(Of T))
-  nameWithType: ScalarResponseResult<T>.Equals(ScalarResponseResult<T>?)
-  nameWithType.vb: ScalarResponseResult(Of T).Equals(ScalarResponseResult(Of T))
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.Equals(System.Object)
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.Equals(Rqlite.Internal.Response.ResponseResult?)
+  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult.Equals(Rqlite.Internal.Response.ResponseResult)
+  nameWithType: ScalarResponseResult.Equals(ResponseResult?)
+  nameWithType.vb: ScalarResponseResult.Equals(ResponseResult)
+- uid: Rqlite.Internal.Response.ScalarResponseResult.Equals(Rqlite.Internal.Response.ScalarResponseResult)
+  name: Equals(ScalarResponseResult?)
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.Equals.html#Rqlite_Internal_Response_ScalarResponseResult_Equals_Rqlite_Internal_Response_ScalarResponseResult_
+  commentId: M:Rqlite.Internal.Response.ScalarResponseResult.Equals(Rqlite.Internal.Response.ScalarResponseResult)
+  name.vb: Equals(ScalarResponseResult)
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.Equals(Rqlite.Internal.Response.ScalarResponseResult?)
+  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult.Equals(Rqlite.Internal.Response.ScalarResponseResult)
+  nameWithType: ScalarResponseResult.Equals(ScalarResponseResult?)
+  nameWithType.vb: ScalarResponseResult.Equals(ScalarResponseResult)
+- uid: Rqlite.Internal.Response.ScalarResponseResult.Equals(System.Object)
   name: Equals(object?)
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.Equals.html#Rqlite_Internal_Response_ScalarResponseResult_1_Equals_System_Object_
-  commentId: M:Rqlite.Internal.Response.ScalarResponseResult`1.Equals(System.Object)
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.Equals.html#Rqlite_Internal_Response_ScalarResponseResult_Equals_System_Object_
+  commentId: M:Rqlite.Internal.Response.ScalarResponseResult.Equals(System.Object)
   name.vb: Equals(Object)
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.Equals(object?)
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).Equals(Object)
-  nameWithType: ScalarResponseResult<T>.Equals(object?)
-  nameWithType.vb: ScalarResponseResult(Of T).Equals(Object)
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.Equals*
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.Equals(object?)
+  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult.Equals(Object)
+  nameWithType: ScalarResponseResult.Equals(object?)
+  nameWithType.vb: ScalarResponseResult.Equals(Object)
+- uid: Rqlite.Internal.Response.ScalarResponseResult.Equals*
   name: Equals
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.Equals.html
-  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult`1.Equals
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.Equals
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).Equals
-  nameWithType: ScalarResponseResult<T>.Equals
-  nameWithType.vb: ScalarResponseResult(Of T).Equals
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.GetHashCode
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.Equals.html
+  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult.Equals
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.Equals
+  nameWithType: ScalarResponseResult.Equals
+- uid: Rqlite.Internal.Response.ScalarResponseResult.GetHashCode
   name: GetHashCode()
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.GetHashCode.html#Rqlite_Internal_Response_ScalarResponseResult_1_GetHashCode
-  commentId: M:Rqlite.Internal.Response.ScalarResponseResult`1.GetHashCode
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.GetHashCode()
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).GetHashCode()
-  nameWithType: ScalarResponseResult<T>.GetHashCode()
-  nameWithType.vb: ScalarResponseResult(Of T).GetHashCode()
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.GetHashCode*
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.GetHashCode.html#Rqlite_Internal_Response_ScalarResponseResult_GetHashCode
+  commentId: M:Rqlite.Internal.Response.ScalarResponseResult.GetHashCode
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.GetHashCode()
+  nameWithType: ScalarResponseResult.GetHashCode()
+- uid: Rqlite.Internal.Response.ScalarResponseResult.GetHashCode*
   name: GetHashCode
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.GetHashCode.html
-  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult`1.GetHashCode
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.GetHashCode
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).GetHashCode
-  nameWithType: ScalarResponseResult<T>.GetHashCode
-  nameWithType.vb: ScalarResponseResult(Of T).GetHashCode
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.PrintMembers(System.Text.StringBuilder)
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.GetHashCode.html
+  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult.GetHashCode
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.GetHashCode
+  nameWithType: ScalarResponseResult.GetHashCode
+- uid: Rqlite.Internal.Response.ScalarResponseResult.PrintMembers(System.Text.StringBuilder)
   name: PrintMembers(StringBuilder)
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.PrintMembers.html#Rqlite_Internal_Response_ScalarResponseResult_1_PrintMembers_System_Text_StringBuilder_
-  commentId: M:Rqlite.Internal.Response.ScalarResponseResult`1.PrintMembers(System.Text.StringBuilder)
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.PrintMembers(System.Text.StringBuilder)
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).PrintMembers(System.Text.StringBuilder)
-  nameWithType: ScalarResponseResult<T>.PrintMembers(StringBuilder)
-  nameWithType.vb: ScalarResponseResult(Of T).PrintMembers(StringBuilder)
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.PrintMembers*
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.PrintMembers.html#Rqlite_Internal_Response_ScalarResponseResult_PrintMembers_System_Text_StringBuilder_
+  commentId: M:Rqlite.Internal.Response.ScalarResponseResult.PrintMembers(System.Text.StringBuilder)
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.PrintMembers(System.Text.StringBuilder)
+  nameWithType: ScalarResponseResult.PrintMembers(StringBuilder)
+- uid: Rqlite.Internal.Response.ScalarResponseResult.PrintMembers*
   name: PrintMembers
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.PrintMembers.html
-  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult`1.PrintMembers
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.PrintMembers
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).PrintMembers
-  nameWithType: ScalarResponseResult<T>.PrintMembers
-  nameWithType.vb: ScalarResponseResult(Of T).PrintMembers
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.ToString
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.PrintMembers.html
+  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult.PrintMembers
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.PrintMembers
+  nameWithType: ScalarResponseResult.PrintMembers
+- uid: Rqlite.Internal.Response.ScalarResponseResult.ToString
   name: ToString()
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.ToString.html#Rqlite_Internal_Response_ScalarResponseResult_1_ToString
-  commentId: M:Rqlite.Internal.Response.ScalarResponseResult`1.ToString
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.ToString()
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).ToString()
-  nameWithType: ScalarResponseResult<T>.ToString()
-  nameWithType.vb: ScalarResponseResult(Of T).ToString()
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.ToString*
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.ToString.html#Rqlite_Internal_Response_ScalarResponseResult_ToString
+  commentId: M:Rqlite.Internal.Response.ScalarResponseResult.ToString
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.ToString()
+  nameWithType: ScalarResponseResult.ToString()
+- uid: Rqlite.Internal.Response.ScalarResponseResult.ToString*
   name: ToString
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.ToString.html
-  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult`1.ToString
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.ToString
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).ToString
-  nameWithType: ScalarResponseResult<T>.ToString
-  nameWithType.vb: ScalarResponseResult(Of T).ToString
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.Values
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.ToString.html
+  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult.ToString
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.ToString
+  nameWithType: ScalarResponseResult.ToString
+- uid: Rqlite.Internal.Response.ScalarResponseResult.Values
   name: Values
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.Values.html#Rqlite_Internal_Response_ScalarResponseResult_1_Values
-  commentId: P:Rqlite.Internal.Response.ScalarResponseResult`1.Values
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.Values
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).Values
-  nameWithType: ScalarResponseResult<T>.Values
-  nameWithType.vb: ScalarResponseResult(Of T).Values
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.Values*
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.Values.html#Rqlite_Internal_Response_ScalarResponseResult_Values
+  commentId: P:Rqlite.Internal.Response.ScalarResponseResult.Values
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.Values
+  nameWithType: ScalarResponseResult.Values
+- uid: Rqlite.Internal.Response.ScalarResponseResult.Values*
   name: Values
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.Values.html
-  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult`1.Values
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.Values
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).Values
-  nameWithType: ScalarResponseResult<T>.Values
-  nameWithType.vb: ScalarResponseResult(Of T).Values
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.op_Equality(Rqlite.Internal.Response.ScalarResponseResult{`0},Rqlite.Internal.Response.ScalarResponseResult{`0})
-  name: operator ==(ScalarResponseResult<T>?, ScalarResponseResult<T>?)
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.op_Equality.html#Rqlite_Internal_Response_ScalarResponseResult_1_op_Equality_Rqlite_Internal_Response_ScalarResponseResult__0__Rqlite_Internal_Response_ScalarResponseResult__0__
-  commentId: M:Rqlite.Internal.Response.ScalarResponseResult`1.op_Equality(Rqlite.Internal.Response.ScalarResponseResult{`0},Rqlite.Internal.Response.ScalarResponseResult{`0})
-  name.vb: =(ScalarResponseResult(Of T), ScalarResponseResult(Of T))
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.operator ==(Rqlite.Internal.Response.ScalarResponseResult<T>?, Rqlite.Internal.Response.ScalarResponseResult<T>?)
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).=(Rqlite.Internal.Response.ScalarResponseResult(Of T), Rqlite.Internal.Response.ScalarResponseResult(Of T))
-  nameWithType: ScalarResponseResult<T>.operator ==(ScalarResponseResult<T>?, ScalarResponseResult<T>?)
-  nameWithType.vb: ScalarResponseResult(Of T).=(ScalarResponseResult(Of T), ScalarResponseResult(Of T))
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.op_Equality*
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.Values.html
+  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult.Values
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.Values
+  nameWithType: ScalarResponseResult.Values
+- uid: Rqlite.Internal.Response.ScalarResponseResult.op_Equality(Rqlite.Internal.Response.ScalarResponseResult,Rqlite.Internal.Response.ScalarResponseResult)
+  name: operator ==(ScalarResponseResult?, ScalarResponseResult?)
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.op_Equality.html#Rqlite_Internal_Response_ScalarResponseResult_op_Equality_Rqlite_Internal_Response_ScalarResponseResult_Rqlite_Internal_Response_ScalarResponseResult_
+  commentId: M:Rqlite.Internal.Response.ScalarResponseResult.op_Equality(Rqlite.Internal.Response.ScalarResponseResult,Rqlite.Internal.Response.ScalarResponseResult)
+  name.vb: =(ScalarResponseResult, ScalarResponseResult)
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.operator ==(Rqlite.Internal.Response.ScalarResponseResult?, Rqlite.Internal.Response.ScalarResponseResult?)
+  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult.=(Rqlite.Internal.Response.ScalarResponseResult, Rqlite.Internal.Response.ScalarResponseResult)
+  nameWithType: ScalarResponseResult.operator ==(ScalarResponseResult?, ScalarResponseResult?)
+  nameWithType.vb: ScalarResponseResult.=(ScalarResponseResult, ScalarResponseResult)
+- uid: Rqlite.Internal.Response.ScalarResponseResult.op_Equality*
   name: operator ==
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.op_Equality.html
-  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult`1.op_Equality
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.op_Equality.html
+  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult.op_Equality
   name.vb: =
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.operator ==
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).=
-  nameWithType: ScalarResponseResult<T>.operator ==
-  nameWithType.vb: ScalarResponseResult(Of T).=
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.op_Inequality(Rqlite.Internal.Response.ScalarResponseResult{`0},Rqlite.Internal.Response.ScalarResponseResult{`0})
-  name: operator !=(ScalarResponseResult<T>?, ScalarResponseResult<T>?)
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.op_Inequality.html#Rqlite_Internal_Response_ScalarResponseResult_1_op_Inequality_Rqlite_Internal_Response_ScalarResponseResult__0__Rqlite_Internal_Response_ScalarResponseResult__0__
-  commentId: M:Rqlite.Internal.Response.ScalarResponseResult`1.op_Inequality(Rqlite.Internal.Response.ScalarResponseResult{`0},Rqlite.Internal.Response.ScalarResponseResult{`0})
-  name.vb: <>(ScalarResponseResult(Of T), ScalarResponseResult(Of T))
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.operator !=(Rqlite.Internal.Response.ScalarResponseResult<T>?, Rqlite.Internal.Response.ScalarResponseResult<T>?)
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).<>(Rqlite.Internal.Response.ScalarResponseResult(Of T), Rqlite.Internal.Response.ScalarResponseResult(Of T))
-  nameWithType: ScalarResponseResult<T>.operator !=(ScalarResponseResult<T>?, ScalarResponseResult<T>?)
-  nameWithType.vb: ScalarResponseResult(Of T).<>(ScalarResponseResult(Of T), ScalarResponseResult(Of T))
-- uid: Rqlite.Internal.Response.ScalarResponseResult`1.op_Inequality*
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.operator ==
+  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult.=
+  nameWithType: ScalarResponseResult.operator ==
+  nameWithType.vb: ScalarResponseResult.=
+- uid: Rqlite.Internal.Response.ScalarResponseResult.op_Inequality(Rqlite.Internal.Response.ScalarResponseResult,Rqlite.Internal.Response.ScalarResponseResult)
+  name: operator !=(ScalarResponseResult?, ScalarResponseResult?)
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.op_Inequality.html#Rqlite_Internal_Response_ScalarResponseResult_op_Inequality_Rqlite_Internal_Response_ScalarResponseResult_Rqlite_Internal_Response_ScalarResponseResult_
+  commentId: M:Rqlite.Internal.Response.ScalarResponseResult.op_Inequality(Rqlite.Internal.Response.ScalarResponseResult,Rqlite.Internal.Response.ScalarResponseResult)
+  name.vb: <>(ScalarResponseResult, ScalarResponseResult)
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.operator !=(Rqlite.Internal.Response.ScalarResponseResult?, Rqlite.Internal.Response.ScalarResponseResult?)
+  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult.<>(Rqlite.Internal.Response.ScalarResponseResult, Rqlite.Internal.Response.ScalarResponseResult)
+  nameWithType: ScalarResponseResult.operator !=(ScalarResponseResult?, ScalarResponseResult?)
+  nameWithType.vb: ScalarResponseResult.<>(ScalarResponseResult, ScalarResponseResult)
+- uid: Rqlite.Internal.Response.ScalarResponseResult.op_Inequality*
   name: operator !=
-  href: api/Rqlite.Internal.Response.ScalarResponseResult-1.op_Inequality.html
-  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult`1.op_Inequality
+  href: api/Rqlite.Internal.Response.ScalarResponseResult.op_Inequality.html
+  commentId: Overload:Rqlite.Internal.Response.ScalarResponseResult.op_Inequality
   name.vb: <>
-  fullName: Rqlite.Internal.Response.ScalarResponseResult<T>.operator !=
-  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult(Of T).<>
-  nameWithType: ScalarResponseResult<T>.operator !=
-  nameWithType.vb: ScalarResponseResult(Of T).<>
+  fullName: Rqlite.Internal.Response.ScalarResponseResult.operator !=
+  fullName.vb: Rqlite.Internal.Response.ScalarResponseResult.<>
+  nameWithType: ScalarResponseResult.operator !=
+  nameWithType.vb: ScalarResponseResult.<>

@@ -10,7 +10,7 @@
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
-      <meta name="docfx:navrel" content="">
+      <meta name="docfx:navrel" content="../toc.html">
       <meta name="docfx:tocrel" content="toc.html">
       
       
@@ -91,7 +91,7 @@ Method QueryAsync
 </h1>
 
 <div class="facts text-secondary">
-  <dl><dt>Namespace</dt><dd><a class="xref" href="Rqlite.html">Rqlite</a>.<a class="xref" href="Rqlite.Client.html">Client</a></dd></dl>
+  <dl><dt>Namespace</dt><dd><span class="xref">Rqlite</span>.<a class="xref" href="Rqlite.Client.html">Client</a></dd></dl>
   <dl><dt>Assembly</dt><dd>Rqlite.Client.dll</dd></dl>
 </div>
 
@@ -120,7 +120,9 @@ Method QueryAsync
   
 </h3>
 
-<div class="markdown level1 summary"></div>
+<div class="markdown level1 summary"><p>Execute queries and return strongly-typed results. Warning: each query MUST have the same return value or columns,
+or the deserialisation to <code class="typeparamref">T</code> will fail.</p>
+</div>
 <div class="markdown level1 conceptual"></div>
 
 <div class="codewrapper">
@@ -130,19 +132,22 @@ Method QueryAsync
 <h4 class="section">Parameters</h4>
 <dl class="parameters">
   <dt><code>queries</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
-  <dd></dd>
+  <dd><p>Rqlite queries - each string is run as SQL, so don't pass parameter values here.</p>
+</dd>
 </dl>
 
 <h4 class="section">Returns</h4>
 <dl class="parameters">
   <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;&gt;&gt;</dt>
-  <dd></dd>
+  <dd><p>Query results.</p>
+</dd>
 </dl>
 
 <h4 class="section">Type Parameters</h4>
 <dl class="parameters">
   <dt><code>T</code></dt>
-  <dd></dd>
+  <dd><p>Return model type.</p>
+</dd>
 </dl>
 
 
@@ -156,36 +161,42 @@ Method QueryAsync
 
 <a id="Rqlite_Client_RqliteClient_QueryAsync_" data-uid="Rqlite.Client.RqliteClient.QueryAsync*"></a>
 
-<h3 id="Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_Object_" data-uid="Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.Object)">
-  QueryAsync&lt;T&gt;(string, object)
+<h3 id="Rqlite_Client_RqliteClient_QueryAsync__1_System_String___System_Threading_CancellationToken_" data-uid="Rqlite.Client.RqliteClient.QueryAsync``1(System.String[],System.Threading.CancellationToken)">
+  QueryAsync&lt;T&gt;(string[], CancellationToken)
   
 </h3>
 
-<div class="markdown level1 summary"></div>
+<div class="markdown level1 summary"><p>Execute queries and return strongly-typed results. Warning: each query MUST have the same return value or
+columns, or the deserialisation to <code class="typeparamref">T</code> will fail.</p>
+</div>
 <div class="markdown level1 conceptual"></div>
 
 <div class="codewrapper">
-  <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;List&lt;T&gt;&gt;&gt; QueryAsync&lt;T&gt;(string query, object param)</code></pre>
+  <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;List&lt;T&gt;&gt;&gt; QueryAsync&lt;T&gt;(string[] queries, CancellationToken cancellationToken)</code></pre>
 </div>
 
 <h4 class="section">Parameters</h4>
 <dl class="parameters">
-  <dt><code>query</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-  <dd></dd>
-  <dt><code>param</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
-  <dd></dd>
+  <dt><code>queries</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+  <dd><p>Rqlite queries - each string is run as SQL, so don't pass parameter values here.</p>
+</dd>
+  <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+  <dd><p>Cancels the request, which returns a failure of kind <span class="xref">Wrap.FailureKind.Cancelled</span>.</p>
+</dd>
 </dl>
 
 <h4 class="section">Returns</h4>
 <dl class="parameters">
   <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;&gt;&gt;</dt>
-  <dd></dd>
+  <dd><p>Query results.</p>
+</dd>
 </dl>
 
 <h4 class="section">Type Parameters</h4>
 <dl class="parameters">
   <dt><code>T</code></dt>
-  <dd></dd>
+  <dd><p>Return model type.</p>
+</dd>
 </dl>
 
 
@@ -194,6 +205,211 @@ Method QueryAsync
 
 
 
+
+
+
+<a id="Rqlite_Client_RqliteClient_QueryAsync_" data-uid="Rqlite.Client.RqliteClient.QueryAsync*"></a>
+
+<h3 id="Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_Threading_CancellationToken_" data-uid="Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.Threading.CancellationToken)">
+  QueryAsync&lt;T&gt;(string, CancellationToken)
+  
+</h3>
+
+<div class="markdown level1 summary"><p>Execute query and return strongly-typed results.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+
+<div class="codewrapper">
+  <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;List&lt;T&gt;&gt;&gt; QueryAsync&lt;T&gt;(string query, CancellationToken cancellationToken)</code></pre>
+</div>
+
+<h4 class="section">Parameters</h4>
+<dl class="parameters">
+  <dt><code>query</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+  <dd><p>Rqlite query.</p>
+</dd>
+  <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+  <dd><p>Cancels the request, which returns a failure of kind <span class="xref">Wrap.FailureKind.Cancelled</span>.</p>
+</dd>
+</dl>
+
+<h4 class="section">Returns</h4>
+<dl class="parameters">
+  <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;&gt;&gt;</dt>
+  <dd><p>Query results.</p>
+</dd>
+</dl>
+
+<h4 class="section">Type Parameters</h4>
+<dl class="parameters">
+  <dt><code>T</code></dt>
+  <dd><p>Return model type.</p>
+</dd>
+</dl>
+
+
+
+
+
+
+
+
+
+
+<a id="Rqlite_Client_RqliteClient_QueryAsync_" data-uid="Rqlite.Client.RqliteClient.QueryAsync*"></a>
+
+<h3 id="Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_Object_System_Threading_CancellationToken_" data-uid="Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.Object,System.Threading.CancellationToken)">
+  QueryAsync&lt;T&gt;(string, object, CancellationToken)
+  
+</h3>
+
+<div class="markdown level1 summary"><p>Execute parameterised query and return results.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+
+<div class="codewrapper">
+  <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;List&lt;T&gt;&gt;&gt; QueryAsync&lt;T&gt;(string query, object param, CancellationToken cancellationToken = default)</code></pre>
+</div>
+
+<h4 class="section">Parameters</h4>
+<dl class="parameters">
+  <dt><code>query</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+  <dd><p>Rqlite parameterised query.</p>
+</dd>
+  <dt><code>param</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+  <dd><p>Query parameters - property names must match parameter names.</p>
+</dd>
+  <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+  <dd><p>Cancels the request, which returns a failure of kind <span class="xref">Wrap.FailureKind.Cancelled</span>.</p>
+</dd>
+</dl>
+
+<h4 class="section">Returns</h4>
+<dl class="parameters">
+  <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;&gt;&gt;</dt>
+  <dd><p>Query results.</p>
+</dd>
+</dl>
+
+<h4 class="section">Type Parameters</h4>
+<dl class="parameters">
+  <dt><code>T</code></dt>
+  <dd><p>Return model type.</p>
+</dd>
+</dl>
+
+
+
+
+
+
+
+
+
+
+<a id="Rqlite_Client_RqliteClient_QueryAsync_" data-uid="Rqlite.Client.RqliteClient.QueryAsync*"></a>
+
+<h3 id="Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_String_System_Threading_CancellationToken_" data-uid="Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.String,System.Threading.CancellationToken)">
+  QueryAsync&lt;T&gt;(string, string, CancellationToken)
+  
+</h3>
+
+<div class="markdown level1 summary"><p>Execute parameterised query and return results.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+
+<div class="codewrapper">
+  <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;List&lt;T&gt;&gt;&gt; QueryAsync&lt;T&gt;(string query, string value, CancellationToken cancellationToken)</code></pre>
+</div>
+
+<h4 class="section">Parameters</h4>
+<dl class="parameters">
+  <dt><code>query</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+  <dd><p>Rqlite parameterised query.</p>
+</dd>
+  <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+  <dd><p>Query parameter - it is sent as a value, not run as SQL.</p>
+</dd>
+  <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+  <dd><p>Cancels the request, which returns a failure of kind <span class="xref">Wrap.FailureKind.Cancelled</span>.</p>
+</dd>
+</dl>
+
+<h4 class="section">Returns</h4>
+<dl class="parameters">
+  <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;&gt;&gt;</dt>
+  <dd><p>Query results.</p>
+</dd>
+</dl>
+
+<h4 class="section">Type Parameters</h4>
+<dl class="parameters">
+  <dt><code>T</code></dt>
+  <dd><p>Return model type.</p>
+</dd>
+</dl>
+
+
+
+
+
+
+
+
+
+
+<a id="Rqlite_Client_RqliteClient_QueryAsync_" data-uid="Rqlite.Client.RqliteClient.QueryAsync*"></a>
+
+<h3 id="Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_String_" data-uid="Rqlite.Client.RqliteClient.QueryAsync``1(System.String,System.String)">
+  QueryAsync&lt;T&gt;(string, string)
+  
+</h3>
+
+<div class="markdown level1 summary"><p>Not supported: calls with two separate strings don't compile, because the second would be run as SQL.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+
+<div class="codewrapper">
+  <pre><code class="lang-csharp hljs">[Obsolete(&quot;The second string would be run as SQL. To pass a value, use :name in the SQL and pass new { name }. To run two statements, pass an array: [\&quot;...\&quot;, \&quot;...\&quot;].&quot;, true)]
+public Task&lt;Result&lt;List&lt;T&gt;&gt;&gt; QueryAsync&lt;T&gt;(string query, string value)</code></pre>
+</div>
+
+<h4 class="section">Parameters</h4>
+<dl class="parameters">
+  <dt><code>query</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+  <dd><p>Not used.</p>
+</dd>
+  <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+  <dd><p>Not used.</p>
+</dd>
+</dl>
+
+<h4 class="section">Returns</h4>
+<dl class="parameters">
+  <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;&gt;&gt;</dt>
+  <dd><p>Nothing, because it always throws.</p>
+</dd>
+</dl>
+
+<h4 class="section">Type Parameters</h4>
+<dl class="parameters">
+  <dt><code>T</code></dt>
+  <dd><p>Not used.</p>
+</dd>
+</dl>
+
+
+
+
+
+
+
+<h4 class="section">Exceptions</h4>
+<dl class="parameters">
+  <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+  <dd><p>Always thrown.</p>
+</dd>
+</dl>
 
 
 
@@ -204,7 +420,9 @@ Method QueryAsync
   
 </h3>
 
-<div class="markdown level1 summary"></div>
+<div class="markdown level1 summary"><p>Execute parameterised queries and return results. Warning: each query MUST have the same return value or columns,
+or the deserialisation to <code class="typeparamref">T</code> will fail.</p>
+</div>
 <div class="markdown level1 conceptual"></div>
 
 <div class="codewrapper">
@@ -214,19 +432,71 @@ Method QueryAsync
 <h4 class="section">Parameters</h4>
 <dl class="parameters">
   <dt><code>queries</code> (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.object-.command">command</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.object-.param">param</a>)[]</dt>
-  <dd></dd>
+  <dd><p>Rqlite parameterised queries and parameters - property names must match parameter names.</p>
+</dd>
 </dl>
 
 <h4 class="section">Returns</h4>
 <dl class="parameters">
   <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;&gt;&gt;</dt>
-  <dd></dd>
+  <dd><p>Query results.</p>
+</dd>
 </dl>
 
 <h4 class="section">Type Parameters</h4>
 <dl class="parameters">
   <dt><code>T</code></dt>
-  <dd></dd>
+  <dd><p>Return model type.</p>
+</dd>
+</dl>
+
+
+
+
+
+
+
+
+
+
+<a id="Rqlite_Client_RqliteClient_QueryAsync_" data-uid="Rqlite.Client.RqliteClient.QueryAsync*"></a>
+
+<h3 id="Rqlite_Client_RqliteClient_QueryAsync__1_System_ValueTuple_System_String_System_Object____System_Threading_CancellationToken_" data-uid="Rqlite.Client.RqliteClient.QueryAsync``1(System.ValueTuple{System.String,System.Object}[],System.Threading.CancellationToken)">
+  QueryAsync&lt;T&gt;((string query, object param)[], CancellationToken)
+  
+</h3>
+
+<div class="markdown level1 summary"><p>Execute parameterised queries and return results. Warning: each query MUST have the same return value or
+columns, or the deserialisation to <code class="typeparamref">T</code> will fail.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+
+<div class="codewrapper">
+  <pre><code class="lang-csharp hljs">public Task&lt;Result&lt;List&lt;T&gt;&gt;&gt; QueryAsync&lt;T&gt;((string query, object param)[] queries, CancellationToken cancellationToken)</code></pre>
+</div>
+
+<h4 class="section">Parameters</h4>
+<dl class="parameters">
+  <dt><code>queries</code> (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.object-.command">command</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.object-.param">param</a>)[]</dt>
+  <dd><p>Rqlite parameterised queries and parameters - property names must match parameter names.</p>
+</dd>
+  <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+  <dd><p>Cancels the request, which returns a failure of kind <span class="xref">Wrap.FailureKind.Cancelled</span>.</p>
+</dd>
+</dl>
+
+<h4 class="section">Returns</h4>
+<dl class="parameters">
+  <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;&gt;&gt;</dt>
+  <dd><p>Query results.</p>
+</dd>
+</dl>
+
+<h4 class="section">Type Parameters</h4>
+<dl class="parameters">
+  <dt><code>T</code></dt>
+  <dd><p>Return model type.</p>
+</dd>
 </dl>
 
 
@@ -255,7 +525,7 @@ Method QueryAsync
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          <span>Copyright &copy; 2023-2024 <a href="https://bfren.dev">bfren</a>. Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+          <span>Copyright &copy; 2023-2027 <a href="https://bfren.dev">bfren</a>. Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
         </div>
       </div>
     </footer>

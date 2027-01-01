@@ -6,11 +6,11 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class RqliteClient | Rqlite ">
       
-      
+      <meta name="description" content="Makes requests to Rqlite instance using HttpClient.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
-      <meta name="docfx:navrel" content="">
+      <meta name="docfx:navrel" content="../toc.html">
       <meta name="docfx:tocrel" content="toc.html">
       
       
@@ -89,11 +89,12 @@ Class RqliteClient
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Namespace</dt><dd><a class="xref" href="Rqlite.html">Rqlite</a>.<a class="xref" href="Rqlite.Client.html">Client</a></dd></dl>
+    <dl><dt>Namespace</dt><dd><span class="xref">Rqlite</span>.<a class="xref" href="Rqlite.Client.html">Client</a></dd></dl>
   <dl><dt>Assembly</dt><dd>Rqlite.Client.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"></div>
+  <div class="markdown summary"><p>Makes requests to Rqlite instance using HttpClient.</p>
+</div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
@@ -152,7 +153,8 @@ Class RqliteClient
 
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.RqliteClient.JsonOptions.html#Rqlite_Client_RqliteClient_JsonOptions">JsonOptions</a></dt>
-    <dd></dd>
+    <dd><p>Set by RqliteClientFactory to customise JSON serialisation (e.g. type mapping, property naming).</p>
+</dd>
   </dl>
 
   <h2 class="section" id="methods">Methods
@@ -160,55 +162,150 @@ Class RqliteClient
 
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.RqliteClient.Dispose.html#Rqlite_Client_RqliteClient_Dispose">Dispose()</a></dt>
-    <dd></dd>
+    <dd><p>Dispose <span class="xref">Rqlite.Client.RqliteClient.HttpClient</span> property.</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_Boolean_System_String_System_String_">ExecuteAsync(bool, string, string)</a></dt>
+    <dd><p>Not supported: calls with two separate strings don't compile, because the second would be run as SQL.</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_Boolean_System_String_System_String_System_Threading_CancellationToken_">ExecuteAsync(bool, string, string, CancellationToken)</a></dt>
+    <dd><p>Not supported: calls with two separate strings don't compile, because the second would be run as SQL.</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_Boolean_System_String___">ExecuteAsync(bool, params string[])</a></dt>
-    <dd></dd>
+    <dd><p>Execute commands and return results, optionally using a single transaction
+(i.e. if one fails, none will be executed).</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_Boolean_System_String___System_Threading_CancellationToken_">ExecuteAsync(bool, string[], CancellationToken)</a></dt>
+    <dd><p>Execute commands and return results, optionally using a single transaction
+(i.e. if one fails, none will be executed).</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_Boolean_System_ValueTuple_System_String_System_Object____">ExecuteAsync(bool, params (string command, object param)[])</a></dt>
-    <dd></dd>
+    <dd><p>Execute parameterised commands and return results, optionally using a single transaction
+(i.e. if one fails, none will be executed).</p>
+</dd>
   </dl>
   <dl class="jumplist">
-    <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String_System_Object_">ExecuteAsync(string, object)</a></dt>
-    <dd></dd>
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_Boolean_System_ValueTuple_System_String_System_Object____System_Threading_CancellationToken_">ExecuteAsync(bool, (string command, object param)[], CancellationToken)</a></dt>
+    <dd><p>Execute parameterised commands and return results, optionally using a single transaction
+(i.e. if one fails, none will be executed).</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String_System_Object_System_Threading_CancellationToken_">ExecuteAsync(string, object, CancellationToken)</a></dt>
+    <dd><p>Execute parameterised command and return results.</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String_System_String_">ExecuteAsync(string, string)</a></dt>
+    <dd><p>Not supported: calls with two separate strings don't compile, because the second would be run as SQL.</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String_System_String_System_Threading_CancellationToken_">ExecuteAsync(string, string, CancellationToken)</a></dt>
+    <dd><p>Execute parameterised command and return results.</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String_System_Threading_CancellationToken_">ExecuteAsync(string, CancellationToken)</a></dt>
+    <dd><p>Execute command and return results.</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String___">ExecuteAsync(params string[])</a></dt>
-    <dd></dd>
+    <dd><p>Execute commands and return results, using a single transaction
+(i.e. if one fails, none will be executed).</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_String___System_Threading_CancellationToken_">ExecuteAsync(string[], CancellationToken)</a></dt>
+    <dd><p>Execute commands and return results, using a single transaction
+(i.e. if one fails, none will be executed).</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_ValueTuple_System_String_System_Object____">ExecuteAsync(params (string command, object param)[])</a></dt>
-    <dd></dd>
+    <dd><p>Execute parameterised commands and return results, using a single transaction
+(i.e. if one fails, none will be executed).</p>
+</dd>
   </dl>
   <dl class="jumplist">
-    <dt><a class="xref" href="Rqlite.Client.RqliteClient.GetScalarAsync.html#Rqlite_Client_RqliteClient_GetScalarAsync__1_System_String_">GetScalarAsync&lt;T&gt;(string)</a></dt>
-    <dd></dd>
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.ExecuteAsync.html#Rqlite_Client_RqliteClient_ExecuteAsync_System_ValueTuple_System_String_System_Object____System_Threading_CancellationToken_">ExecuteAsync((string command, object param)[], CancellationToken)</a></dt>
+    <dd><p>Execute parameterised commands and return results, using a single transaction
+(i.e. if one fails, none will be executed).</p>
+</dd>
   </dl>
   <dl class="jumplist">
-    <dt><a class="xref" href="Rqlite.Client.RqliteClient.GetScalarAsync.html#Rqlite_Client_RqliteClient_GetScalarAsync__1_System_String_System_Object_">GetScalarAsync&lt;T&gt;(string, object)</a></dt>
-    <dd></dd>
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.GetScalarAsync.html#Rqlite_Client_RqliteClient_GetScalarAsync__1_System_String_System_Object_System_Threading_CancellationToken_">GetScalarAsync&lt;T&gt;(string, object, CancellationToken)</a></dt>
+    <dd><p>Execute parameterised query and return a strongly-typed value.</p>
+</dd>
   </dl>
   <dl class="jumplist">
-    <dt><a class="xref" href="Rqlite.Client.RqliteClient.GetStatusAsync.html#Rqlite_Client_RqliteClient_GetStatusAsync">GetStatusAsync()</a></dt>
-    <dd></dd>
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.GetScalarAsync.html#Rqlite_Client_RqliteClient_GetScalarAsync__1_System_String_System_Threading_CancellationToken_">GetScalarAsync&lt;T&gt;(string, CancellationToken)</a></dt>
+    <dd><p>Execute a query and return a strongly-typed value.</p>
+</dd>
   </dl>
   <dl class="jumplist">
-    <dt><a class="xref" href="Rqlite.Client.RqliteClient.GetVersionAsync.html#Rqlite_Client_RqliteClient_GetVersionAsync">GetVersionAsync()</a></dt>
-    <dd></dd>
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.GetStatusAsync.html#Rqlite_Client_RqliteClient_GetStatusAsync_System_Threading_CancellationToken_">GetStatusAsync(CancellationToken)</a></dt>
+    <dd><p>Use /status endpoint to get the status of the connected Rqlite instance.</p>
+</dd>
   </dl>
   <dl class="jumplist">
-    <dt><a class="xref" href="Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_Object_">QueryAsync&lt;T&gt;(string, object)</a></dt>
-    <dd></dd>
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.GetVersionAsync.html#Rqlite_Client_RqliteClient_GetVersionAsync_System_Threading_CancellationToken_">GetVersionAsync(CancellationToken)</a></dt>
+    <dd><p>Use /status endpoint to check Rqlite is running and return the version of the connected instance.</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_Object_System_Threading_CancellationToken_">QueryAsync&lt;T&gt;(string, object, CancellationToken)</a></dt>
+    <dd><p>Execute parameterised query and return results.</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_String_">QueryAsync&lt;T&gt;(string, string)</a></dt>
+    <dd><p>Not supported: calls with two separate strings don't compile, because the second would be run as SQL.</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_String_System_Threading_CancellationToken_">QueryAsync&lt;T&gt;(string, string, CancellationToken)</a></dt>
+    <dd><p>Execute parameterised query and return results.</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String_System_Threading_CancellationToken_">QueryAsync&lt;T&gt;(string, CancellationToken)</a></dt>
+    <dd><p>Execute query and return strongly-typed results.</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String___">QueryAsync&lt;T&gt;(params string[])</a></dt>
-    <dd></dd>
+    <dd><p>Execute queries and return strongly-typed results. Warning: each query MUST have the same return value or columns,
+or the deserialisation to <code class="typeparamref">T</code> will fail.</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_String___System_Threading_CancellationToken_">QueryAsync&lt;T&gt;(string[], CancellationToken)</a></dt>
+    <dd><p>Execute queries and return strongly-typed results. Warning: each query MUST have the same return value or
+columns, or the deserialisation to <code class="typeparamref">T</code> will fail.</p>
+</dd>
   </dl>
   <dl class="jumplist">
     <dt><a class="xref" href="Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_ValueTuple_System_String_System_Object____">QueryAsync&lt;T&gt;(params (string query, object param)[])</a></dt>
-    <dd></dd>
+    <dd><p>Execute parameterised queries and return results. Warning: each query MUST have the same return value or columns,
+or the deserialisation to <code class="typeparamref">T</code> will fail.</p>
+</dd>
+  </dl>
+  <dl class="jumplist">
+    <dt><a class="xref" href="Rqlite.Client.RqliteClient.QueryAsync.html#Rqlite_Client_RqliteClient_QueryAsync__1_System_ValueTuple_System_String_System_Object____System_Threading_CancellationToken_">QueryAsync&lt;T&gt;((string query, object param)[], CancellationToken)</a></dt>
+    <dd><p>Execute parameterised queries and return results. Warning: each query MUST have the same return value or
+columns, or the deserialisation to <code class="typeparamref">T</code> will fail.</p>
+</dd>
   </dl>
 
 
@@ -230,7 +327,7 @@ Class RqliteClient
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          <span>Copyright &copy; 2023-2024 <a href="https://bfren.dev">bfren</a>. Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+          <span>Copyright &copy; 2023-2027 <a href="https://bfren.dev">bfren</a>. Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
         </div>
       </div>
     </footer>
